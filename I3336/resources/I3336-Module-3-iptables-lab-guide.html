@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>iptables_lab_self_study_final_v2</title>
+
+
+<style type="text/css">
+body {
+  font-family: Helvetica, arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  background-color: white;
+  padding: 30px; }
+
+body > *:first-child {
+  margin-top: 0 !important; }
+body > *:last-child {
+  margin-bottom: 0 !important; }
+
+a {
+  color: #4183C4; }
+a.absent {
+  color: #cc0000; }
+a.anchor {
+  display: block;
+  padding-left: 30px;
+  margin-left: -30px;
+  cursor: pointer;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0; }
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 20px 0 10px;
+  padding: 0;
+  font-weight: bold;
+  -webkit-font-smoothing: antialiased;
+  cursor: text;
+  position: relative; }
+
+h1:hover a.anchor, h2:hover a.anchor, h3:hover a.anchor, h4:hover a.anchor, h5:hover a.anchor, h6:hover a.anchor {
+  background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA09pVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMy1jMDExIDY2LjE0NTY2MSwgMjAxMi8wMi8wNi0xNDo1NjoyNyAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RSZWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZVJlZiMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIENTNiAoMTMuMCAyMDEyMDMwNS5tLjQxNSAyMDEyLzAzLzA1OjIxOjAwOjAwKSAgKE1hY2ludG9zaCkiIHhtcE1NOkluc3RhbmNlSUQ9InhtcC5paWQ6OUM2NjlDQjI4ODBGMTFFMTg1ODlEODNERDJBRjUwQTQiIHhtcE1NOkRvY3VtZW50SUQ9InhtcC5kaWQ6OUM2NjlDQjM4ODBGMTFFMTg1ODlEODNERDJBRjUwQTQiPiA8eG1wTU06RGVyaXZlZEZyb20gc3RSZWY6aW5zdGFuY2VJRD0ieG1wLmlpZDo5QzY2OUNCMDg4MEYxMUUxODU4OUQ4M0REMkFGNTBBNCIgc3RSZWY6ZG9jdW1lbnRJRD0ieG1wLmRpZDo5QzY2OUNCMTg4MEYxMUUxODU4OUQ4M0REMkFGNTBBNCIvPiA8L3JkZjpEZXNjcmlwdGlvbj4gPC9yZGY6UkRGPiA8L3g6eG1wbWV0YT4gPD94cGFja2V0IGVuZD0iciI/PsQhXeAAAABfSURBVHjaYvz//z8DJYCRUgMYQAbAMBQIAvEqkBQWXI6sHqwHiwG70TTBxGaiWwjCTGgOUgJiF1J8wMRAIUA34B4Q76HUBelAfJYSA0CuMIEaRP8wGIkGMA54bgQIMACAmkXJi0hKJQAAAABJRU5ErkJggg==) no-repeat 10px center;
+  text-decoration: none; }
+
+h1 tt, h1 code {
+  font-size: inherit; }
+
+h2 tt, h2 code {
+  font-size: inherit; }
+
+h3 tt, h3 code {
+  font-size: inherit; }
+
+h4 tt, h4 code {
+  font-size: inherit; }
+
+h5 tt, h5 code {
+  font-size: inherit; }
+
+h6 tt, h6 code {
+  font-size: inherit; }
+
+h1 {
+  font-size: 28px;
+  color: black; }
+
+h2 {
+  font-size: 24px;
+  border-bottom: 1px solid #cccccc;
+  color: black; }
+
+h3 {
+  font-size: 18px; }
+
+h4 {
+  font-size: 16px; }
+
+h5 {
+  font-size: 14px; }
+
+h6 {
+  color: #777777;
+  font-size: 14px; }
+
+p, blockquote, ul, ol, dl, li, table, pre {
+  margin: 15px 0; }
+
+hr {
+  background: transparent url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAAECAYAAACtBE5DAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAyJpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RSZWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZVJlZiMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIENTNSBNYWNpbnRvc2giIHhtcE1NOkluc3RhbmNlSUQ9InhtcC5paWQ6OENDRjNBN0E2NTZBMTFFMEI3QjRBODM4NzJDMjlGNDgiIHhtcE1NOkRvY3VtZW50SUQ9InhtcC5kaWQ6OENDRjNBN0I2NTZBMTFFMEI3QjRBODM4NzJDMjlGNDgiPiA8eG1wTU06RGVyaXZlZEZyb20gc3RSZWY6aW5zdGFuY2VJRD0ieG1wLmlpZDo4Q0NGM0E3ODY1NkExMUUwQjdCNEE4Mzg3MkMyOUY0OCIgc3RSZWY6ZG9jdW1lbnRJRD0ieG1wLmRpZDo4Q0NGM0E3OTY1NkExMUUwQjdCNEE4Mzg3MkMyOUY0OCIvPiA8L3JkZjpEZXNjcmlwdGlvbj4gPC9yZGY6UkRGPiA8L3g6eG1wbWV0YT4gPD94cGFja2V0IGVuZD0iciI/PqqezsUAAAAfSURBVHjaYmRABcYwBiM2QSA4y4hNEKYDQxAEAAIMAHNGAzhkPOlYAAAAAElFTkSuQmCC) repeat-x 0 0;
+  border: 0 none;
+  color: #cccccc;
+  height: 4px;
+  padding: 0;
+}
+
+body > h2:first-child {
+  margin-top: 0;
+  padding-top: 0; }
+body > h1:first-child {
+  margin-top: 0;
+  padding-top: 0; }
+  body > h1:first-child + h2 {
+    margin-top: 0;
+    padding-top: 0; }
+body > h3:first-child, body > h4:first-child, body > h5:first-child, body > h6:first-child {
+  margin-top: 0;
+  padding-top: 0; }
+
+a:first-child h1, a:first-child h2, a:first-child h3, a:first-child h4, a:first-child h5, a:first-child h6 {
+  margin-top: 0;
+  padding-top: 0; }
+
+h1 p, h2 p, h3 p, h4 p, h5 p, h6 p {
+  margin-top: 0; }
+
+li p.first {
+  display: inline-block; }
+li {
+  margin: 0; }
+ul, ol {
+  padding-left: 30px; }
+
+ul :first-child, ol :first-child {
+  margin-top: 0; }
+
+dl {
+  padding: 0; }
+  dl dt {
+    font-size: 14px;
+    font-weight: bold;
+    font-style: italic;
+    padding: 0;
+    margin: 15px 0 5px; }
+    dl dt:first-child {
+      padding: 0; }
+    dl dt > :first-child {
+      margin-top: 0; }
+    dl dt > :last-child {
+      margin-bottom: 0; }
+  dl dd {
+    margin: 0 0 15px;
+    padding: 0 15px; }
+    dl dd > :first-child {
+      margin-top: 0; }
+    dl dd > :last-child {
+      margin-bottom: 0; }
+
+blockquote {
+  border-left: 4px solid #dddddd;
+  padding: 0 15px;
+  color: #777777; }
+  blockquote > :first-child {
+    margin-top: 0; }
+  blockquote > :last-child {
+    margin-bottom: 0; }
+
+table {
+  padding: 0;border-collapse: collapse; }
+  table tr {
+    border-top: 1px solid #cccccc;
+    background-color: white;
+    margin: 0;
+    padding: 0; }
+    table tr:nth-child(2n) {
+      background-color: #f8f8f8; }
+    table tr th {
+      font-weight: bold;
+      border: 1px solid #cccccc;
+      margin: 0;
+      padding: 6px 13px; }
+    table tr td {
+      border: 1px solid #cccccc;
+      margin: 0;
+      padding: 6px 13px; }
+    table tr th :first-child, table tr td :first-child {
+      margin-top: 0; }
+    table tr th :last-child, table tr td :last-child {
+      margin-bottom: 0; }
+
+img {
+  max-width: 100%; }
+
+span.frame {
+  display: block;
+  overflow: hidden; }
+  span.frame > span {
+    border: 1px solid #dddddd;
+    display: block;
+    float: left;
+    overflow: hidden;
+    margin: 13px 0 0;
+    padding: 7px;
+    width: auto; }
+  span.frame span img {
+    display: block;
+    float: left; }
+  span.frame span span {
+    clear: both;
+    color: #333333;
+    display: block;
+    padding: 5px 0 0; }
+span.align-center {
+  display: block;
+  overflow: hidden;
+  clear: both; }
+  span.align-center > span {
+    display: block;
+    overflow: hidden;
+    margin: 13px auto 0;
+    text-align: center; }
+  span.align-center span img {
+    margin: 0 auto;
+    text-align: center; }
+span.align-right {
+  display: block;
+  overflow: hidden;
+  clear: both; }
+  span.align-right > span {
+    display: block;
+    overflow: hidden;
+    margin: 13px 0 0;
+    text-align: right; }
+  span.align-right span img {
+    margin: 0;
+    text-align: right; }
+span.float-left {
+  display: block;
+  margin-right: 13px;
+  overflow: hidden;
+  float: left; }
+  span.float-left span {
+    margin: 13px 0 0; }
+span.float-right {
+  display: block;
+  margin-left: 13px;
+  overflow: hidden;
+  float: right; }
+  span.float-right > span {
+    display: block;
+    overflow: hidden;
+    margin: 13px auto 0;
+    text-align: right; }
+
+code, tt {
+  margin: 0 2px;
+  padding: 0 5px;
+  white-space: nowrap;
+  border: 1px solid #eaeaea;
+  background-color: #f8f8f8;
+  border-radius: 3px; }
+
+pre code {
+  margin: 0;
+  padding: 0;
+  white-space: pre;
+  border: none;
+  background: transparent; }
+
+.highlight pre {
+  background-color: #f8f8f8;
+  border: 1px solid #cccccc;
+  font-size: 13px;
+  line-height: 19px;
+  overflow: auto;
+  padding: 6px 10px;
+  border-radius: 3px; }
+
+pre {
+  background-color: #f8f8f8;
+  border: 1px solid #cccccc;
+  font-size: 13px;
+  line-height: 19px;
+  overflow: auto;
+  padding: 6px 10px;
+  border-radius: 3px; }
+  pre code, pre tt {
+    background-color: transparent;
+    border: none; }
+
+sup {
+    font-size: 0.83em;
+    vertical-align: super;
+    line-height: 0;
+}
+
+kbd {
+  display: inline-block;
+  padding: 3px 5px;
+  font-size: 11px;
+  line-height: 10px;
+  color: #555;
+  vertical-align: middle;
+  background-color: #fcfcfc;
+  border: solid 1px #ccc;
+  border-bottom-color: #bbb;
+  border-radius: 3px;
+  box-shadow: inset 0 -1px 0 #bbb
+}
+
+* {
+	-webkit-print-color-adjust: exact;
+}
+@media screen and (min-width: 914px) {
+    body {
+        width: 854px;
+        margin:0 auto;
+    }
+}
+@media print {
+	table, pre {
+		page-break-inside: avoid;
+	}
+	pre {
+		word-wrap: break-word;
+	}
+  body {
+    padding: 2cm; 
+  }
+}
+</style>
+
+<style type="text/css">
+/**
+ * prism.js default theme for JavaScript, CSS and HTML
+ * Based on dabblet (http://dabblet.com)
+ * @author Lea Verou
+ */
+
+code[class*="language-"],
+pre[class*="language-"] {
+	color: black;
+	background: none;
+	text-shadow: 0 1px white;
+	font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+	text-align: left;
+	white-space: pre;
+	word-spacing: normal;
+	word-break: normal;
+	word-wrap: normal;
+	line-height: 1.5;
+
+	-moz-tab-size: 4;
+	-o-tab-size: 4;
+	tab-size: 4;
+
+	-webkit-hyphens: none;
+	-moz-hyphens: none;
+	-ms-hyphens: none;
+	hyphens: none;
+}
+
+pre[class*="language-"]::-moz-selection, pre[class*="language-"] ::-moz-selection,
+code[class*="language-"]::-moz-selection, code[class*="language-"] ::-moz-selection {
+	text-shadow: none;
+	background: #b3d4fc;
+}
+
+pre[class*="language-"]::selection, pre[class*="language-"] ::selection,
+code[class*="language-"]::selection, code[class*="language-"] ::selection {
+	text-shadow: none;
+	background: #b3d4fc;
+}
+
+@media print {
+	code[class*="language-"],
+	pre[class*="language-"] {
+		text-shadow: none;
+	}
+}
+
+/* Code blocks */
+pre[class*="language-"] {
+	padding: 1em;
+	margin: .5em 0;
+	overflow: auto;
+}
+
+:not(pre) > code[class*="language-"],
+pre[class*="language-"] {
+	background: #f5f2f0;
+}
+
+/* Inline code */
+:not(pre) > code[class*="language-"] {
+	padding: .1em;
+	border-radius: .3em;
+	white-space: normal;
+}
+
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+	color: slategray;
+}
+
+.token.punctuation {
+	color: #999;
+}
+
+.namespace {
+	opacity: .7;
+}
+
+.token.property,
+.token.tag,
+.token.boolean,
+.token.number,
+.token.constant,
+.token.symbol,
+.token.deleted {
+	color: #905;
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+	color: #690;
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string {
+	color: #a67f59;
+	background: hsla(0, 0%, 100%, .5);
+}
+
+.token.atrule,
+.token.attr-value,
+.token.keyword {
+	color: #07a;
+}
+
+.token.function {
+	color: #DD4A68;
+}
+
+.token.regex,
+.token.important,
+.token.variable {
+	color: #e90;
+}
+
+.token.important,
+.token.bold {
+	font-weight: bold;
+}
+.token.italic {
+	font-style: italic;
+}
+
+.token.entity {
+	cursor: help;
+}
+</style>
+
+
+</head>
+
+<body>
+
+<h1 id="toc_0">🛡️ iptables Firewall Lab — Self-Study Guide</h1>
+
+<h2 id="toc_1">🎯 Learning Objectives</h2>
+
+<p>By the end of this lab, you will be able to:
+- Explain what a firewall does at a conceptual level
+- Describe how <code>iptables</code> organizes rules (tables, chains, rules)
+- Predict how packets are processed (top-down, first-match)
+- Create simple rules to allow/block traffic
+- Apply a <strong>default-deny</strong> security mindset</p>
+
+<hr>
+
+<h1 id="toc_2">🔰 1. What is a Firewall?</h1>
+
+<p>A firewall is a <strong>traffic control system</strong> that decides which network packets are allowed or blocked.</p>
+
+<ul>
+<li>It examines packet attributes such as <strong>IP addresses, protocols, and ports</strong></li>
+<li>It enforces <strong>security policies</strong> using rules</li>
+<li>It typically operates at:
+
+<ul>
+<li><strong>Layer 3 (Network)</strong> → IP</li>
+<li><strong>Layer 4 (Transport)</strong> → TCP/UDP/ICMP</li>
+</ul></li>
+</ul>
+
+<blockquote>
+<p>Think of a firewall as a gatekeeper: every packet must pass through a set of checks.</p>
+</blockquote>
+
+<hr>
+
+<h1 id="toc_3">🔁 2. Packet Flow Through a Firewall</h1>
+
+<p><strong>Conceptual flow:</strong>
+<code>
+Source → Firewall (rules applied) → Destination
+</code></p>
+
+<p>At the firewall:
+1. Packet enters a <strong>chain</strong>
+2. Rules are evaluated <strong>top → bottom</strong>
+3. The <strong>first matching rule</strong> decides the fate
+4. If no rule matches → <strong>default policy</strong> applies</p>
+
+<hr>
+
+<h1 id="toc_4">🧰 3. What is iptables?</h1>
+
+<p><code>iptables</code> is a <strong>Linux host-based firewall</strong> used to define filtering rules.</p>
+
+<p>It allows you to:
+- Inspect traffic (IP, protocol, ports)
+- Decide actions (ACCEPT, DROP, REJECT)
+- Control both <strong>incoming and outgoing traffic</strong></p>
+
+<hr>
+
+<h1 id="toc_5">🗂️ 4. Tables (Where rules live)</h1>
+
+<p><code>iptables</code> organizes rules into tables. The most important one for this lab:</p>
+
+<ul>
+<li><strong>filter</strong> → used for allowing/blocking traffic (we use this)</li>
+</ul>
+
+<p>Other tables (not used here):
+- <code>nat</code> → address translation
+- <code>mangle</code> → packet alteration</p>
+
+<hr>
+
+<h1 id="toc_6">🔀 5. Chains (Traffic direction)</h1>
+
+<p>Within the <strong>filter</strong> table:</p>
+
+<ul>
+<li><strong>INPUT</strong> → packets coming <em>into</em> your machine</li>
+<li><strong>OUTPUT</strong> → packets leaving your machine</li>
+<li><strong>FORWARD</strong> → packets passing <em>through</em> your machine</li>
+</ul>
+
+<blockquote>
+<p>In this lab, we focus on INPUT and OUTPUT.</p>
+</blockquote>
+
+<hr>
+
+<h1 id="toc_7">🧩 6. Rule Structure</h1>
+
+<p>Each rule has two parts:</p>
+
+<ol>
+<li><p><strong>Match conditions</strong></p>
+
+<ul>
+<li>Protocol (ICMP, TCP, UDP)</li>
+<li>Port (e.g., 80 for HTTP)</li>
+<li>Interface, IP, etc.</li>
+</ul></li>
+<li><p><strong>Action (target)</strong></p>
+
+<ul>
+<li><code>ACCEPT</code> → allow</li>
+<li><code>DROP</code> → silently block</li>
+<li><code>REJECT</code> → block + send error</li>
+</ul></li>
+</ol>
+
+<p>Example:
+<code>
+-p icmp -j DROP
+</code>
+➡️ Match ICMP → Drop it</p>
+
+<hr>
+
+<h1 id="toc_8">⚙️ 7. Processing Logic (CRITICAL)</h1>
+
+<p>iptables uses a simple but strict model:</p>
+
+<ul>
+<li>Rules are checked <strong>top to bottom</strong></li>
+<li>The <strong>first match wins</strong></li>
+<li>No further rules are evaluated afterward</li>
+</ul>
+
+<p>If no rule matches:
+- The <strong>default policy</strong> applies</p>
+
+<blockquote>
+<p>This means <strong>rule order is critical</strong>.</p>
+</blockquote>
+
+<hr>
+
+<h1 id="toc_9">💾 8A. Save Current Rules Before Resetting</h1>
+
+<h2 id="toc_10">🔎 Why this matters</h2>
+
+<p>Before resetting the firewall state for the lab, you should first <strong>backup the current <code>iptables</code> configuration</strong>.</p>
+
+<p>This is important because the commands used in this lab:
+- add new rules,
+- delete or flush existing rules,
+- and temporarily change firewall behavior.</p>
+
+<p>If you do not save the current configuration first, the lab may <strong>overwrite or remove rules that were already protecting the system</strong>. By saving the current rules at the beginning, you can later <strong>restore the original firewall state</strong> so that the system returns to its normal behavior after the lab.</p>
+
+<hr>
+
+<h2 id="toc_11">📥 Save Current Rules</h2>
+
+<div><pre><code class="language-bash">sudo iptables-save &gt; iptables_backup.rules</code></pre></div>
+
+<p>➡️ This command exports the current <code>iptables</code> rules to a file named <code>iptables_backup.rules</code>.</p>
+
+<hr>
+
+<h2 id="toc_12">📤 Restore Rules After the Lab</h2>
+
+<div><pre><code class="language-bash">sudo iptables-restore &lt; iptables_backup.rules</code></pre></div>
+
+<p>➡️ This command reloads the previously saved rules and restores the firewall to its original state.</p>
+
+<hr>
+
+<h2 id="toc_13">⚠️ Best Practice</h2>
+
+<ul>
+<li>Save the current rules <strong>before</strong> running any reset or flush command</li>
+<li>Perform the lab only after the backup is created</li>
+<li>Restore the saved rules at the end so the lab changes do not affect the normal working of <code>iptables</code></li>
+</ul>
+
+<hr>
+
+<h1 id="toc_14">🧪 8. Lab Setup (Reset State)</h1>
+
+<h2 id="toc_15">Why reset?</h2>
+
+<p>To avoid interference from previous configurations.</p>
+
+<h2 id="toc_16">Commands</h2>
+
+<div><pre><code class="language-bash">sudo iptables -F</code></pre></div>
+
+<p>➡️ Clears all rules</p>
+
+<div><pre><code class="language-bash">sudo iptables -L -v -n</code></pre></div>
+
+<p>➡️ Lists rules (verbose + numeric)</p>
+
+<h2 id="toc_17">Expected state</h2>
+
+<ul>
+<li>No rules</li>
+<li>Default policy = ACCEPT</li>
+</ul>
+
+<hr>
+
+<h1 id="toc_18">🔍 9. Observation Phase</h1>
+
+<h2 id="toc_19">Concept</h2>
+
+<p>Understand the baseline system behavior.</p>
+
+<h2 id="toc_20">Command</h2>
+
+<div><pre><code class="language-bash">sudo iptables -L -v -n</code></pre></div>
+
+<h2 id="toc_21">Interpretation</h2>
+
+<ul>
+<li>No filtering is applied</li>
+<li>All traffic is allowed</li>
+</ul>
+
+<hr>
+
+<h1 id="toc_22">🚫 10. Blocking ICMP (Ping)</h1>
+
+<h2 id="toc_23">Concept</h2>
+
+<p>Introduce <strong>active blocking</strong></p>
+
+<h2 id="toc_24">Command</h2>
+
+<div><pre><code class="language-bash">sudo iptables -A INPUT -p icmp -j DROP</code></pre></div>
+
+<h2 id="toc_25">Test</h2>
+
+<div><pre><code class="language-bash">ping -c 4 127.0.0.1</code></pre></div>
+
+<h2 id="toc_26">Expected result</h2>
+
+<ul>
+<li>Ping fails</li>
+</ul>
+
+<h2 id="toc_27">Explanation</h2>
+
+<p>Incoming ICMP packets match the rule → dropped.</p>
+
+<hr>
+
+<h1 id="toc_28">📊 11. Packet Counters</h1>
+
+<h2 id="toc_29">Concept</h2>
+
+<p>Rules keep statistics of matches.</p>
+
+<h2 id="toc_30">Command</h2>
+
+<div><pre><code class="language-bash">sudo iptables -L -v -n</code></pre></div>
+
+<h2 id="toc_31">Observation</h2>
+
+<ul>
+<li>Packet/byte counters increase</li>
+</ul>
+
+<h2 id="toc_32">Interpretation</h2>
+
+<p>Shows how often a rule is triggered.</p>
+
+<hr>
+
+<h1 id="toc_33">🔄 12. Rule Ordering</h1>
+
+<h2 id="toc_34">Concept</h2>
+
+<p>First match wins → order matters.</p>
+
+<h2 id="toc_35">Command</h2>
+
+<div><pre><code class="language-bash">sudo iptables -I INPUT 1 -p icmp -j ACCEPT</code></pre></div>
+
+<h2 id="toc_36">Test</h2>
+
+<div><pre><code class="language-bash">ping -c 4 127.0.0.1</code></pre></div>
+
+<h2 id="toc_37">Expected result</h2>
+
+<ul>
+<li>Ping works</li>
+</ul>
+
+<h2 id="toc_38">Explanation</h2>
+
+<p>ACCEPT rule is now evaluated <strong>before</strong> DROP → traffic allowed.</p>
+
+<hr>
+
+<h1 id="toc_39">🌐 13. Blocking HTTP (Application Layer)</h1>
+
+<h2 id="toc_40">Concept</h2>
+
+<p>Applications use ports (HTTP = 80)</p>
+
+<h2 id="toc_41">Command</h2>
+
+<div><pre><code class="language-bash">sudo iptables -A OUTPUT -p tcp --dport 80 -j DROP</code></pre></div>
+
+<h2 id="toc_42">Test</h2>
+
+<div><pre><code class="language-bash">curl http://example.com</code></pre></div>
+
+<h2 id="toc_43">Expected result</h2>
+
+<ul>
+<li>Request fails</li>
+</ul>
+
+<h2 id="toc_44">Explanation</h2>
+
+<p>Outgoing TCP traffic to port 80 is blocked.</p>
+
+<hr>
+
+<h1 id="toc_45">🔓 14. Removing Rules</h1>
+
+<h2 id="toc_46">Concept</h2>
+
+<p>Firewall rules are dynamic and reversible.</p>
+
+<h2 id="toc_47">Command</h2>
+
+<div><pre><code class="language-bash">sudo iptables -D OUTPUT -p tcp --dport 80 -j DROP</code></pre></div>
+
+<hr>
+
+<h1 id="toc_48">🔐 15. Default Policy</h1>
+
+<h2 id="toc_49">Concept</h2>
+
+<p>Defines behavior when no rule matches.</p>
+
+<ul>
+<li><code>ACCEPT</code> → allow all</li>
+<li><code>DROP</code> → deny all</li>
+</ul>
+
+<h2 id="toc_50">Secure approach</h2>
+
+<blockquote>
+<p>Default DROP + explicit allow rules</p>
+</blockquote>
+
+<hr>
+
+<h1 id="toc_51">⚠️ 16. Loopback Exception</h1>
+
+<h2 id="toc_52">Concept</h2>
+
+<p>Allow internal system communication.</p>
+
+<h2 id="toc_53">Command</h2>
+
+<div><pre><code class="language-bash">sudo iptables -A INPUT -i lo -j ACCEPT</code></pre></div>
+
+<h2 id="toc_54">Why important?</h2>
+
+<p>Blocking loopback may break system services.</p>
+
+<hr>
+
+<h1 id="toc_55">🚧 17. Apply Default DROP</h1>
+
+<h2 id="toc_56">Command</h2>
+
+<div><pre><code class="language-bash">sudo iptables -P INPUT DROP</code></pre></div>
+
+<h2 id="toc_57">Observation</h2>
+
+<ul>
+<li>Some services stop working</li>
+</ul>
+
+<h2 id="toc_58">Interpretation</h2>
+
+<p>System now blocks everything unless explicitly allowed.</p>
+
+<hr>
+
+<h1 id="toc_59">🧠 18. Reflection Questions</h1>
+
+<ol>
+<li>Why did ping stop working?</li>
+<li>Why did rule order change behavior?</li>
+<li>What is the difference between ICMP and TCP filtering?</li>
+<li>Why is default DROP more secure?</li>
+<li>What risks exist in misconfigured firewalls?</li>
+</ol>
+
+<hr>
+
+<h1 id="toc_60">🧪 19. Optional: Stateful Firewall</h1>
+
+<h2 id="toc_61">Concept</h2>
+
+<p>Track connection state.</p>
+
+<h2 id="toc_62">Command</h2>
+
+<div><pre><code class="language-bash">sudo iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT</code></pre></div>
+
+<h2 id="toc_63">Explanation</h2>
+
+<p>Allows return traffic from legitimate connections.</p>
+
+<hr>
+
+<h1 id="toc_64">🔁 20. Reset System (IMPORTANT)</h1>
+
+<div><pre><code class="language-bash">sudo iptables -F
+sudo iptables -P INPUT ACCEPT</code></pre></div>
+
+<hr>
+
+<h1 id="toc_65">🔗 21. NFQUEUE (Concept Introduction)</h1>
+
+<h2 id="toc_66">🔎 What is NFQUEUE?</h2>
+
+<p>NFQUEUE is a mechanism that allows <code>iptables</code> to <strong>forward packets to a user-space program</strong> for inspection and decision-making.</p>
+
+<p>Instead of deciding directly (ACCEPT/DROP), <code>iptables</code> can delegate the decision.</p>
+
+<hr>
+
+<h2 id="toc_67">🔁 Conceptual Flow</h2>
+
+<div><pre><code class="language-none">Packet → iptables → NFQUEUE → User-space program → Decision → Kernel</code></pre></div>
+
+<hr>
+
+<h2 id="toc_68">🧠 Why is this useful?</h2>
+
+<ul>
+<li>Enables advanced inspection (Deep Packet Inspection)</li>
+<li>Used by tools like Suricata in IPS mode</li>
+<li>Allows real-time analysis and blocking</li>
+</ul>
+
+<hr>
+
+<h2 id="toc_69">⚙️ Example Command</h2>
+
+<div><pre><code class="language-bash">sudo iptables -I OUTPUT -j NFQUEUE --queue-num 0</code></pre></div>
+
+<h3 id="toc_70">Explanation:</h3>
+
+<ul>
+<li>Intercepts outgoing packets</li>
+<li>Sends them to queue 0</li>
+<li>A user-space application (e.g., Suricata) can process them</li>
+</ul>
+
+<hr>
+
+<h2 id="toc_71">⚠️ Important Note</h2>
+
+<p>If no program is reading the queue:
+- Packets will not be processed
+- Network traffic may stop working</p>
+
+<hr>
+
+<h2 id="toc_72">📌 Key Takeaway</h2>
+
+<p>NFQUEUE allows iptables to delegate packet decisions to advanced security tools.</p>
+
+<h1 id="toc_73">📌 Final Takeaways</h1>
+
+<ul>
+<li>Firewall = rule-based packet filtering</li>
+<li>Rules are evaluated top-down</li>
+<li>First match determines outcome</li>
+<li>Ports represent applications</li>
+<li>Secure systems use <strong>default deny</strong></li>
+</ul>
+
+<hr>
+
+<h1 id="toc_74">🧭 Suggested Study Strategy</h1>
+
+<p>For each step:
+1. Run the command
+2. Test behavior
+3. Observe logs/output
+4. Explain <strong>why it happened</strong></p>
+
+<blockquote>
+<p>Understanding &gt; memorization</p>
+</blockquote>
+
+
+
+<script type="text/javascript">
+var _self="undefined"!=typeof window?window:"undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?self:{},Prism=function(){var e=/\blang(?:uage)?-(\w+)\b/i,t=0,n=_self.Prism={util:{encode:function(e){return e instanceof a?new a(e.type,n.util.encode(e.content),e.alias):"Array"===n.util.type(e)?e.map(n.util.encode):e.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\u00a0/g," ")},type:function(e){return Object.prototype.toString.call(e).match(/\[object (\w+)\]/)[1]},objId:function(e){return e.__id||Object.defineProperty(e,"__id",{value:++t}),e.__id},clone:function(e){var t=n.util.type(e);switch(t){case"Object":var a={};for(var r in e)e.hasOwnProperty(r)&&(a[r]=n.util.clone(e[r]));return a;case"Array":return e.map&&e.map(function(e){return n.util.clone(e)})}return e}},languages:{extend:function(e,t){var a=n.util.clone(n.languages[e]);for(var r in t)a[r]=t[r];return a},insertBefore:function(e,t,a,r){r=r||n.languages;var l=r[e];if(2==arguments.length){a=arguments[1];for(var i in a)a.hasOwnProperty(i)&&(l[i]=a[i]);return l}var o={};for(var s in l)if(l.hasOwnProperty(s)){if(s==t)for(var i in a)a.hasOwnProperty(i)&&(o[i]=a[i]);o[s]=l[s]}return n.languages.DFS(n.languages,function(t,n){n===r[e]&&t!=e&&(this[t]=o)}),r[e]=o},DFS:function(e,t,a,r){r=r||{};for(var l in e)e.hasOwnProperty(l)&&(t.call(e,l,e[l],a||l),"Object"!==n.util.type(e[l])||r[n.util.objId(e[l])]?"Array"!==n.util.type(e[l])||r[n.util.objId(e[l])]||(r[n.util.objId(e[l])]=!0,n.languages.DFS(e[l],t,l,r)):(r[n.util.objId(e[l])]=!0,n.languages.DFS(e[l],t,null,r)))}},plugins:{},highlightAll:function(e,t){var a={callback:t,selector:'code[class*="language-"], [class*="language-"] code, code[class*="lang-"], [class*="lang-"] code'};n.hooks.run("before-highlightall",a);for(var r,l=a.elements||document.querySelectorAll(a.selector),i=0;r=l[i++];)n.highlightElement(r,e===!0,a.callback)},highlightElement:function(t,a,r){for(var l,i,o=t;o&&!e.test(o.className);)o=o.parentNode;o&&(l=(o.className.match(e)||[,""])[1],i=n.languages[l]),t.className=t.className.replace(e,"").replace(/\s+/g," ")+" language-"+l,o=t.parentNode,/pre/i.test(o.nodeName)&&(o.className=o.className.replace(e,"").replace(/\s+/g," ")+" language-"+l);var s=t.textContent,u={element:t,language:l,grammar:i,code:s};if(!s||!i)return n.hooks.run("complete",u),void 0;if(n.hooks.run("before-highlight",u),a&&_self.Worker){var c=new Worker(n.filename);c.onmessage=function(e){u.highlightedCode=e.data,n.hooks.run("before-insert",u),u.element.innerHTML=u.highlightedCode,r&&r.call(u.element),n.hooks.run("after-highlight",u),n.hooks.run("complete",u)},c.postMessage(JSON.stringify({language:u.language,code:u.code,immediateClose:!0}))}else u.highlightedCode=n.highlight(u.code,u.grammar,u.language),n.hooks.run("before-insert",u),u.element.innerHTML=u.highlightedCode,r&&r.call(t),n.hooks.run("after-highlight",u),n.hooks.run("complete",u)},highlight:function(e,t,r){var l=n.tokenize(e,t);return a.stringify(n.util.encode(l),r)},tokenize:function(e,t){var a=n.Token,r=[e],l=t.rest;if(l){for(var i in l)t[i]=l[i];delete t.rest}e:for(var i in t)if(t.hasOwnProperty(i)&&t[i]){var o=t[i];o="Array"===n.util.type(o)?o:[o];for(var s=0;s<o.length;++s){var u=o[s],c=u.inside,g=!!u.lookbehind,h=!!u.greedy,f=0,d=u.alias;u=u.pattern||u;for(var p=0;p<r.length;p++){var m=r[p];if(r.length>e.length)break e;if(!(m instanceof a)){u.lastIndex=0;var y=u.exec(m),v=1;if(!y&&h&&p!=r.length-1){var b=r[p+1].matchedStr||r[p+1],k=m+b;if(p<r.length-2&&(k+=r[p+2].matchedStr||r[p+2]),u.lastIndex=0,y=u.exec(k),!y)continue;var w=y.index+(g?y[1].length:0);if(w>=m.length)continue;var _=y.index+y[0].length,P=m.length+b.length;if(v=3,P>=_){if(r[p+1].greedy)continue;v=2,k=k.slice(0,P)}m=k}if(y){g&&(f=y[1].length);var w=y.index+f,y=y[0].slice(f),_=w+y.length,S=m.slice(0,w),O=m.slice(_),j=[p,v];S&&j.push(S);var A=new a(i,c?n.tokenize(y,c):y,d,y,h);j.push(A),O&&j.push(O),Array.prototype.splice.apply(r,j)}}}}}return r},hooks:{all:{},add:function(e,t){var a=n.hooks.all;a[e]=a[e]||[],a[e].push(t)},run:function(e,t){var a=n.hooks.all[e];if(a&&a.length)for(var r,l=0;r=a[l++];)r(t)}}},a=n.Token=function(e,t,n,a,r){this.type=e,this.content=t,this.alias=n,this.matchedStr=a||null,this.greedy=!!r};if(a.stringify=function(e,t,r){if("string"==typeof e)return e;if("Array"===n.util.type(e))return e.map(function(n){return a.stringify(n,t,e)}).join("");var l={type:e.type,content:a.stringify(e.content,t,r),tag:"span",classes:["token",e.type],attributes:{},language:t,parent:r};if("comment"==l.type&&(l.attributes.spellcheck="true"),e.alias){var i="Array"===n.util.type(e.alias)?e.alias:[e.alias];Array.prototype.push.apply(l.classes,i)}n.hooks.run("wrap",l);var o="";for(var s in l.attributes)o+=(o?" ":"")+s+'="'+(l.attributes[s]||"")+'"';return"<"+l.tag+' class="'+l.classes.join(" ")+'" '+o+">"+l.content+"</"+l.tag+">"},!_self.document)return _self.addEventListener?(_self.addEventListener("message",function(e){var t=JSON.parse(e.data),a=t.language,r=t.code,l=t.immediateClose;_self.postMessage(n.highlight(r,n.languages[a],a)),l&&_self.close()},!1),_self.Prism):_self.Prism;var r=document.currentScript||[].slice.call(document.getElementsByTagName("script")).pop();return r&&(n.filename=r.src,document.addEventListener&&!r.hasAttribute("data-manual")&&document.addEventListener("DOMContentLoaded",n.highlightAll)),_self.Prism}();"undefined"!=typeof module&&module.exports&&(module.exports=Prism),"undefined"!=typeof global&&(global.Prism=Prism);
+</script>
+
+<script type="text/javascript">
+!function(e){var t={variable:[{pattern:/\$?\(\([\w\W]+?\)\)/,inside:{variable:[{pattern:/(^\$\(\([\w\W]+)\)\)/,lookbehind:!0},/^\$\(\(/],number:/\b-?(?:0x[\dA-Fa-f]+|\d*\.?\d+(?:[Ee]-?\d+)?)\b/,operator:/--?|-=|\+\+?|\+=|!=?|~|\*\*?|\*=|\/=?|%=?|<<=?|>>=?|<=?|>=?|==?|&&?|&=|\^=?|\|\|?|\|=|\?|:/,punctuation:/\(\(?|\)\)?|,|;/}},{pattern:/\$\([^)]+\)|`[^`]+`/,inside:{variable:/^\$\(|^`|\)$|`$/}},/\$(?:[a-z0-9_#\?\*!@]+|\{[^}]+\})/i]};e.languages.bash={shebang:{pattern:/^#!\s*\/bin\/bash|^#!\s*\/bin\/sh/,alias:"important"},comment:{pattern:/(^|[^"{\\])#.*/,lookbehind:!0},string:[{pattern:/((?:^|[^<])<<\s*)(?:"|')?(\w+?)(?:"|')?\s*\r?\n(?:[\s\S])*?\r?\n\2/g,lookbehind:!0,inside:t},{pattern:/(["'])(?:\\\\|\\?[^\\])*?\1/g,inside:t}],variable:t.variable,"function":{pattern:/(^|\s|;|\||&)(?:alias|apropos|apt-get|aptitude|aspell|awk|basename|bash|bc|bg|builtin|bzip2|cal|cat|cd|cfdisk|chgrp|chmod|chown|chroot|chkconfig|cksum|clear|cmp|comm|command|cp|cron|crontab|csplit|cut|date|dc|dd|ddrescue|df|diff|diff3|dig|dir|dircolors|dirname|dirs|dmesg|du|egrep|eject|enable|env|ethtool|eval|exec|expand|expect|export|expr|fdformat|fdisk|fg|fgrep|file|find|fmt|fold|format|free|fsck|ftp|fuser|gawk|getopts|git|grep|groupadd|groupdel|groupmod|groups|gzip|hash|head|help|hg|history|hostname|htop|iconv|id|ifconfig|ifdown|ifup|import|install|jobs|join|kill|killall|less|link|ln|locate|logname|logout|look|lpc|lpr|lprint|lprintd|lprintq|lprm|ls|lsof|make|man|mkdir|mkfifo|mkisofs|mknod|more|most|mount|mtools|mtr|mv|mmv|nano|netstat|nice|nl|nohup|notify-send|nslookup|open|op|passwd|paste|pathchk|ping|pkill|popd|pr|printcap|printenv|printf|ps|pushd|pv|pwd|quota|quotacheck|quotactl|ram|rar|rcp|read|readarray|readonly|reboot|rename|renice|remsync|rev|rm|rmdir|rsync|screen|scp|sdiff|sed|seq|service|sftp|shift|shopt|shutdown|sleep|slocate|sort|source|split|ssh|stat|strace|su|sudo|sum|suspend|sync|tail|tar|tee|test|time|timeout|times|touch|top|traceroute|trap|tr|tsort|tty|type|ulimit|umask|umount|unalias|uname|unexpand|uniq|units|unrar|unshar|uptime|useradd|userdel|usermod|users|uuencode|uudecode|v|vdir|vi|vmstat|wait|watch|wc|wget|whereis|which|who|whoami|write|xargs|xdg-open|yes|zip)(?=$|\s|;|\||&)/,lookbehind:!0},keyword:{pattern:/(^|\s|;|\||&)(?:let|:|\.|if|then|else|elif|fi|for|break|continue|while|in|case|function|select|do|done|until|echo|exit|return|set|declare)(?=$|\s|;|\||&)/,lookbehind:!0},"boolean":{pattern:/(^|\s|;|\||&)(?:true|false)(?=$|\s|;|\||&)/,lookbehind:!0},operator:/&&?|\|\|?|==?|!=?|<<<?|>>|<=?|>=?|=~/,punctuation:/\$?\(\(?|\)\)?|\.\.|[{}[\];]/};var a=t.variable[1].inside;a["function"]=e.languages.bash["function"],a.keyword=e.languages.bash.keyword,a.boolean=e.languages.bash.boolean,a.operator=e.languages.bash.operator,a.punctuation=e.languages.bash.punctuation}(Prism);
+</script>
+
+
+</body>
+
+</html>

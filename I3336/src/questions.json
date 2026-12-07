@@ -1,0 +1,2054 @@
+[
+  {
+    "id": "q001",
+    "difficulty": "Normal",
+    "topic": "Foundations",
+    "prompt": "A school depends on enrollment records to register students. How should the records themselves be listed in a security assessment?",
+    "options": [
+      "An information asset",
+      "An access control",
+      "A source of security threats",
+      "An exposure affecting the registration system"
+    ],
+    "correctIndex": 0,
+    "explanation": "An asset is something the organization values and must protect. The records are the data being protected.",
+    "source": {
+      "file": "I3336-25-26-Module-1.pdf",
+      "reference": "PDF page 34"
+    }
+  },
+  {
+    "id": "q002",
+    "difficulty": "Normal",
+    "topic": "Foundations",
+    "prompt": "A risk register lists missing authorization checks in a records service. How should the missing checks be classified?",
+    "options": [
+      "An asset",
+      "A vulnerability",
+      "A threat actor",
+      "An incident"
+    ],
+    "correctIndex": 1,
+    "explanation": "Missing authorization is a weakness that could be used to cause harm. The service and its records are assets.",
+    "source": {
+      "file": "I3336-25-26-Module-1.pdf",
+      "reference": "PDF page 50"
+    }
+  },
+  {
+    "id": "q003",
+    "difficulty": "Normal",
+    "topic": "Foundations",
+    "prompt": "Which objective prevents unauthorized edits to a grade record?",
+    "options": [
+      "Availability to staff",
+      "Confidentiality of the record",
+      "Integrity of the record",
+      "Authenticity of the submitter"
+    ],
+    "correctIndex": 2,
+    "explanation": "Integrity protects data from unauthorized modification. Confidentiality concerns disclosure and availability concerns access.",
+    "source": {
+      "file": "I3336-25-26-Module-1.pdf",
+      "reference": "PDF page 92"
+    }
+  },
+  {
+    "id": "q004",
+    "difficulty": "Normal",
+    "topic": "Foundations",
+    "prompt": "Authorized users cannot open the registration service during enrollment. Which objective has the service failed to meet?",
+    "options": [
+      "Integrity of enrollment records",
+      "Confidentiality of student data",
+      "Authenticity of registrar messages",
+      "Availability"
+    ],
+    "correctIndex": 3,
+    "explanation": "Availability concerns access when authorized people need it. An outage does not establish that records were disclosed or changed.",
+    "source": {
+      "file": "I3336-25-26-Module-1.pdf",
+      "reference": "PDF page 95"
+    }
+  },
+  {
+    "id": "q005",
+    "difficulty": "Medium",
+    "topic": "Foundations",
+    "prompt": "Two servers have the same flaw. One is Internet-facing and the other is isolated. What changed?",
+    "options": [
+      "The exposure of the flaw",
+      "The flaw's underlying cause",
+      "The definition of confidentiality",
+      "The integrity of the source code"
+    ],
+    "correctIndex": 0,
+    "explanation": "The weakness may be identical, but its reachability and resulting risk differ.",
+    "source": {
+      "file": "I3336-25-26-Module-1.pdf",
+      "reference": "PDF page 52"
+    }
+  },
+  {
+    "id": "q006",
+    "difficulty": "Medium",
+    "topic": "Foundations",
+    "prompt": "A service uses strong encryption but every administrator shares a simple password. Which principle explains the residual risk?",
+    "options": [
+      "The principle of failover",
+      "The weakest-link principle",
+      "The principle of need-to-know",
+      "Separation of duties"
+    ],
+    "correctIndex": 1,
+    "explanation": "System security depends on the weakest relevant control, even if other controls are strong.",
+    "source": {
+      "file": "I3336-25-26-Module-1.pdf",
+      "reference": "PDF page 30"
+    }
+  },
+  {
+    "id": "q007",
+    "difficulty": "Medium",
+    "topic": "Foundations",
+    "prompt": "A signed notice is verified as coming from the registrar. What property concerns its genuine origin?",
+    "options": [
+      "Availability",
+      "Privacy",
+      "Authenticity",
+      "Fault tolerance"
+    ],
+    "correctIndex": 2,
+    "explanation": "Authenticity concerns whether data or an entity is genuine and comes from its claimed source.",
+    "source": {
+      "file": "I3336-25-26-Module-1.pdf",
+      "reference": "PDF page 97"
+    }
+  },
+  {
+    "id": "q008",
+    "difficulty": "Medium",
+    "topic": "Foundations",
+    "prompt": "The database values are accurate, but a modified service binary ignores checks. Which property has directly failed?",
+    "options": [
+      "Data confidentiality",
+      "Record accuracy",
+      "User identification",
+      "System integrity"
+    ],
+    "correctIndex": 3,
+    "explanation": "System integrity includes correct system behavior, even when stored data has not been changed.",
+    "source": {
+      "file": "I3336-25-26-Module-1.pdf",
+      "reference": "PDF page 93"
+    }
+  },
+  {
+    "id": "q009",
+    "difficulty": "Hard",
+    "topic": "Foundations",
+    "prompt": "Only authorized HR staff can open location logs. HR then uses the logs for an unrelated employee ranking. What problem remains even if access controls work as designed?",
+    "options": [
+      "A privacy problem involving use beyond the original purpose",
+      "An integrity problem because the data has changed",
+      "An availability problem because access is restricted",
+      "An authenticity problem because the data source is unverified"
+    ],
+    "correctIndex": 0,
+    "explanation": "Confidentiality concerns unauthorized disclosure. Privacy also concerns how authorized recipients use personal data.",
+    "source": {
+      "file": "I3336-25-26-Module-1.pdf",
+      "reference": "PDF page 69"
+    }
+  },
+  {
+    "id": "q010",
+    "difficulty": "Hard",
+    "topic": "Foundations",
+    "prompt": "A temporary validation outage interrupts payment processing. The policy allows delayed settlement but forbids posting unverified amounts. What should the service do?",
+    "options": [
+      "Post transfers provisionally and reconcile overnight",
+      "Queue transfers for validation before posting",
+      "Approve amounts that pass a syntax check only",
+      "Post requests from previously authenticated clients"
+    ],
+    "correctIndex": 1,
+    "explanation": "Queueing preserves the integrity requirement and keeps a path to recovery. A valid session or a well-formed amount does not verify a transfer.",
+    "source": {
+      "file": "I3336-25-26-Module-1.pdf",
+      "reference": "PDF page 104"
+    }
+  },
+  {
+    "id": "q011",
+    "difficulty": "Hard",
+    "topic": "Foundations",
+    "prompt": "The audit team must attribute grade changes to individuals. It does not need location history. Which logging policy serves both accountability and privacy?",
+    "options": [
+      "Keep a detailed location trail in restricted audit storage",
+      "Log the grade change with only a department identifier",
+      "Log the actor and grade change in restricted audit storage",
+      "Log the actor in a report visible to all employees"
+    ],
+    "correctIndex": 2,
+    "explanation": "Actor identity and the audited action support attribution. Unneeded location data and broader log access increase privacy exposure.",
+    "source": {
+      "file": "I3336-25-26-Module-1.pdf",
+      "reference": "PDF page 107"
+    }
+  },
+  {
+    "id": "q012",
+    "difficulty": "Hard",
+    "topic": "Foundations",
+    "prompt": "A legacy reporting service has an unpatched access-control flaw. It must remain available to the finance team. Which interim control most directly cuts its exposure?",
+    "options": [
+      "Rotate the certificate on the public service endpoint",
+      "Increase monitoring of incoming connections to the service",
+      "Replicate the service to a second public endpoint",
+      "Restrict service access to finance through an authenticated gateway"
+    ],
+    "correctIndex": 3,
+    "explanation": "An access gateway restricts who can reach the vulnerable system while keeping it usable. Certificate rotation and monitoring address different risks.",
+    "source": {
+      "file": "I3336-25-26-Module-1.pdf",
+      "reference": "PDF pages 51, 54"
+    }
+  },
+  {
+    "id": "q013",
+    "difficulty": "Normal",
+    "topic": "Assets, threats & trust",
+    "prompt": "An employee deliberately misuses access that their employer granted. How is the employee classified by their position relative to the organization?",
+    "options": [
+      "An insider with legitimate access",
+      "An external threat actor",
+      "An untrusted visitor at the perimeter",
+      "A person with no relationship to the organization"
+    ],
+    "correctIndex": 0,
+    "explanation": "The employee already has an authorized relationship and access before the misuse.",
+    "source": {
+      "file": "I3336-25-26-Module-2-Part-1.pdf",
+      "reference": "PDF page 10"
+    }
+  },
+  {
+    "id": "q014",
+    "difficulty": "Normal",
+    "topic": "Assets, threats & trust",
+    "prompt": "An adversary selects targets mainly for the money they expect to obtain. Which motive is central?",
+    "options": [
+      "Corporate espionage",
+      "Financial gain",
+      "Political activism",
+      "Personal retaliation"
+    ],
+    "correctIndex": 1,
+    "explanation": "Motivation follows the adversary's primary objective. Here the objective is financial reward.",
+    "source": {
+      "file": "I3336-25-26-Module-2-Part-1.pdf",
+      "reference": "PDF page 18"
+    }
+  },
+  {
+    "id": "q015",
+    "difficulty": "Normal",
+    "topic": "Assets, threats & trust",
+    "prompt": "Which situation illustrates a trust boundary?",
+    "options": [
+      "Requests are renamed by a formatter in the same service",
+      "A database index is rebuilt without any change to access",
+      "Requests move from a guest network to a restricted service",
+      "A host changes its time zone without changing its role"
+    ],
+    "correctIndex": 2,
+    "explanation": "A trust boundary separates contexts with different security assumptions. Crossing it requires checks appropriate to the receiving system.",
+    "source": {
+      "file": "I3336-25-26-Module-2-Part-1.pdf",
+      "reference": "PDF page 33"
+    }
+  },
+  {
+    "id": "q016",
+    "difficulty": "Normal",
+    "topic": "Assets, threats & trust",
+    "prompt": "What does an attack surface inventory describe?",
+    "options": [
+      "Confirmed incidents and their assessed business impact",
+      "The planned patch schedule for every maintained service",
+      "Approved controls and the teams responsible for them",
+      "Interfaces and interactions exposed by a system"
+    ],
+    "correctIndex": 3,
+    "explanation": "An attack surface includes points where a system can be approached, including interfaces, inputs, or human processes.",
+    "source": {
+      "file": "I3336-25-26-Module-2-Part-1.pdf",
+      "reference": "PDF page 47"
+    }
+  },
+  {
+    "id": "q017",
+    "difficulty": "Medium",
+    "topic": "Assets, threats & trust",
+    "prompt": "Why might the same appointment system be rated more critical in an emergency clinic than in a test environment?",
+    "options": [
+      "Asset value depends on operational context",
+      "Every database has the same security value",
+      "Only hardware can have risk",
+      "A test environment has no assets"
+    ],
+    "correctIndex": 0,
+    "explanation": "An asset's value depends on what relies on it and the consequences of its loss.",
+    "source": {
+      "file": "I3336-25-26-Module-2-Part-1.pdf",
+      "reference": "PDF page 6"
+    }
+  },
+  {
+    "id": "q018",
+    "difficulty": "Medium",
+    "topic": "Assets, threats & trust",
+    "prompt": "A system accepts a request only after a policy verifies the caller's identity. Which kind of trust is shown?",
+    "options": [
+      "Implicit trust",
+      "Explicit trust",
+      "Transitive trust",
+      "Trust based solely on network location"
+    ],
+    "correctIndex": 1,
+    "explanation": "Explicit trust is backed by a deliberate check. Implicit trust relies on a contextual assumption.",
+    "source": {
+      "file": "I3336-25-26-Module-2-Part-1.pdf",
+      "reference": "PDF page 28"
+    }
+  },
+  {
+    "id": "q019",
+    "difficulty": "Medium",
+    "topic": "Assets, threats & trust",
+    "prompt": "Which permission best follows least privilege for an invoice viewer?",
+    "options": [
+      "Manage the invoice database and its users",
+      "Edit all invoices to avoid future requests",
+      "Read only the invoices needed for the task",
+      "Reuse a finance administrator's account"
+    ],
+    "correctIndex": 2,
+    "explanation": "Least privilege grants only the access needed for the actual responsibility.",
+    "source": {
+      "file": "I3336-25-26-Module-2-Part-1.pdf",
+      "reference": "PDF page 35"
+    }
+  },
+  {
+    "id": "q020",
+    "difficulty": "Medium",
+    "topic": "Assets, threats & trust",
+    "prompt": "An administrative dashboard is exposed beyond the intended management zone. Which surface should the team review?",
+    "options": [
+      "Only user-facing page content",
+      "Only the underlying database schema",
+      "Only the browser's visual layout",
+      "Configuration and management interfaces"
+    ],
+    "correctIndex": 3,
+    "explanation": "Management interfaces are security-relevant entry points and need controlled exposure.",
+    "source": {
+      "file": "I3336-25-26-Module-2-Part-1.pdf",
+      "reference": "PDF page 57"
+    }
+  },
+  {
+    "id": "q021",
+    "difficulty": "Hard",
+    "topic": "Assets, threats & trust",
+    "prompt": "Service A trusts a broker, B. B also serves outside partner C. A intends to authorize only an internal import on B's behalf. Which policy best preserves that boundary?",
+    "options": [
+      "Authorize B for that import and verify each delegated request",
+      "Authorize B for every action and let it enforce its own policy",
+      "Authorize C whenever B confirms that C has an account",
+      "Authorize broker requests by the source network alone"
+    ],
+    "correctIndex": 0,
+    "explanation": "A needs to enforce its own scope and check the delegated action. Trust in B does not automatically extend A's permissions to C.",
+    "source": {
+      "file": "I3336-25-26-Module-2-Part-1.pdf",
+      "reference": "PDF page 43"
+    }
+  },
+  {
+    "id": "q022",
+    "difficulty": "Hard",
+    "topic": "Assets, threats & trust",
+    "prompt": "A transfer portal verifies identities and checks that users hold the Approver role. Its rules also forbid approving one's own transfer, yet approvals by the creator are accepted. What went wrong?",
+    "options": [
+      "The login process fails to prove the user's identity",
+      "The workflow omits the creator-versus-approver check",
+      "The data store lacks a control for network admission",
+      "The audit policy retains approval records for too short a time"
+    ],
+    "correctIndex": 1,
+    "explanation": "The portal needs an object-specific business rule in addition to identity and role checks. Logging or authentication changes alone cannot enforce it.",
+    "source": {
+      "file": "I3336-25-26-Module-2-Part-1.pdf",
+      "reference": "PDF page 66"
+    }
+  },
+  {
+    "id": "q023",
+    "difficulty": "Hard",
+    "topic": "Assets, threats & trust",
+    "prompt": "Two services share an administrator identity and use encrypted connections. Which redesign most directly limits access that one service can inherit from the other?",
+    "options": [
+      "Rotate the shared administrator secret more often",
+      "Use separate channels for the shared administrator identity",
+      "Give each service its own narrowly scoped identity",
+      "Monitor all requests made with the shared administrator identity"
+    ],
+    "correctIndex": 2,
+    "explanation": "Separate credentials with different scopes constrain permissions. Rotation, encryption, and monitoring leave the shared authorization scope intact.",
+    "source": {
+      "file": "I3336-25-26-Module-2-Part-1.pdf",
+      "reference": "PDF page 42"
+    }
+  },
+  {
+    "id": "q024",
+    "difficulty": "Hard",
+    "topic": "Assets, threats & trust",
+    "prompt": "Before a new internal service is deployed, what should reviewers document to make trust assumptions testable?",
+    "options": [
+      "Each caller's network location and the lifetime of its system logs",
+      "A list of repositories and the team responsible for each service",
+      "The selected authentication tool and its deployment target",
+      "Allowed callers and actions, plus checks at each boundary"
+    ],
+    "correctIndex": 3,
+    "explanation": "A verifiable trust decision identifies who may cross the boundary and what they can do. Knowing the network, owner, or tool alone does not define these rules.",
+    "source": {
+      "file": "I3336-25-26-Module-2-Part-1.pdf",
+      "reference": "PDF page 45"
+    }
+  },
+  {
+    "id": "q025",
+    "difficulty": "Normal",
+    "topic": "Attacks & threat modeling",
+    "prompt": "An unexpected email asks you to verify an account via a link it provides. Which threat category does this best illustrate?",
+    "options": [
+      "Phishing",
+      "Packet loss",
+      "Configuration drift",
+      "Software signing"
+    ],
+    "correctIndex": 0,
+    "explanation": "Phishing impersonates a trusted sender to induce disclosure or another unsafe action.",
+    "source": {
+      "file": "I3336-25-26-Module-2-Part-2.pdf",
+      "reference": "PDF page 7"
+    }
+  },
+  {
+    "id": "q026",
+    "difficulty": "Normal",
+    "topic": "Attacks & threat modeling",
+    "prompt": "During a denial-of-service incident, legitimate users cannot reach a service. Which objective is directly affected?",
+    "options": [
+      "Integrity of stored data",
+      "Availability of the service",
+      "Accountability for administrative actions",
+      "Authenticity of the service's identity"
+    ],
+    "correctIndex": 1,
+    "explanation": "Denial of service prevents normal access. An outage alone does not show that information was changed or disclosed.",
+    "source": {
+      "file": "I3336-25-26-Module-2-Part-2.pdf",
+      "reference": "PDF page 21"
+    }
+  },
+  {
+    "id": "q027",
+    "difficulty": "Normal",
+    "topic": "Attacks & threat modeling",
+    "prompt": "What does dwell time measure in an incident?",
+    "options": [
+      "Time from discovery to patch publication",
+      "Time from detection to complete remediation",
+      "Time from compromise to detection",
+      "Time from service deployment to the first alert"
+    ],
+    "correctIndex": 2,
+    "explanation": "Dwell time measures the duration of undetected presence, starting at compromise and ending at detection.",
+    "source": {
+      "file": "I3336-25-26-Module-2-Part-2.pdf",
+      "reference": "PDF page 50"
+    }
+  },
+  {
+    "id": "q028",
+    "difficulty": "Normal",
+    "topic": "Attacks & threat modeling",
+    "prompt": "Which malware category demands payment while denying access to data or systems?",
+    "options": [
+      "Spyware",
+      "A worm defined only by its replication behavior",
+      "A benign software updater",
+      "Ransomware"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ransomware extorts victims by disrupting access or threatening exposure.",
+    "source": {
+      "file": "I3336-25-26-Module-2-Part-2.pdf",
+      "reference": "PDF page 62"
+    }
+  },
+  {
+    "id": "q029",
+    "difficulty": "Medium",
+    "topic": "Attacks & threat modeling",
+    "prompt": "An attacker abuses an existing account. An investigation finds no malicious program. How should this be classified?",
+    "options": [
+      "An attack can occur without malware",
+      "An attack requires a malicious binary",
+      "A security incident requires a known exploit",
+      "It is automatically an availability failure"
+    ],
+    "correctIndex": 0,
+    "explanation": "Malware is one means of harm. Misuse of legitimate functions can still be an attack.",
+    "source": {
+      "file": "I3336-25-26-Module-2-Part-2.pdf",
+      "reference": "PDF page 54"
+    }
+  },
+  {
+    "id": "q030",
+    "difficulty": "Medium",
+    "topic": "Attacks & threat modeling",
+    "prompt": "Which characteristic distinguishes a worm from a virus in the course taxonomy?",
+    "options": [
+      "A worm can exist only as an attachment",
+      "A worm can propagate independently of a host file",
+      "A virus never replicates",
+      "The distinction depends on the data that was stolen"
+    ],
+    "correctIndex": 1,
+    "explanation": "Worms spread independently. A virus is associated with a host file or program.",
+    "source": {
+      "file": "I3336-25-26-Module-2-Part-2.pdf",
+      "reference": "PDF page 60"
+    }
+  },
+  {
+    "id": "q031",
+    "difficulty": "Medium",
+    "topic": "Attacks & threat modeling",
+    "prompt": "Which inventory is most useful when decomposing a system for threat modeling?",
+    "options": [
+      "Services, owners, support contacts, and release calendars",
+      "Hosts, software versions, CPU load, and storage limits",
+      "Actors, processes, stores, data flows, and trust boundaries",
+      "Screens, navigation routes, visual states, and labels"
+    ],
+    "correctIndex": 2,
+    "explanation": "Decomposition identifies system parts and how they exchange data. A data flow diagram also marks stores, external actors, and trust boundaries.",
+    "source": {
+      "file": "I3336-25-26-Module-2-Part-2.pdf",
+      "reference": "PDF pages 72, 83"
+    }
+  },
+  {
+    "id": "q032",
+    "difficulty": "Medium",
+    "topic": "Attacks & threat modeling",
+    "prompt": "In STRIDE, which category covers unauthorized alteration of records?",
+    "options": [
+      "Repudiation",
+      "Information disclosure",
+      "Spoofing",
+      "Tampering"
+    ],
+    "correctIndex": 3,
+    "explanation": "Tampering concerns unauthorized changes to data or software.",
+    "source": {
+      "file": "I3336-25-26-Module-2-Part-2.pdf",
+      "reference": "PDF page 82"
+    }
+  },
+  {
+    "id": "q033",
+    "difficulty": "Hard",
+    "topic": "Attacks & threat modeling",
+    "prompt": "A partner sends an order through a public gateway. The gateway forwards it into a private API, and the API writes to a store. At which point must the private API verify the requested order action?",
+    "options": [
+      "When the order crosses into the API's trust domain",
+      "When the gateway parses the partner's JSON format",
+      "When the store commits the data after API approval",
+      "When the partner displays the gateway's response"
+    ],
+    "correctIndex": 0,
+    "explanation": "The API boundary is where the request enters a different trust context. Gateway formatting, storage, and client display do not prove the action is allowed.",
+    "source": {
+      "file": "I3336-25-26-Module-2-Part-2.pdf",
+      "reference": "PDF page 73"
+    }
+  },
+  {
+    "id": "q034",
+    "difficulty": "Hard",
+    "topic": "Attacks & threat modeling",
+    "prompt": "Two services have similar baseline severity. One is reachable by all staff and handles sensitive payroll exports. The other is isolated and processes test data. Which prioritization best fits the module?",
+    "options": [
+      "Review test first because isolation makes fixes easier to validate",
+      "Prioritize payroll because of its greater exposure and impact",
+      "Treat them equally because the baseline severity is the same",
+      "Review whichever alert was raised earlier in the reporting period"
+    ],
+    "correctIndex": 1,
+    "explanation": "Threat prioritization considers likely paths and impact in context. Baseline severity is one input rather than the full assessment.",
+    "source": {
+      "file": "I3336-25-26-Module-2-Part-2.pdf",
+      "reference": "PDF page 75"
+    }
+  },
+  {
+    "id": "q035",
+    "difficulty": "Hard",
+    "topic": "Attacks & threat modeling",
+    "prompt": "Staff can change bank details through individually authenticated accounts. The audit trail stores the new details and timestamp but omits the actor. Which STRIDE risk does an attributable audit entry address most directly?",
+    "options": [
+      "Spoofing of the user account",
+      "Tampering with the saved details",
+      "Repudiation of the change",
+      "Disclosure of the new bank details"
+    ],
+    "correctIndex": 2,
+    "explanation": "A reliable actor record provides evidence of who performed a change. It complements controls that prevent unauthorized changes or disclosure.",
+    "source": {
+      "file": "I3336-25-26-Module-2-Part-2.pdf",
+      "reference": "PDF page 82"
+    }
+  },
+  {
+    "id": "q036",
+    "difficulty": "Hard",
+    "topic": "Attacks & threat modeling",
+    "prompt": "An automated model finds no threats for an API. During review, a developer mentions an export worker and queue missing from the diagram. What should happen before accepting the result?",
+    "options": [
+      "Rerun the tool with stricter severity on the current model",
+      "Review only network rules because the worker is deployed internally",
+      "Accept the result and add the worker to the asset list after launch",
+      "Add the missing components and flows, then reassess the risks"
+    ],
+    "correctIndex": 3,
+    "explanation": "A threat analysis cannot reason about flows or boundaries missing from its model. Better input and human review matter more than repeating the same analysis.",
+    "source": {
+      "file": "I3336-25-26-Module-2-Part-2.pdf",
+      "reference": "PDF page 91"
+    }
+  },
+  {
+    "id": "q037",
+    "difficulty": "Normal",
+    "topic": "Network defense",
+    "prompt": "What is the role of a firewall?",
+    "options": [
+      "Control network traffic according to a policy",
+      "Independently verify all software updates",
+      "Assign permissions to database rows",
+      "Guarantee uninterrupted service"
+    ],
+    "correctIndex": 0,
+    "explanation": "A firewall enforces network traffic rules between hosts or zones.",
+    "source": {
+      "file": "I3336-25-26-Module-3.pdf",
+      "reference": "PDF page 9"
+    }
+  },
+  {
+    "id": "q038",
+    "difficulty": "Normal",
+    "topic": "Network defense",
+    "prompt": "Which control decides whether a device may join the network?",
+    "options": [
+      "Intrusion detection",
+      "Network Access Control",
+      "Log normalization",
+      "Traffic encryption"
+    ],
+    "correctIndex": 1,
+    "explanation": "NAC checks devices before granting network access.",
+    "source": {
+      "file": "I3336-25-26-Module-3.pdf",
+      "reference": "PDF page 13"
+    }
+  },
+  {
+    "id": "q039",
+    "difficulty": "Normal",
+    "topic": "Network defense",
+    "prompt": "A passive IDS matches traffic against a suspicious signature. What is its direct result?",
+    "options": [
+      "An inline packet rejection",
+      "A firewall policy change",
+      "An alert for investigation",
+      "A new access reservation"
+    ],
+    "correctIndex": 2,
+    "explanation": "A passive IDS reports detections. An IPS or another enforcement control may act on them.",
+    "source": {
+      "file": "I3336-25-26-Module-3.pdf",
+      "reference": "PDF page 27"
+    }
+  },
+  {
+    "id": "q040",
+    "difficulty": "Normal",
+    "topic": "Network defense",
+    "prompt": "What does a VPN provide over an untrusted network?",
+    "options": [
+      "A replacement for every access policy",
+      "Automatic malware cleanup",
+      "Physical separation of networks",
+      "A protected logical connection"
+    ],
+    "correctIndex": 3,
+    "explanation": "A VPN provides a protected tunnel, typically using encryption over shared infrastructure.",
+    "source": {
+      "file": "I3336-25-26-Module-3.pdf",
+      "reference": "PDF page 18"
+    }
+  },
+  {
+    "id": "q041",
+    "difficulty": "Medium",
+    "topic": "Network defense",
+    "prompt": "What information helps a stateful firewall recognize return traffic?",
+    "options": [
+      "Its record of active connections",
+      "A catalog of user passwords",
+      "The browser's page title",
+      "Records of routing-protocol neighbors only"
+    ],
+    "correctIndex": 0,
+    "explanation": "Connection tracking distinguishes replies in known sessions from unrelated packets.",
+    "source": {
+      "file": "I3336-25-26-Module-3.pdf",
+      "reference": "PDF page 11"
+    }
+  },
+  {
+    "id": "q042",
+    "difficulty": "Medium",
+    "topic": "Network defense",
+    "prompt": "Why segment an organization into separate network zones?",
+    "options": [
+      "Eliminate the need to authenticate users",
+      "Limit how far a compromise can spread",
+      "Make every host respond as a single service",
+      "Provide identical access between every zone"
+    ],
+    "correctIndex": 1,
+    "explanation": "Segmentation constrains lateral movement and reduces the blast radius.",
+    "source": {
+      "file": "I3336-25-26-Module-3.pdf",
+      "reference": "PDF page 15"
+    }
+  },
+  {
+    "id": "q043",
+    "difficulty": "Medium",
+    "topic": "Network defense",
+    "prompt": "Two branch gateways need to link their entire LANs. Which VPN fits that scope?",
+    "options": [
+      "Remote access VPN for an individual user",
+      "A host-only packet capture",
+      "Site-to-site VPN",
+      "A security event feed"
+    ],
+    "correctIndex": 2,
+    "explanation": "Site-to-site VPNs connect networks transparently through their gateways.",
+    "source": {
+      "file": "I3336-25-26-Module-3.pdf",
+      "reference": "PDF page 20"
+    }
+  },
+  {
+    "id": "q044",
+    "difficulty": "Medium",
+    "topic": "Network defense",
+    "prompt": "A suspicious login and a restricted file read occur on different systems. Which function can centrally associate those events?",
+    "options": [
+      "VPN tunnel authentication",
+      "Firewall connection tracking",
+      "An IDS signature match",
+      "SIEM log correlation"
+    ],
+    "correctIndex": 3,
+    "explanation": "A SIEM gathers and normalizes logs from several sources so analysts can correlate related activity.",
+    "source": {
+      "file": "I3336-25-26-Module-3.pdf",
+      "reference": "PDF page 30"
+    }
+  },
+  {
+    "id": "q045",
+    "difficulty": "Hard",
+    "topic": "Network defense",
+    "prompt": "A service's detailed audit feed stopped at noon. The SIEM shows no relevant alerts between noon and 14:00. What should the incident analyst conclude?",
+    "options": [
+      "Treat the time window as unobserved and corroborate activity elsewhere",
+      "The service had no unauthorized activity during that interval",
+      "Other feeds automatically reconstruct every missing audit event",
+      "The audit feed's interruption proves the service was compromised"
+    ],
+    "correctIndex": 0,
+    "explanation": "Missing telemetry limits what the SIEM can detect. The interruption alone establishes neither compromise nor safety.",
+    "source": {
+      "file": "I3336-25-26-Module-3.pdf",
+      "reference": "PDF page 31"
+    }
+  },
+  {
+    "id": "q046",
+    "difficulty": "Hard",
+    "topic": "Network defense",
+    "prompt": "A mirrored IDS detects a signature after traffic reaches a service. The team needs automated prevention, but a false block could interrupt billing. Which rollout addresses both constraints?",
+    "options": [
+      "Increase the signature's alert priority while keeping the mirror passive",
+      "Validate the signature on known traffic before enabling an inline block",
+      "Enable inline blocking immediately and review billing logs at month end",
+      "Use the detection counts as the only criterion for production blocking"
+    ],
+    "correctIndex": 1,
+    "explanation": "A passive mirror cannot stop delivery. Validating results before inline enforcement addresses the false-positive tradeoff discussed in the module.",
+    "source": {
+      "file": "I3336-25-26-Module-3.pdf",
+      "reference": "PDF page 28"
+    }
+  },
+  {
+    "id": "q047",
+    "difficulty": "Hard",
+    "topic": "Network defense",
+    "prompt": "During legitimate peak demand, one shared request cap rejects ordinary users alongside excessive clients. Which adjustment best preserves protection while reducing collateral blocking?",
+    "options": [
+      "Raise the shared limit above the maximum possible load",
+      "Keep the same limit and allow clients to retry without coordination",
+      "Tune scoped limits using observed legitimate demand",
+      "Apply the same cap independently at every application layer"
+    ],
+    "correctIndex": 2,
+    "explanation": "Limits can affect legitimate users. Tuning them to observed behavior retains resource protection while reducing unnecessary rejection.",
+    "source": {
+      "file": "I3336-25-26-Module-3.pdf",
+      "reference": "PDF page 35"
+    }
+  },
+  {
+    "id": "q048",
+    "difficulty": "Hard",
+    "topic": "Network defense",
+    "prompt": "A remote-access VPN uses strong encryption and verifies each user. A managed laptop is suspected of compromise during an active session. Which additional control most directly addresses the remaining risk?",
+    "options": [
+      "Strengthen tunnel encryption while retaining the same sessions",
+      "Reissue the gateway certificate and keep current access rules",
+      "Raise the VPN retry threshold for users with valid credentials",
+      "Verify the device and suspend its access if compromised"
+    ],
+    "correctIndex": 3,
+    "explanation": "Encryption protects traffic in transit. Remote access also depends on the endpoint's security and how much access it receives.",
+    "source": {
+      "file": "I3336-25-26-Module-3.pdf",
+      "reference": "PDF page 21"
+    }
+  },
+  {
+    "id": "q049",
+    "difficulty": "Normal",
+    "topic": "Identity & access",
+    "prompt": "A login form accepts a username and then checks evidence such as a password. Which function does the evidence check perform?",
+    "options": [
+      "Authentication of the claimed identity",
+      "Authorization of the user's requested actions",
+      "Accounting for the user's subsequent activity",
+      "Identification of a role allowed to edit settings"
+    ],
+    "correctIndex": 0,
+    "explanation": "Identification states who the user claims to be. Authentication verifies proof for that claim.",
+    "source": {
+      "file": "I3336-25-26-Module-4.pdf",
+      "reference": "PDF page 12"
+    }
+  },
+  {
+    "id": "q050",
+    "difficulty": "Normal",
+    "topic": "Identity & access",
+    "prompt": "In AAA, which function is responsible for audit records about actions taken?",
+    "options": [
+      "Checking a user's claimed identity",
+      "Accounting for user activity",
+      "Deciding whether a user can act",
+      "Maintaining service uptime"
+    ],
+    "correctIndex": 1,
+    "explanation": "Accounting supports auditing by recording actions and usage. Authentication checks identity and authorization checks permission.",
+    "source": {
+      "file": "I3336-25-26-Module-4.pdf",
+      "reference": "PDF page 15"
+    }
+  },
+  {
+    "id": "q051",
+    "difficulty": "Normal",
+    "topic": "Identity & access",
+    "prompt": "Which example uses a possession factor?",
+    "options": [
+      "A memorized passphrase",
+      "An answer to a personal question",
+      "A hardware token",
+      "A biometric fingerprint match"
+    ],
+    "correctIndex": 2,
+    "explanation": "Possession means something the user has. Passphrases and answers are knowledge factors, while biometrics are inherence factors.",
+    "source": {
+      "file": "I3336-25-26-Module-4.pdf",
+      "reference": "PDF page 36"
+    }
+  },
+  {
+    "id": "q052",
+    "difficulty": "Normal",
+    "topic": "Identity & access",
+    "prompt": "In an RBAC system, what normally groups permissions for assignment to users?",
+    "options": [
+      "Resource labels with clearance levels",
+      "Permissions chosen individually by data owners",
+      "Context attributes evaluated for each request",
+      "Roles that represent job responsibilities"
+    ],
+    "correctIndex": 3,
+    "explanation": "RBAC assigns permissions through roles. Labels, discretionary owner choices, and request attributes characterize different approaches.",
+    "source": {
+      "file": "I3336-25-26-Module-4.pdf",
+      "reference": "PDF page 66"
+    }
+  },
+  {
+    "id": "q053",
+    "difficulty": "Normal",
+    "topic": "Identity & access",
+    "prompt": "What is an identity provider's primary job?",
+    "options": [
+      "Authenticate identities and send identity information to applications",
+      "Determine the network route for every request",
+      "Replace every application's authorization policy",
+      "Store documents for every relying service"
+    ],
+    "correctIndex": 0,
+    "explanation": "The IdP verifies users and provides identity information that applications can use.",
+    "source": {
+      "file": "I3336-25-26-Module-4.pdf",
+      "reference": "PDF page 87"
+    }
+  },
+  {
+    "id": "q054",
+    "difficulty": "Medium",
+    "topic": "Identity & access",
+    "prompt": "Why do two users with the same password have different stored hashes when separately salted?",
+    "options": [
+      "The username makes every algorithm reversible",
+      "A different salt changes the input to each hash",
+      "Salts are used only during sign-out",
+      "The users must be using two-factor authentication"
+    ],
+    "correctIndex": 1,
+    "explanation": "A per-password salt changes the material hashed even when the entered password is the same.",
+    "source": {
+      "file": "I3336-25-26-Module-4.pdf",
+      "reference": "PDF page 31"
+    }
+  },
+  {
+    "id": "q055",
+    "difficulty": "Medium",
+    "topic": "Identity & access",
+    "prompt": "A login asks for a password and a memorized PIN. Why is this generally not MFA?",
+    "options": [
+      "A PIN is always a possession factor",
+      "A password is always an inherence factor",
+      "Both checks use the knowledge factor",
+      "MFA has no requirement for independent factors"
+    ],
+    "correctIndex": 2,
+    "explanation": "MFA combines independent factor types. Two things the user knows still belong to one type.",
+    "source": {
+      "file": "I3336-25-26-Module-4.pdf",
+      "reference": "PDF page 35"
+    }
+  },
+  {
+    "id": "q056",
+    "difficulty": "Medium",
+    "topic": "Identity & access",
+    "prompt": "A finance clerk creates a payment and a second employee must approve it. Which principle is used most directly?",
+    "options": [
+      "Need-to-know",
+      "Least privilege",
+      "Defense in depth",
+      "Separation of duties"
+    ],
+    "correctIndex": 3,
+    "explanation": "Splitting a sensitive action across independent people reduces unilateral control over the transaction.",
+    "source": {
+      "file": "I3336-25-26-Module-4.pdf",
+      "reference": "PDF page 55"
+    }
+  },
+  {
+    "id": "q057",
+    "difficulty": "Medium",
+    "topic": "Identity & access",
+    "prompt": "A document's security label and a user's clearance determine access under central rules. Which model fits?",
+    "options": [
+      "Mandatory Access Control",
+      "Discretionary Access Control by the file owner",
+      "Role-Based Access Control by job title alone",
+      "An open default policy"
+    ],
+    "correctIndex": 0,
+    "explanation": "MAC applies centrally mandated labels and clearance rules. Resource owners cannot freely override them.",
+    "source": {
+      "file": "I3336-25-26-Module-4.pdf",
+      "reference": "PDF page 64"
+    }
+  },
+  {
+    "id": "q058",
+    "difficulty": "Medium",
+    "topic": "Identity & access",
+    "prompt": "A student uses their home university login to access a trusted partner service. Which concept enables this?",
+    "options": [
+      "Local password synchronization only",
+      "Identity federation",
+      "Mandatory file labeling",
+      "Per-packet filtering"
+    ],
+    "correctIndex": 1,
+    "explanation": "Federation allows the partner to rely on identity asserted by the student's home organization.",
+    "source": {
+      "file": "I3336-25-26-Module-4.pdf",
+      "reference": "PDF page 92"
+    }
+  },
+  {
+    "id": "q059",
+    "difficulty": "Hard",
+    "topic": "Identity & access",
+    "prompt": "Clinicians in the same role can read assigned patient records. Which rule implements need-to-know when a clinician is covering a different ward for one shift?",
+    "options": [
+      "Allow all ward records whenever the clinician holds a care role",
+      "Allow records based on the ward where the clinician first signed in",
+      "Allow reads based on the current care assignment as well as role",
+      "Allow access until the clinician's long-term role is reassigned"
+    ],
+    "correctIndex": 2,
+    "explanation": "The task and assignment can change while the role stays the same. The access check must account for the current care need.",
+    "source": {
+      "file": "I3336-25-26-Module-4.pdf",
+      "reference": "PDF page 53"
+    }
+  },
+  {
+    "id": "q060",
+    "difficulty": "Hard",
+    "topic": "Identity & access",
+    "prompt": "One policy depends on department, patient-record sensitivity, and the device's current location. Which design evaluates all three without creating a separate role for every combination?",
+    "options": [
+      "Use RBAC roles based only on clinical job title",
+      "Use DAC to let record owners share with named users",
+      "Use MAC labels and compare a fixed clearance at login",
+      "Use ABAC to evaluate attributes on each request"
+    ],
+    "correctIndex": 3,
+    "explanation": "ABAC can evaluate subject, resource, and environment conditions together. Fixed roles, owner discretion, and clearance alone do not express this dynamic policy.",
+    "source": {
+      "file": "I3336-25-26-Module-4.pdf",
+      "reference": "PDF page 71"
+    }
+  },
+  {
+    "id": "q061",
+    "difficulty": "Hard",
+    "topic": "Identity & access",
+    "prompt": "An SSO rollout connects payroll and research to one identity provider. Which statement belongs in the security design review?",
+    "options": [
+      "Require MFA at the IdP and scope each application's access",
+      "Rely on individual application passwords to contain central compromise",
+      "Drop application authorization once the IdP verifies a user",
+      "Treat simultaneous access to both services as proof of compromise"
+    ],
+    "correctIndex": 0,
+    "explanation": "SSO reduces separate logins while concentrating authentication risk. Each service still needs its own authorization decisions.",
+    "source": {
+      "file": "I3336-25-26-Module-4.pdf",
+      "reference": "PDF page 91"
+    }
+  },
+  {
+    "id": "q062",
+    "difficulty": "Hard",
+    "topic": "Identity & access",
+    "prompt": "A user signs in normally. Hours later the same session makes a sensitive export request in unfamiliar device context. Which account control responds to the new evidence?",
+    "options": [
+      "Wait for the regular session timeout before reviewing the event",
+      "Require an additional verified factor before the export",
+      "Ask for a new password at the next scheduled password change",
+      "Use the existing approval from the start of the session"
+    ],
+    "correctIndex": 1,
+    "explanation": "Adaptive authentication responds to current risk, which can change after login. A step-up check is appropriate for a sensitive request in a changed context.",
+    "source": {
+      "file": "I3336-25-26-Module-4.pdf",
+      "reference": "PDF page 82"
+    }
+  },
+  {
+    "id": "q063",
+    "difficulty": "Hard",
+    "topic": "Identity & access",
+    "prompt": "A shared reporting API accepts authenticated users from multiple tenants. Which server check prevents a valid session from retrieving a report belonging to a different tenant?",
+    "options": [
+      "Check the session's validity and the format of the report identifier",
+      "Check whether the interface listed the report before the request",
+      "Check the requested report's tenant against the caller's permissions",
+      "Check that the report exists and was created by an active tenant"
+    ],
+    "correctIndex": 2,
+    "explanation": "A valid session and a well-formed or existing report identifier do not prove access. The server must authorize the specific object for the caller.",
+    "source": {
+      "file": "I3336-25-26-Module-4.pdf",
+      "reference": "PDF page 104"
+    }
+  },
+  {
+    "id": "q064",
+    "difficulty": "Normal",
+    "topic": "Operating system security",
+    "prompt": "Which set belongs in the trusted computing base?",
+    "options": [
+      "Every application that requests access to protected resources",
+      "All devices that can reach the service across the network",
+      "All records whose confidentiality depends on the security policy",
+      "Components relied on to enforce security policy"
+    ],
+    "correctIndex": 3,
+    "explanation": "The TCB consists of enforcing components that must work correctly for the policy to hold. Using or depending on the service does not automatically make a component part of the TCB.",
+    "source": {
+      "file": "I3336-25-26-Module-5.pdf",
+      "reference": "PDF page 13"
+    }
+  },
+  {
+    "id": "q065",
+    "difficulty": "Normal",
+    "topic": "Operating system security",
+    "prompt": "Which domain can execute privileged instructions and access operating-system internals?",
+    "options": [
+      "Kernel mode of the operating system",
+      "User mode of an ordinary process",
+      "The browser's application sandbox",
+      "A restricted user process's address space"
+    ],
+    "correctIndex": 0,
+    "explanation": "Kernel mode has privileged access. Ordinary programs run in user mode and request kernel operations through controlled interfaces.",
+    "source": {
+      "file": "I3336-25-26-Module-5.pdf",
+      "reference": "PDF page 14"
+    }
+  },
+  {
+    "id": "q066",
+    "difficulty": "Normal",
+    "topic": "Operating system security",
+    "prompt": "What is system hardening?",
+    "options": [
+      "Adding every optional service",
+      "Reducing exposure through secure configuration and removal of unnecessary components",
+      "Replacing monitoring with documentation",
+      "Allowing all software to run as administrator"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hardening reduces the active attack surface and establishes safer settings.",
+    "source": {
+      "file": "I3336-25-26-Module-5.pdf",
+      "reference": "PDF page 33"
+    }
+  },
+  {
+    "id": "q067",
+    "difficulty": "Normal",
+    "topic": "Operating system security",
+    "prompt": "An approved configuration calls for a service to be disabled. Weeks later it is enabled after a series of server changes. What is this situation called?",
+    "options": [
+      "Planned patch management",
+      "Separation of duties",
+      "Configuration drift",
+      "Least privilege enforcement"
+    ],
+    "correctIndex": 2,
+    "explanation": "Configuration drift is a change away from an approved baseline over time.",
+    "source": {
+      "file": "I3336-25-26-Module-5.pdf",
+      "reference": "PDF page 58"
+    }
+  },
+  {
+    "id": "q068",
+    "difficulty": "Medium",
+    "topic": "Operating system security",
+    "prompt": "How does process isolation limit faults or compromise?",
+    "options": [
+      "It gives all processes access to the same memory",
+      "It grants each process kernel privileges",
+      "It makes logging unnecessary",
+      "It separates processes' resources and restricts access between them"
+    ],
+    "correctIndex": 3,
+    "explanation": "Isolation constrains interactions so one process cannot freely affect another.",
+    "source": {
+      "file": "I3336-25-26-Module-5.pdf",
+      "reference": "PDF page 28"
+    }
+  },
+  {
+    "id": "q069",
+    "difficulty": "Medium",
+    "topic": "Operating system security",
+    "prompt": "An appliance is still using the vendor's default administrator password. What should the deployment team change first to address that finding?",
+    "options": [
+      "Replace or disable the default credentials",
+      "Restrict administration to a private network",
+      "Enforce encrypted management connections",
+      "Add monitoring for administrator logins"
+    ],
+    "correctIndex": 0,
+    "explanation": "The other measures may contribute protection, but only replacing or disabling the default credentials removes the weakness described.",
+    "source": {
+      "file": "I3336-25-26-Module-5.pdf",
+      "reference": "PDF page 39"
+    }
+  },
+  {
+    "id": "q070",
+    "difficulty": "Medium",
+    "topic": "Operating system security",
+    "prompt": "Which practice gives defenders evidence of an unexpected privileged action?",
+    "options": [
+      "Assigning each file a longer name",
+      "Logging and monitoring relevant system events",
+      "Increasing the number of listening services",
+      "Relying only on initial hardening"
+    ],
+    "correctIndex": 1,
+    "explanation": "Logs and monitoring provide visibility into actions after deployment.",
+    "source": {
+      "file": "I3336-25-26-Module-5.pdf",
+      "reference": "PDF page 44"
+    }
+  },
+  {
+    "id": "q071",
+    "difficulty": "Medium",
+    "topic": "Operating system security",
+    "prompt": "Why manage configurations through an automated baseline?",
+    "options": [
+      "To ensure manual exceptions are never visible",
+      "To remove the need to choose secure settings",
+      "To apply settings consistently and reduce unnoticed drift",
+      "To make every system run as root"
+    ],
+    "correctIndex": 2,
+    "explanation": "Automated baselines make expected settings repeatable and deviations easier to detect.",
+    "source": {
+      "file": "I3336-25-26-Module-5.pdf",
+      "reference": "PDF page 61"
+    }
+  },
+  {
+    "id": "q072",
+    "difficulty": "Hard",
+    "topic": "Operating system security",
+    "prompt": "The same parser runs in two services. The first can only read uploaded files. The second can read system files and write service configuration. What explains the difference in potential impact?",
+    "options": [
+      "The first service handles data in a different format",
+      "The two services have different patch installation schedules",
+      "The first service monitors fewer configuration settings",
+      "The second service gives the parser broader permissions"
+    ],
+    "correctIndex": 3,
+    "explanation": "The effect of a vulnerability depends in part on what its process can access. Limiting the parser to required files constrains harm.",
+    "source": {
+      "file": "I3336-25-26-Module-5.pdf",
+      "reference": "PDF page 29"
+    }
+  },
+  {
+    "id": "q073",
+    "difficulty": "Hard",
+    "topic": "Operating system security",
+    "prompt": "An exposed reporting service can be patched and does not need public access. Which plan provides both prevention and detection if one safeguard fails?",
+    "options": [
+      "Patch the service, restrict access, and monitor events",
+      "Patch and record its package version in the inventory",
+      "Restrict access and perform one authorized connectivity check",
+      "Monitor access patterns and review the service's deployment age"
+    ],
+    "correctIndex": 0,
+    "explanation": "These controls cover separate failure modes. A patch removes a known weakness, access restrictions limit exposure, and monitoring can reveal suspicious activity.",
+    "source": {
+      "file": "I3336-25-26-Module-5.pdf",
+      "reference": "PDF page 41"
+    }
+  },
+  {
+    "id": "q074",
+    "difficulty": "Hard",
+    "topic": "Operating system security",
+    "prompt": "A serious flaw affects a critical service. The vendor patch may interrupt operation, and only part of the service can be patched at once. Which plan best balances the risks?",
+    "options": [
+      "Patch every instance simultaneously to minimize the total rollout time",
+      "Prioritize exposed systems, test the patch, and stage the rollout",
+      "Test the patch on an isolated service and delay the exposed instances indefinitely",
+      "Postpone deployment until a scheduled platform replacement"
+    ],
+    "correctIndex": 1,
+    "explanation": "Exposure affects urgency. Testing and staging reduce availability risk while addressing the vulnerability in an informed order.",
+    "source": {
+      "file": "I3336-25-26-Module-5.pdf",
+      "reference": "PDF page 62"
+    }
+  },
+  {
+    "id": "q075",
+    "difficulty": "Hard",
+    "topic": "Operating system security",
+    "prompt": "A private dashboard authenticates users, but its reports are served from publicly readable storage. What should an access review require?",
+    "options": [
+      "Enforce stronger authentication on the dashboard login",
+      "Add a second approval step to the dashboard's settings",
+      "Restrict storage reads to callers authorized for each report",
+      "Log each dashboard login with the user's department"
+    ],
+    "correctIndex": 2,
+    "explanation": "The storage exposure offers a separate path to the data. The protection must cover that path as well as the dashboard.",
+    "source": {
+      "file": "I3336-25-26-Module-5.pdf",
+      "reference": "PDF page 70"
+    }
+  },
+  {
+    "id": "q076",
+    "difficulty": "Normal",
+    "topic": "Web security",
+    "prompt": "What does it mean that HTTP is stateless?",
+    "options": [
+      "A web server cannot store any records",
+      "HTTP automatically associates every request with a person",
+      "Browsers cannot maintain a session",
+      "Each request is independent at the protocol level"
+    ],
+    "correctIndex": 3,
+    "explanation": "Applications add state using mechanisms such as session tokens and cookies.",
+    "source": {
+      "file": "I3336-25-26-Module-6.pdf",
+      "reference": "PDF page 28"
+    }
+  },
+  {
+    "id": "q077",
+    "difficulty": "Normal",
+    "topic": "Web security",
+    "prompt": "What does HTTPS primarily protect?",
+    "options": [
+      "The contents of web traffic in transit",
+      "Access decisions on the server",
+      "Validity of a submitted order amount",
+      "Confidentiality of browser storage after download"
+    ],
+    "correctIndex": 0,
+    "explanation": "HTTPS protects the communication channel using TLS. Application logic and stored data require protections of their own.",
+    "source": {
+      "file": "I3336-25-26-Module-6.pdf",
+      "reference": "PDF page 31"
+    }
+  },
+  {
+    "id": "q078",
+    "difficulty": "Normal",
+    "topic": "Web security",
+    "prompt": "A web application accepts values calculated in the browser. At which point do those values cross into the server's trust domain?",
+    "options": [
+      "When the browser computes the values for display",
+      "When the server receives the browser's request",
+      "When the browser updates a local interface field",
+      "When the user opens another page in the same browser"
+    ],
+    "correctIndex": 1,
+    "explanation": "The browser-to-server boundary is where supplied values reach code that must validate them. Browser-side calculations cannot establish their trustworthiness.",
+    "source": {
+      "file": "I3336-25-26-Module-6.pdf",
+      "reference": "PDF page 18"
+    }
+  },
+  {
+    "id": "q079",
+    "difficulty": "Normal",
+    "topic": "Web security",
+    "prompt": "What is the aim of output encoding before rendering user text?",
+    "options": [
+      "Reject input outside allowed data types",
+      "Limit which users can see the response",
+      "Keep text from becoming active markup",
+      "Verify that the connection uses encryption"
+    ],
+    "correctIndex": 2,
+    "explanation": "Encoding is specific to the output context. Input validation checks what enters the application and authorization controls who can act.",
+    "source": {
+      "file": "I3336-25-26-Module-6.pdf",
+      "reference": "PDF page 37"
+    }
+  },
+  {
+    "id": "q080",
+    "difficulty": "Normal",
+    "topic": "Web security",
+    "prompt": "What can a cookie be used for in session management?",
+    "options": [
+      "Guarantee that every action is authorized",
+      "Replace server-side session validation",
+      "Make HTTP a stateful transport",
+      "Carry a session identifier between requests"
+    ],
+    "correctIndex": 3,
+    "explanation": "Cookies can transport an identifier so the application can associate requests with a session.",
+    "source": {
+      "file": "I3336-25-26-Module-6.pdf",
+      "reference": "PDF page 30"
+    }
+  },
+  {
+    "id": "q081",
+    "difficulty": "Medium",
+    "topic": "Web security",
+    "prompt": "Which defensive design keeps database query structure separate from user input?",
+    "options": [
+      "Parameterized queries",
+      "String concatenation after checking input length",
+      "Client-side formatting alone",
+      "A database account with more privileges"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bound parameters transmit input as data and keep it separate from the query's structure.",
+    "source": {
+      "file": "I3336-25-26-Module-6.pdf",
+      "reference": "PDF page 79"
+    }
+  },
+  {
+    "id": "q082",
+    "difficulty": "Medium",
+    "topic": "Web security",
+    "prompt": "A page displays comments from users. Which defense directly protects the HTML rendering step?",
+    "options": [
+      "Increasing database permissions",
+      "Context-appropriate output encoding",
+      "Changing the HTTP server's IP address",
+      "Checking the session once at login"
+    ],
+    "correctIndex": 1,
+    "explanation": "Encoding text for the HTML context prevents it being interpreted as page markup or script.",
+    "source": {
+      "file": "I3336-25-26-Module-6.pdf",
+      "reference": "PDF page 80"
+    }
+  },
+  {
+    "id": "q083",
+    "difficulty": "Medium",
+    "topic": "Web security",
+    "prompt": "Which cookie attribute prevents browser JavaScript from reading the session cookie?",
+    "options": [
+      "Secure",
+      "SameSite",
+      "HttpOnly",
+      "Expires"
+    ],
+    "correctIndex": 2,
+    "explanation": "HttpOnly restricts script access. Secure controls transmission over HTTPS and SameSite controls cross-site sending behavior.",
+    "source": {
+      "file": "I3336-25-26-Module-6.pdf",
+      "reference": "PDF page 82"
+    }
+  },
+  {
+    "id": "q084",
+    "difficulty": "Medium",
+    "topic": "Web security",
+    "prompt": "When should the server check whether a user may edit a resource?",
+    "options": [
+      "Only when showing the edit button",
+      "Only when the user first visits the homepage",
+      "Only when the request has no session",
+      "On each relevant edit request"
+    ],
+    "correctIndex": 3,
+    "explanation": "The authorization decision belongs at the server and must cover the particular resource and action.",
+    "source": {
+      "file": "I3336-25-26-Module-6.pdf",
+      "reference": "PDF page 83"
+    }
+  },
+  {
+    "id": "q085",
+    "difficulty": "Medium",
+    "topic": "Web security",
+    "prompt": "Which mechanism helps the server verify that a sensitive form submission originates from the intended application flow?",
+    "options": [
+      "A validated anti-CSRF token",
+      "A user-selected theme",
+      "A longer URL path with no verification",
+      "An encoded response title"
+    ],
+    "correctIndex": 0,
+    "explanation": "A server-validated anti-CSRF token adds request evidence beyond automatically attached cookies.",
+    "source": {
+      "file": "I3336-25-26-Module-6.pdf",
+      "reference": "PDF page 84"
+    }
+  },
+  {
+    "id": "q086",
+    "difficulty": "Hard",
+    "topic": "Web security",
+    "prompt": "A checkout page calculates a total before sending the order. The server already verifies that the submitted amount is positive. Which added check enforces the pricing rule?",
+    "options": [
+      "Validate the submitted total's decimal precision and currency",
+      "Recalculate the total from trusted prices and eligible discounts",
+      "Ensure the submitted total falls within the allowed order range",
+      "Check the customer has a valid session before accepting the total"
+    ],
+    "correctIndex": 1,
+    "explanation": "Input format and identity checks are useful, but neither verifies a business calculation. The server must derive the amount from records it trusts.",
+    "source": {
+      "file": "I3336-25-26-Module-6.pdf",
+      "reference": "PDF page 85"
+    }
+  },
+  {
+    "id": "q087",
+    "difficulty": "Hard",
+    "topic": "Web security",
+    "prompt": "A billing app already sets Secure and HttpOnly on its session cookie. Which change adds protection specifically for state-changing requests initiated from another site?",
+    "options": [
+      "Rotate session identifiers after successful login",
+      "Shorten the expiration of inactive billing sessions",
+      "Validate an anti-CSRF token on billing changes",
+      "Restrict which scripts may execute using CSP"
+    ],
+    "correctIndex": 2,
+    "explanation": "A request-bound CSRF token addresses cross-site submissions carrying a valid session. The alternatives address session lifecycle or script execution.",
+    "source": {
+      "file": "I3336-25-26-Module-6.pdf",
+      "reference": "PDF pages 82, 84"
+    }
+  },
+  {
+    "id": "q088",
+    "difficulty": "Hard",
+    "topic": "Web security",
+    "prompt": "A reporting service needs read access to summary rows. A separate migration job updates the schema. Which design best limits the damage if the reporting service fails?",
+    "options": [
+      "Share a migration identity and log all reporting queries",
+      "Use one application identity with write access to summary rows",
+      "Share a read identity that can read the entire database",
+      "Use distinct identities and limit the reporter to reading summary rows"
+    ],
+    "correctIndex": 3,
+    "explanation": "The reporting service needs neither schema privileges nor unrestricted reads. Separate identities let each component receive only its required authority.",
+    "source": {
+      "file": "I3336-25-26-Module-6.pdf",
+      "reference": "PDF page 39"
+    }
+  },
+  {
+    "id": "q089",
+    "difficulty": "Hard",
+    "topic": "Web security",
+    "prompt": "An export service cannot reach the policy server. The user's session is valid and the request format passes validation. What response meets a fail-secure requirement?",
+    "options": [
+      "Defer export until the resource-level policy check succeeds",
+      "Approve the export based on the last successful user login",
+      "Apply the general authenticated-user rule during the outage",
+      "Accept the export if the frontend reported that the option was enabled"
+    ],
+    "correctIndex": 0,
+    "explanation": "A known identity and a well-formed request are insufficient to authorize a restricted export. A failed policy check cannot establish permission.",
+    "source": {
+      "file": "I3336-25-26-Module-6.pdf",
+      "reference": "PDF page 43"
+    }
+  },
+  {
+    "id": "q090",
+    "difficulty": "Hard",
+    "topic": "Web security",
+    "prompt": "A comments page uses output encoding, but a newly added display path skips it. What protection can a well-configured Content Security Policy add while the rendering bug is fixed?",
+    "options": [
+      "Revalidate the user's authorization on the server",
+      "Restrict the sources from which the browser can execute scripts",
+      "Convert the unencoded comment into plain text",
+      "Remove unsafe comments from persistent storage"
+    ],
+    "correctIndex": 1,
+    "explanation": "CSP provides an additional browser enforcement layer. Context-aware output encoding remains necessary to render untrusted text safely.",
+    "source": {
+      "file": "I3336-25-26-Module-6.pdf",
+      "reference": "PDF page 80"
+    }
+  },
+  {
+    "id": "q091",
+    "difficulty": "Normal",
+    "topic": "Secure development",
+    "prompt": "What is shift-left security?",
+    "options": [
+      "Run the first security review after deployment only",
+      "Move permissions into the browser",
+      "Bring security activities earlier into development",
+      "Postpone design decisions until testing"
+    ],
+    "correctIndex": 2,
+    "explanation": "Earlier checks help find design and implementation issues before downstream work depends on them.",
+    "source": {
+      "file": "I3336-25-26-Module-7.pdf",
+      "reference": "PDF page 14"
+    }
+  },
+  {
+    "id": "q092",
+    "difficulty": "Normal",
+    "topic": "Secure development",
+    "prompt": "What distinguishes a secure software development lifecycle?",
+    "options": [
+      "Security sign-off is performed once at release",
+      "Security reviews begin only after an incident",
+      "Security checks apply only to third-party dependencies",
+      "Security activities are integrated across stages"
+    ],
+    "correctIndex": 3,
+    "explanation": "SSDLC includes security from planning and design through verification, release, and operations.",
+    "source": {
+      "file": "I3336-25-26-Module-7.pdf",
+      "reference": "PDF page 18"
+    }
+  },
+  {
+    "id": "q093",
+    "difficulty": "Normal",
+    "topic": "Secure development",
+    "prompt": "What does DevSecOps emphasize?",
+    "options": [
+      "Security integrated into development and operational delivery",
+      "Keeping security entirely outside delivery teams",
+      "Performing only manual release approval",
+      "Avoiding automation in all security work"
+    ],
+    "correctIndex": 0,
+    "explanation": "DevSecOps embeds shared security responsibility and checks in the delivery process.",
+    "source": {
+      "file": "I3336-25-26-Module-7.pdf",
+      "reference": "PDF page 27"
+    }
+  },
+  {
+    "id": "q094",
+    "difficulty": "Normal",
+    "topic": "Secure development",
+    "prompt": "What is the main security risk introduced by an external application library?",
+    "options": [
+      "Unauthorized use of a shared account",
+      "Supply-chain compromise",
+      "Exposure through a public storage policy",
+      "Unreliable transport between two services"
+    ],
+    "correctIndex": 1,
+    "explanation": "Libraries bring externally maintained code into the application. A compromised or vulnerable dependency can therefore affect the product.",
+    "source": {
+      "file": "I3336-25-26-Module-7.pdf",
+      "reference": "PDF page 47"
+    }
+  },
+  {
+    "id": "q095",
+    "difficulty": "Medium",
+    "topic": "Secure development",
+    "prompt": "Which is a testable security acceptance criterion for a student portal?",
+    "options": [
+      "The portal feels secure to users",
+      "The interface has a modern look",
+      "A student can only retrieve records they are authorized to see",
+      "The team will consider adding security later"
+    ],
+    "correctIndex": 2,
+    "explanation": "A criterion states a measurable behavior that can be verified before acceptance.",
+    "source": {
+      "file": "I3336-25-26-Module-7.pdf",
+      "reference": "PDF page 34"
+    }
+  },
+  {
+    "id": "q096",
+    "difficulty": "Medium",
+    "topic": "Secure development",
+    "prompt": "Why mark trust boundaries during architecture review?",
+    "options": [
+      "To choose a common color for internal systems",
+      "To avoid documenting data flows",
+      "To assign the same trust to every service",
+      "To decide where identity, permissions, and input need verification"
+    ],
+    "correctIndex": 3,
+    "explanation": "Trust boundaries tell reviewers where assumptions about an input or caller change.",
+    "source": {
+      "file": "I3336-25-26-Module-7.pdf",
+      "reference": "PDF page 38"
+    }
+  },
+  {
+    "id": "q097",
+    "difficulty": "Medium",
+    "topic": "Secure development",
+    "prompt": "Which approach fits secure handling of application secrets?",
+    "options": [
+      "Store them in managed secret storage with limited access",
+      "Commit them as ordinary configuration in version control",
+      "Expose them in browser bundles for convenience",
+      "Print all secrets with each test log"
+    ],
+    "correctIndex": 0,
+    "explanation": "Managed storage and scoped access reduce accidental disclosure during development and deployment.",
+    "source": {
+      "file": "I3336-25-26-Module-7.pdf",
+      "reference": "PDF page 46"
+    }
+  },
+  {
+    "id": "q098",
+    "difficulty": "Medium",
+    "topic": "Secure development",
+    "prompt": "What extra question does security verification ask beyond a functional test?",
+    "options": [
+      "Can an authorized user complete the documented happy path?",
+      "Can a user perform actions they should be prohibited from taking?",
+      "Does the main screen open at the expected size?",
+      "Does a known valid request return its usual data?"
+    ],
+    "correctIndex": 1,
+    "explanation": "Security verification includes checking behaviors under misuse and unauthorized requests.",
+    "source": {
+      "file": "I3336-25-26-Module-7.pdf",
+      "reference": "PDF page 50"
+    }
+  },
+  {
+    "id": "q099",
+    "difficulty": "Hard",
+    "topic": "Secure development",
+    "prompt": "A source scanner passes a payment workflow. The policy requires different users to create and approve a payment. What evidence best verifies the rule?",
+    "options": [
+      "A functional test confirms an approver can approve some payments",
+      "A source scan reports no insecure dependency versions",
+      "A targeted test confirms a creator's approval request is denied",
+      "A deployment check confirms approved payments are logged"
+    ],
+    "correctIndex": 2,
+    "explanation": "The requirement concerns a caller's relationship to a particular payment. A negative authorization test verifies separation of duties for that case.",
+    "source": {
+      "file": "I3336-25-26-Module-7.pdf",
+      "reference": "PDF page 48"
+    }
+  },
+  {
+    "id": "q100",
+    "difficulty": "Hard",
+    "topic": "Secure development",
+    "prompt": "A team releases weekly and must catch both vulnerable dependencies and mistakes in approval logic. Which release plan fits DevSecOps best?",
+    "options": [
+      "Review workflow logic after incidents and scan each release",
+      "Run a dependency inventory and rely on existing functional tests",
+      "Review workflow logic at design time and scan libraries once a year",
+      "Automate dependency checks and review high-risk workflow logic"
+    ],
+    "correctIndex": 3,
+    "explanation": "Repeatable checks belong in delivery, while context-dependent business rules need focused review and verification.",
+    "source": {
+      "file": "I3336-25-26-Module-7.pdf",
+      "reference": "PDF page 54"
+    }
+  },
+  {
+    "id": "q101",
+    "difficulty": "Hard",
+    "topic": "Secure development",
+    "prompt": "An incident review finds that an authorization rule was missing from the original requirements. The vulnerable endpoint has been fixed. Which follow-up most directly prevents recurrence?",
+    "options": [
+      "Add the rule to requirements and a regression test to delivery",
+      "Record the incident details and retain the original test suite",
+      "Add an alert for every request to the fixed endpoint",
+      "Repeat the deployment with a stricter infrastructure baseline"
+    ],
+    "correctIndex": 0,
+    "explanation": "Incident lessons should improve the requirements and verification that previously missed the rule. Monitoring and evidence retention are complementary.",
+    "source": {
+      "file": "I3336-25-26-Module-7.pdf",
+      "reference": "PDF page 61"
+    }
+  },
+  {
+    "id": "q102",
+    "difficulty": "Hard",
+    "topic": "Secure development",
+    "prompt": "A build passes review, but the release enables development debug settings on a public server. Which control detects the gap before traffic reaches the server?",
+    "options": [
+      "Repeat the feature's functional tests with development settings",
+      "Check live production settings against the approved hardening baseline",
+      "Re-run the static scanner on the same application source",
+      "Review dependency versions in the build before deployment"
+    ],
+    "correctIndex": 1,
+    "explanation": "Deployment configuration can differ from the reviewed build. Checking production settings verifies the environment in which the software will run.",
+    "source": {
+      "file": "I3336-25-26-Module-7.pdf",
+      "reference": "PDF page 58"
+    }
+  },
+  {
+    "id": "q103",
+    "difficulty": "Normal",
+    "topic": "Case studies",
+    "prompt": "After patient records appear for sale, investigators trace them to a hospital's research analytics environment. Which asset did the exposure involve?",
+    "options": [
+      "The VPN gateway",
+      "The research application code",
+      "Patient datasets",
+      "The firewall's traffic logs"
+    ],
+    "correctIndex": 2,
+    "explanation": "The case identifies the data originating in research analytics as the exposed asset. The systems around it are part of the environment.",
+    "source": {
+      "file": "I3336-25-26-Case-Studies-and-Questions.pdf",
+      "reference": "PDF page 2"
+    }
+  },
+  {
+    "id": "q104",
+    "difficulty": "Normal",
+    "topic": "Case studies",
+    "prompt": "Someone accesses an instructor account in a university portal and modifies exam materials. Which property of the materials is directly impaired?",
+    "options": [
+      "Confidentiality",
+      "Availability",
+      "Authenticity of the network connection",
+      "Integrity"
+    ],
+    "correctIndex": 3,
+    "explanation": "Unauthorized changes undermine the correctness of the assessment material.",
+    "source": {
+      "file": "I3336-25-26-Case-Studies-and-Questions.pdf",
+      "reference": "PDF page 64"
+    }
+  },
+  {
+    "id": "q105",
+    "difficulty": "Medium",
+    "topic": "Case studies",
+    "prompt": "University logs show that a shared departmental assistant account changed a record. Several employees use the login. What limitation does this create for the investigation?",
+    "options": [
+      "The account record cannot establish which employee acted",
+      "The timestamp no longer identifies when the action occurred",
+      "The record cannot show which account was used",
+      "The account's permissions cannot be determined from policy"
+    ],
+    "correctIndex": 0,
+    "explanation": "A shared identity weakens individual attribution even if the action, time, and account are logged.",
+    "source": {
+      "file": "I3336-25-26-Case-Studies-and-Questions.pdf",
+      "reference": "PDF page 64"
+    }
+  },
+  {
+    "id": "q106",
+    "difficulty": "Medium",
+    "topic": "Case studies",
+    "prompt": "A supplier's signed updates reach hundreds of customers. Several engineers share administrative privileges on systems involved in delivery. Which asset should receive stronger access controls to protect what customers install?",
+    "options": [
+      "The public site documenting release changes",
+      "The build server producing release artifacts",
+      "The server receiving customer support requests",
+      "The portal displaying employee training records"
+    ],
+    "correctIndex": 1,
+    "explanation": "The build server is part of the path that creates artifacts for all customers. Protecting its administration limits risk to downstream releases.",
+    "source": {
+      "file": "I3336-25-26-Case-Studies-and-Questions.pdf",
+      "reference": "PDF page 33"
+    }
+  },
+  {
+    "id": "q107",
+    "difficulty": "Hard",
+    "topic": "Case studies",
+    "prompt": "A hospital sees unusual VPN sign-ins and rising after-hours HTTPS traffic from a research server. Firewall rules allow it and the IDS finds no signature. Which investigation best tests whether the transfers were legitimate?",
+    "options": [
+      "Use only firewall allow logs to identify the approved transfers",
+      "Review only failed VPN attempts during the traffic spikes",
+      "Correlate account, data-access, and network records against expected use",
+      "Check the IDS signature update time and classify all prior transfers"
+    ],
+    "correctIndex": 2,
+    "explanation": "An allowed connection can carry unexpected activity. Identity, application, and network evidence together help distinguish approved use from an incident.",
+    "source": {
+      "file": "I3336-25-26-Case-Studies-and-Questions.pdf",
+      "reference": "PDF page 2"
+    }
+  },
+  {
+    "id": "q108",
+    "difficulty": "Hard",
+    "topic": "Case studies",
+    "prompt": "A supplier finds that a compromised build environment produced a harmful update. The update was signed and delivered over HTTPS. Which design lesson follows?",
+    "options": [
+      "Add an extra transport encryption layer to validate build behavior",
+      "Use a longer certificate lifetime so customers can verify updates",
+      "Require clients to confirm download completion before installing",
+      "Verify the build and its artifacts before the trusted signing step"
+    ],
+    "correctIndex": 3,
+    "explanation": "A trusted signature and protected delivery can verify provenance and transport integrity. Build safeguards are needed to establish confidence in what was produced.",
+    "source": {
+      "file": "I3336-25-26-Case-Studies-and-Questions.pdf",
+      "reference": "PDF page 33"
+    }
+  },
+  {
+    "id": "q109",
+    "difficulty": "Normal",
+    "topic": "Network defense",
+    "prompt": "What information does a basic packet-filtering firewall use to make a decision?",
+    "options": [
+      "Packet header fields such as protocol and port",
+      "A user's document classification clearance",
+      "Application audit events from other hosts",
+      "Software signatures from a build server"
+    ],
+    "correctIndex": 0,
+    "explanation": "The packet-filtering model applies rules to fields in the header. Application-aware inspection and event correlation are different functions.",
+    "source": {
+      "file": "I3336-25-26-Module-3.pdf",
+      "reference": "PDF page 10"
+    }
+  },
+  {
+    "id": "q110",
+    "difficulty": "Medium",
+    "topic": "Identity & access",
+    "prompt": "An employee uses a company laptop on the internal network. Under Zero Trust, how should a protected service treat a new request?",
+    "options": [
+      "Grant access because the laptop is company owned",
+      "Verify identity and authorization for the request",
+      "Grant access whenever the source network is internal",
+      "Use the device's hostname as evidence of permission"
+    ],
+    "correctIndex": 1,
+    "explanation": "Zero Trust rejects implicit trust based on device ownership or network location. Request validation is still necessary.",
+    "source": {
+      "file": "I3336-25-26-Module-4.pdf",
+      "reference": "PDF page 80"
+    }
+  },
+  {
+    "id": "q111",
+    "difficulty": "Hard",
+    "topic": "Network defense",
+    "prompt": "A service is unreachable during a traffic flood because its upstream link is saturated. The host firewall already discards the excess. Where should the team add mitigation to preserve that link?",
+    "options": [
+      "At the application after requests pass through the link",
+      "On the host interface after traffic reaches the link",
+      "Before the link at an upstream filtering or scrubbing service",
+      "In the log collector that receives application events"
+    ],
+    "correctIndex": 2,
+    "explanation": "Once the upstream link is saturated, local filtering cannot recover its capacity. Filtering or distribution before the bottleneck addresses that constraint.",
+    "source": {
+      "file": "I3336-25-26-Module-3.pdf",
+      "reference": "PDF page 34"
+    }
+  },
+  {
+    "id": "q112",
+    "difficulty": "Normal",
+    "topic": "Foundations",
+    "prompt": "Which objective protects a student's records from being read by an unauthorized person?",
+    "options": [
+      "Integrity",
+      "Availability",
+      "Accountability",
+      "Confidentiality"
+    ],
+    "correctIndex": 3,
+    "explanation": "Confidentiality limits disclosure to authorized people or processes. Integrity concerns changes and availability concerns timely access.",
+    "source": {
+      "file": "I3336-25-26-Module-1.pdf",
+      "reference": "PDF page 66"
+    }
+  },
+  {
+    "id": "q113",
+    "difficulty": "Medium",
+    "topic": "Web security",
+    "prompt": "A user signs out of a web application while an active session still exists on the server. What should logout do?",
+    "options": [
+      "Invalidate that session on the server",
+      "Close the browser tab and keep the session active",
+      "Regenerate the display name shown on the page",
+      "Keep the session valid until the next sign-in"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sign-out must end the server's acceptance of the session. Removing a visible screen alone does not end authenticated state.",
+    "source": {
+      "file": "I3336-25-26-Module-6.pdf",
+      "reference": "PDF page 81"
+    }
+  },
+  {
+    "id": "q114",
+    "difficulty": "Hard",
+    "topic": "Operating system security",
+    "prompt": "An approved port restriction is properly deployed across servers, then disappears on one after an emergency change. Which follow-up addresses the underlying control gap?",
+    "options": [
+      "Update all package versions and rely on patch history as evidence of configuration",
+      "Compare active settings with the approved baseline and correct drift",
+      "Increase login logging and use it as the sole record of system configuration",
+      "Clone the changed server to make the rest of the fleet match"
+    ],
+    "correctIndex": 1,
+    "explanation": "The issue is drift from an approved configuration. Baseline comparison identifies the deviation, and controlled remediation restores the intended state.",
+    "source": {
+      "file": "I3336-25-26-Module-5.pdf",
+      "reference": "PDF page 57"
+    }
+  }
+]
