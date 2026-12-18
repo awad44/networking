@@ -28,8 +28,29 @@ const resourcesView = () => `<section class="lecture-resources" aria-labelledby=
     <article class="resource-card"><span class="badge">PPTX · 30 slides · 0.59 MB</span><h3>Lecture 04 · QoS Fundamentals &amp; Traffic Shaping</h3><p>QoS metrics, application requirements, classification and marking, leaky/token buckets, policing, shaping and Linux traffic control.</p><small>IN403_Lecture04_QoS_Fundamentals_Traffic_Shaping.pptx</small><div class="resource-actions"><a href="./resources/lecture04-view.html" target="_blank" rel="noopener">View Lecture 04 slide text ↗</a><a href="./resources/IN403_Lecture04_QoS_Fundamentals_Traffic_Shaping.pptx" download>Download Lecture 04 PPTX ↓</a></div><details class="pdf-preview"><summary>Preview Lecture 04 slide text here</summary><iframe title="Lecture 04 slide-text preview" loading="lazy" src="./resources/lecture04-view.html"></iframe></details><p class="resource-note">Preview shows searchable slide text. Download the original for diagrams, layout and animations.</p></article>
     <article class="resource-card"><span class="badge">PPTX · 26 slides · 0.51 MB</span><h3>Lecture 05 · Scheduling &amp; IntServ</h3><p>Packet scheduling, WFQ/DRR, RED/WRED, Guaranteed and Controlled-Load services, RSVP signaling and scalability.</p><small>IN403_Lecture05_Scheduling_IntServ.pptx</small><div class="resource-actions"><a href="./resources/lecture05-view.html" target="_blank" rel="noopener">View Lecture 05 slide text ↗</a><a href="./resources/IN403_Lecture05_Scheduling_IntServ.pptx" download>Download Lecture 05 PPTX ↓</a></div><details class="pdf-preview"><summary>Preview Lecture 05 slide text here</summary><iframe title="Lecture 05 slide-text preview" loading="lazy" src="./resources/lecture05-view.html"></iframe></details><p class="resource-note">Preview shows searchable slide text. Download the original for diagrams, layout and animations.</p></article>
     <article class="resource-card"><span class="badge">PPTX · 28 slides · 0.61 MB</span><h3>Lecture 06 · Differentiated Services (DiffServ)</h3><p>DSCP and per-hop behaviors, EF/AF/CS/default, edge conditioning, domain policies, MPLS QoS and design guidelines.</p><small>IN403_Lecture06_DiffServ.pptx</small><div class="resource-actions"><a href="./resources/lecture06-view.html" target="_blank" rel="noopener">View Lecture 06 slide text ↗</a><a href="./resources/IN403_Lecture06_DiffServ.pptx" download>Download Lecture 06 PPTX ↓</a></div><details class="pdf-preview"><summary>Preview Lecture 06 slide text here</summary><iframe title="Lecture 06 slide-text preview" loading="lazy" src="./resources/lecture06-view.html"></iframe></details><p class="resource-note">Preview shows searchable slide text. Download the original for diagrams, layout and animations.</p></article>
-    <article class="resource-card"><span class="badge">PDF · 18 pages · 0.90 MB</span><h3>Lecture 07 · NFV Concepts &amp; Architecture</h3><p>NFV motivation, VNFs/CNFs, ETSI architecture and reference points, deployment models, DPDK, SR-IOV, SmartNICs and XDP.</p><small>IN403_Lecture07_NFV_Concepts_Architecture.pdf</small><div class="resource-actions"><a href="./resources/IN403_Lecture07_NFV_Concepts_Architecture.pdf" target="_blank" rel="noopener">Open Lecture 07 PDF ↗</a><a href="./resources/IN403_Lecture07_NFV_Concepts_Architecture.pdf" download>Download Lecture 07 ↓</a></div><details class="pdf-preview"><summary>Preview Lecture 07 here</summary><iframe title="Lecture 07 PDF preview" loading="lazy" src="./resources/IN403_Lecture07_NFV_Concepts_Architecture.pdf#toolbar=1"></iframe><p>If your browser cannot display the preview, use Open Lecture 07 PDF above.</p></details></article>
-    ${powerpointCard("07", "NFV Concepts & Architecture", "Physical and virtual functions, ETSI reference points, deployment choices and packet-processing performance.", "IN403_Lecture07_NFV_Concepts_Architecture.pptx", 18, "0.08")}
+    <article class="resource-card">
+      <div class="resource-formats">
+        <span class="badge">PDF · 18 pages · 0.90 MB</span>
+        <span class="badge">PPTX · 18 slides · 0.08 MB</span>
+      </div>
+      <h3>Lecture 07 · NFV Concepts &amp; Architecture</h3>
+      <p>Physical and virtual network functions, ETSI architecture, deployment models and packet-processing performance.</p>
+      <div class="resource-actions format-actions">
+        <a href="./resources/IN403_Lecture07_NFV_Concepts_Architecture.pdf" target="_blank" rel="noopener">Open PDF ↗</a>
+        <a href="./resources/IN403_Lecture07_NFV_Concepts_Architecture.pdf" title="IN403_Lecture07_NFV_Concepts_Architecture.pdf" download>Download PDF ↓</a>
+        <a href="./resources/lecture07-view.html" target="_blank" rel="noopener">View slide text ↗</a>
+        <a href="./resources/IN403_Lecture07_NFV_Concepts_Architecture.pptx" title="IN403_Lecture07_NFV_Concepts_Architecture.pptx" download>Download PPTX ↓</a>
+      </div>
+      <details class="pdf-preview">
+        <summary>Preview PDF here</summary>
+        <iframe title="Lecture 07 PDF preview" loading="lazy" src="./resources/IN403_Lecture07_NFV_Concepts_Architecture.pdf#toolbar=1"></iframe>
+        <p>If the preview is unavailable, use Open PDF above.</p>
+      </details>
+      <details class="pdf-preview">
+        <summary>Preview searchable slide text here</summary>
+        <iframe title="Lecture 07 slide-text preview" loading="lazy" src="./resources/lecture07-view.html"></iframe>
+      </details>
+    </article>
     ${powerpointCard("08", "NFV MANO, Service Chaining & Benefits", "Service orders, descriptors, VNF lifecycles and traffic steering, with a worked example for 5,000 branches.", "IN403_Lecture08_NFV_MANO_Chaining_Benefits.pptx", 27, "0.70")}
     ${powerpointCard("09", "SDN Concepts & Architecture", "Network planes, controller interfaces, flow tables, deployment models and path updates after a link failure.", "IN403_Lecture09_SDN_Concepts_Architecture.pptx", 33, "0.13")}
   </div>

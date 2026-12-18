@@ -14,8 +14,7 @@ Choose one or more lectures, an optional topic and practice or exam mode. Select
 | 04 | QoS Fundamentals and Traffic Shaping | PPTX, 30 slides | q046–q060 |
 | 05 | Scheduling and IntServ | PPTX, 26 slides | q061–q075 |
 | 06 | DiffServ | PPTX, 28 slides | q076–q090 |
-| 07 | NFV Concepts and Architecture | PDF, 18 pages | q091–q105 |
-| 07 | NFV Concepts and Architecture | PPTX, 18 slides | q106–q120 |
+| 07 | NFV Concepts and Architecture | PDF, 18 pages and PPTX, 18 slides | q091–q105 (PDF) and q106–q120 (PPTX) |
 | 08 | NFV MANO, Service Chaining and Benefits | PPTX, 27 slides | q121–q135 |
 | 09 | SDN Concepts and Architecture | PPTX, 33 slides | q136–q150 |
 
