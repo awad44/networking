@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lecture 07 · NFV Concepts &amp; Architecture · Advanced Network 403</title>
+  <link rel="stylesheet" href="slide-view.css">
+  <script src="slide-view.js" defer></script>
+</head>
+<body>
+<main>
+  <a href="../" target="_top">← Advanced Network 403</a>
+  <h1>Lecture 07 · NFV Concepts &amp; Architecture</h1>
+  <p>18 slides in PowerPoint order. Download the original for diagrams, animations and slide layout.</p>
+  <a href="IN403_Lecture07_NFV_Concepts_Architecture.pptx" download>Download original PowerPoint ↓</a>
+  <label for="search">Search slide text</label>
+  <input id="search" type="search" placeholder="Search this lecture">
+  <p id="count" role="status">18 slides shown</p>
+<article id="slide-1">
+<h2><a href="#slide-1">Slide 1</a> · Network Function Virtualization I: Concepts &amp; Architecture</h2>
+<p>IN403  ·  Advanced Network Protocols, Architectures &amp; Security</p>
+<h3>LECTURE 07  ·  2 HOURS</h3>
+<p>From hardware appliances to software network functions: motivation, the ETSI NFV reference architecture and virtualization technologies</p>
+<p>Course topic: Network Function Virtualization (NFV)</p>
+</article>
+<article id="slide-2">
+<h2><a href="#slide-2">Slide 2</a> · Learning objectives</h2>
+<p>By the end of this session you will be able to:</p>
+<p>1. Explain the limitations of proprietary middleboxes that motivated NFV</p>
+<p>2. Define VNFs, CNFs, NFVI and the relationship between NFV and SDN</p>
+<p>3. Describe each block of the ETSI NFV reference architecture and its reference points</p>
+<p>4. Compare hypervisor, container and bare-metal deployment options</p>
+<p>5. Explain data-plane acceleration techniques: DPDK, SR-IOV, SmartNICs</p>
+</article>
+<article id="slide-3">
+<h2><a href="#slide-3">Slide 3</a> · Session plan (120 minutes)</h2>
+<p>10′</p>
+<p>20′</p>
+<p>30′</p>
+<p>10′</p>
+<p>25′</p>
+<p>15′</p>
+<p>10′</p>
+<p>0:00 – 0:10</p>
+<p>Motivation: the middlebox problem</p>
+<p>0:10 – 0:30</p>
+<p>NFV concepts and terminology</p>
+<p>0:30 – 1:00</p>
+<p>ETSI NFV reference architecture</p>
+<p>1:00 – 1:10</p>
+<p>Break</p>
+<p>1:10 – 1:35</p>
+<p>Virtualization and data-plane acceleration</p>
+<p>1:35 – 1:50</p>
+<p>Activity: decompose an appliance into VNFs</p>
+<p>1:50 – 2:00</p>
+<p>Quiz and wrap-up</p>
+</article>
+<article id="slide-4">
+<h2><a href="#slide-4">Slide 4</a> · Why virtualize network functions?</h2>
+<p>The 2012 ETSI white paper by 13 operators</p>
+</article>
+<article id="slide-5">
+<h2><a href="#slide-5">Slide 5</a> · The middlebox problem</h2>
+<p>1. Appliance sprawl</p>
+<p>Firewalls, load balancers, NAT, IDS/IPS, WAN optimisers, BRAS, EPC — each a separate proprietary box.</p>
+<p>2. Slow innovation</p>
+<p>New services require new hardware, long procurement cycles and vendor roadmaps.</p>
+<p>3. Poor utilisation</p>
+<p>Each box is sized for peak load and sits mostly idle; capacity cannot be shared.</p>
+<p>4. Operational cost</p>
+<p>Space, power, cabling and specialised staff for every appliance type and vendor.</p>
+</article>
+<article id="slide-6">
+<h2><a href="#slide-6">Slide 6</a> · DEFINITION</h2>
+<p>NFV decouples network functions from dedicated hardware and runs them as software on standard, high-volume servers, storage and switches.</p>
+<p>The goal: deploy, scale and update network services the way cloud applications are deployed — in minutes, not months.</p>
+</article>
+<article id="slide-7">
+<h2><a href="#slide-7">Slide 7</a> · Key terminology</h2>
+<div class="table-wrap" tabindex="0"><table>
+<tr><th scope="col">Term</th><th scope="col">Meaning</th></tr>
+<tr><td>VNF</td><td>Virtualized Network Function — a network function (e.g. Firewall, router…) implemented in software running in a VM</td></tr>
+<tr><td>CNF</td><td>Cloud-native (containerized, like Docker) Network Function, typically orchestrated by Kubernetes</td></tr>
+<tr><td>VNFC</td><td>VNF Component — one VM/container that is part of a larger VNF</td></tr>
+<tr><td>NFVI</td><td>NFV Infrastructure — compute (CPU/RAM), storage and network hardware plus the virtualization layer (or hypervisor)</td></tr>
+<tr><td>Network Service (NS)</td><td>A chain of VNFs and the links between them delivering an end-to-end service</td></tr>
+<tr><td>VNF Forwarding Graph</td><td>The logical order in which traffic traverses VNFs (service function chain)</td></tr>
+<tr><td>PNF</td><td>Physical Network Function — a traditional appliance that may still be part of a service</td></tr>
+</table></div>
+</article>
+<article id="slide-8">
+<h2><a href="#slide-8">Slide 8</a> · NFV and SDN: complementary ideas</h2>
+<p>NFV</p>
+<p>Virtualizes functions (what processing is done)<br>
+Runs on COTS (Commercial Off-The-Shelf) servers<br>
+Origin: telecom operators (ETSI ISG NFV)<br>
+Can work without SDN</p>
+<p>SDN</p>
+<p>Separates control from forwarding<br>
+Programs the network via a controller<br>
+Origin: academia (Stanford, OpenFlow)<br>
+Can work without NFV</p>
+</article>
+<article id="slide-9">
+<h2><a href="#slide-9">Slide 9</a> · ETSI NFV reference architecture</h2>
+<p>ETSI GS NFV 002 / IFA specifications</p>
+</article>
+<article id="slide-10">
+<h2><a href="#slide-10">Slide 10</a> · The three main working domains</h2>
+<h3>OSS / BSS</h3>
+<p>Operator support and business systems: orders, billing, assurance</p>
+<p>VNFs + EMs</p>
+<p>Virtualized network functions and their Element Managers (FCAPS)</p>
+<p>NFVI — virtualization layer</p>
+<p>Hypervisor / container runtime exposing virtual compute, storage, network</p>
+<p>NFVI — hardware resources</p>
+<p>COTS servers, storage arrays, top-of-rack switches</p>
+<p>NFV MANO (side block)</p>
+<p>NFVO + VNFM + VIM manage everything above — detailed in Lecture 8</p>
+</article>
+<article id="slide-11">
+<h2><a href="#slide-11">Slide 11</a> · Reference points</h2>
+<div class="table-wrap" tabindex="0"><table>
+<tr><th scope="col">Reference point</th><th scope="col">Between</th><th scope="col">Purpose</th></tr>
+<tr><td>Vn-Nf</td><td>VNF ↔ NFVI</td><td>Execution environment provided to the VNF</td></tr>
+<tr><td>Nf-Vi</td><td>NFVI ↔ VIM</td><td>Resource allocation and monitoring of the infrastructure</td></tr>
+<tr><td>Or-Vi</td><td>NFVO ↔ VIM</td><td>Resource requests from the orchestrator</td></tr>
+<tr><td>Vi-Vnfm</td><td>VNFM ↔ VIM</td><td>Resource requests for a specific VNF</td></tr>
+<tr><td>Or-Vnfm</td><td>NFVO ↔ VNFM</td><td>VNF lifecycle requests (instantiate, scale, terminate)</td></tr>
+<tr><td>Ve-Vnfm</td><td>VNF/EM ↔ VNFM</td><td>Lifecycle and configuration exchanges with the VNF</td></tr>
+<tr><td>Os-Ma-nfvo</td><td>OSS/BSS ↔ NFVO</td><td>Network service lifecycle requests from the business layer</td></tr>
+</table></div>
+</article>
+<article id="slide-12">
+<h2><a href="#slide-12">Slide 12</a> · Virtualization technologies</h2>
+<p>Hypervisors, containers and the quest for line-rate performance</p>
+</article>
+<article id="slide-13">
+<h2><a href="#slide-13">Slide 13</a> · Deployment options for network functions</h2>
+<div class="table-wrap" tabindex="0"><table>
+<tr><th scope="col">Aspect</th><th scope="col">Virtual machines</th><th scope="col">Containers (CNF)</th><th scope="col">Bare metal</th></tr>
+<tr><td>Isolation</td><td>Strong (separate kernel)</td><td>Process-level (shared kernel)</td><td>Physical</td></tr>
+<tr><td>Start-up time</td><td>Tens of seconds</td><td>Sub-second to seconds</td><td>Minutes</td></tr>
+<tr><td>Footprint</td><td>GBs</td><td>MBs</td><td>Whole server</td></tr>
+<tr><td>Orchestration</td><td>OpenStack, VMware</td><td>Kubernetes</td><td>Ironic, MAAS</td></tr>
+<tr><td>Typical use</td><td>Classic VNFs, vEPC</td><td>5G core, cloud-native NFs</td><td>Highest performance UPFs</td></tr>
+</table></div>
+</article>
+<article id="slide-14">
+<h2><a href="#slide-14">Slide 14</a> · The packet-processing performance problem</h2>
+<p>Line rate is demanding: 10 Gb/s of 64-byte packets = 14.88 Mpps ⇒ ~67 ns per packet<br>
+Kernel networking overhead: interrupts, context switches, sk_buff allocation, copies<br>
+Virtualization overhead: vSwitch traversal and virtio emulation add latency and CPU<br>
+NUMA and cache effects: memory placement can halve throughput if ignored</p>
+<p>Budget per packet</p>
+<p>At 3 GHz, 67 ns is about 200 CPU cycles — less than a single cache miss to DRAM plus a system call. Generic kernel paths cannot meet this budget.</p>
+</article>
+<article id="slide-15">
+<h2><a href="#slide-15">Slide 15</a> · Data-plane acceleration</h2>
+<h3>1. DPDK</h3>
+<p>User-space poll-mode drivers, huge pages, lock-free rings, batching. Bypasses the kernel for tens of Mpps per core.</p>
+<h3>2. SR-IOV</h3>
+<p>NIC exposes virtual functions (VFs) assigned directly to VMs — near-native speed but limited live migration.</p>
+<h3>3. OVS-DPDK / VPP</h3>
+<p>Accelerated virtual switches and vector packet processing for high-speed VNF chaining.</p>
+<p>4. SmartNIC / DPU</p>
+<p>Offload vSwitch, encryption and parsing to programmable NIC hardware (e.g. BlueField, P4).</p>
+<p>5. eBPF / XDP</p>
+<p>Programmable fast path inside the Linux kernel at the driver level; powers many CNIs and load balancers.</p>
+<p>6. CPU pinning &amp; NUMA</p>
+<p>Isolate cores, pin vCPUs and allocate memory on the NIC’s NUMA node.</p>
+</article>
+<article id="slide-16">
+<h2><a href="#slide-16">Slide 16</a> · Decompose an appliance</h2>
+<h3>IN-CLASS ACTIVITY · 15 MIN</h3>
+<p>A branch “all-in-one” box provides routing, NAT, stateful firewall, IPsec VPN, WAN optimisation and Wi-Fi control.</p>
+<p>Which functions would you virtualize as separate VNFs, and which would you keep physical?<br>
+Draw the VNF forwarding graph for traffic from branch LAN to the internet<br>
+Which functions need DPDK or SR-IOV acceleration, and why?<br>
+Where would you host the VNFs: on a branch uCPE or in a central data centre?</p>
+</article>
+<article id="slide-17">
+<h2><a href="#slide-17">Slide 17</a> · Check your understanding</h2>
+<p>Q1 · List three operational problems of hardware middleboxes that NFV addresses.</p>
+<p>Q2 · What is the difference between a VNF, a VNFC and a Network Service?</p>
+<p>Q3 · Name the three MANO functional blocks and the main NFVI layers.</p>
+<p>Q4 · Why is 64-byte line-rate forwarding hard in a VM, and how do DPDK and SR-IOV help?</p>
+</article>
+<article id="slide-18">
+<h2><a href="#slide-18">Slide 18</a> · Key takeaways</h2>
+<p>NFV runs network functions as software on commodity hardware</p>
+<p>ETSI architecture: NFVI, VNFs/EMs, MANO (NFVO, VNFM, VIM) and OSS/BSS</p>
+<p>Standard reference points allow multi-vendor interoperability</p>
+<p>Deployment is moving from VMs to cloud-native containers (CNFs)</p>
+<p>Line-rate performance needs DPDK, SR-IOV, SmartNICs or XDP</p>
+<p>Reading &amp; next session:  ETSI GS NFV 002 · Goransson &amp; Black Ch. 10 · Next: Lecture 8 — NFV MANO, Service Chaining &amp; Use Cases</p>
+</article>
+  <footer>© MOUTASEM-AWAD</footer>
+</main>
+</body>
+</html>

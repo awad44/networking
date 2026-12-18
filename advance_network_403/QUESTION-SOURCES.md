@@ -1,6 +1,6 @@
 # IN403 question sources
 
-Exactly 105 questions: 35 Normal, 35 Medium, 35 Hard. Source 1 is the supplied PowerPoint (slides 1–37); source 2 is the supplied PDF (pages 1–34). Source 3 is Lecture 03 (PDF pages 1–36). Questions paraphrase or apply the lectures, not the course roadmap topics.
+The 150 questions include 50 Normal, 50 Medium and 50 Hard. Source 1 is the supplied PowerPoint (slides 1–37); source 2 is the supplied PDF (pages 1–34). Source 3 is Lecture 03 (PDF pages 1–36). Questions paraphrase or apply the lectures, not the course roadmap topics.
 
 | ID | Level | Topic | Lecture / position |
 |---|---|---|---|
@@ -124,3 +124,55 @@ Source 7: Lecture 07 PDF (18 pages).
 | q103 | Hard | Data-plane performance | Lecture 7, PDF page 14 |
 | q104 | Hard | Data-plane acceleration | Lecture 7, PDF page 15 |
 | q105 | Hard | Data-plane acceleration | Lecture 7, PDF page 15 |
+
+## Lecture 07, 08 and 09 PowerPoints
+
+The new questions use PowerPoint slide order. Lecture 08 has some out-of-order printed footers, so the links point to the actual position in the deck. The earlier Lecture 07 questions (q091–q105) still refer to the PDF.
+
+| ID | Level | Topic | Lecture / position |
+|---|---|---|---|
+| q106 | Normal | NFV fundamentals | [Lecture 7, slide 7](resources/lecture07-view.html#slide-7) |
+| q107 | Normal | NFV architecture | [Lecture 7, slide 7](resources/lecture07-view.html#slide-7) |
+| q108 | Normal | NFV fundamentals | [Lecture 7, slide 5](resources/lecture07-view.html#slide-5) |
+| q109 | Normal | NFV architecture | [Lecture 7, slide 10](resources/lecture07-view.html#slide-10) |
+| q110 | Normal | NFV deployment | [Lecture 7, slide 13](resources/lecture07-view.html#slide-13) |
+| q111 | Medium | NFV architecture | [Lecture 7, slide 10](resources/lecture07-view.html#slide-10) |
+| q112 | Medium | NFV & SDN | [Lecture 7, slide 8](resources/lecture07-view.html#slide-8) |
+| q113 | Medium | NFV deployment | [Lecture 7, slide 13](resources/lecture07-view.html#slide-13) |
+| q114 | Medium | Data-plane performance | [Lecture 7, slide 14](resources/lecture07-view.html#slide-14) |
+| q115 | Medium | Data-plane acceleration | [Lecture 7, slide 15](resources/lecture07-view.html#slide-15) |
+| q116 | Hard | NFV architecture | [Lecture 7, slide 11](resources/lecture07-view.html#slide-11) |
+| q117 | Hard | NFV deployment | [Lecture 7, slide 13](resources/lecture07-view.html#slide-13) |
+| q118 | Hard | Data-plane performance | [Lecture 7, slide 14](resources/lecture07-view.html#slide-14) |
+| q119 | Hard | Data-plane performance | [Lecture 7, slide 14](resources/lecture07-view.html#slide-14) |
+| q120 | Hard | Data-plane acceleration | [Lecture 7, slide 15](resources/lecture07-view.html#slide-15) |
+| q121 | Normal | NFV MANO | [Lecture 8, slide 9](resources/lecture08-view.html#slide-9) |
+| q122 | Normal | NFV MANO | [Lecture 8, slide 6](resources/lecture08-view.html#slide-6) |
+| q123 | Normal | VNF lifecycle | [Lecture 8, slide 13](resources/lecture08-view.html#slide-13) |
+| q124 | Normal | Service function chaining | [Lecture 8, slide 16](resources/lecture08-view.html#slide-16) |
+| q125 | Normal | NFV use cases | [Lecture 8, slide 20](resources/lecture08-view.html#slide-20) |
+| q126 | Medium | NFV MANO | [Lecture 8, slide 10](resources/lecture08-view.html#slide-10) |
+| q127 | Medium | VNF lifecycle | [Lecture 8, slide 13](resources/lecture08-view.html#slide-13) |
+| q128 | Medium | NFV MANO | [Lecture 8, slide 7](resources/lecture08-view.html#slide-7) |
+| q129 | Medium | NFV MANO | [Lecture 8, slide 17](resources/lecture08-view.html#slide-17) |
+| q130 | Medium | NFV use cases | [Lecture 8, slide 19](resources/lecture08-view.html#slide-19) |
+| q131 | Hard | NFV MANO | [Lecture 8, slide 14](resources/lecture08-view.html#slide-14) |
+| q132 | Hard | Service function chaining | [Lecture 8, slide 16](resources/lecture08-view.html#slide-16) |
+| q133 | Hard | Service function chaining | [Lecture 8, slide 22](resources/lecture08-view.html#slide-22) |
+| q134 | Hard | VNF lifecycle | [Lecture 8, slide 24](resources/lecture08-view.html#slide-24) |
+| q135 | Hard | NFV use cases | [Lecture 8, slide 23](resources/lecture08-view.html#slide-23) |
+| q136 | Normal | SDN architecture | [Lecture 9, slide 8](resources/lecture09-view.html#slide-8) |
+| q137 | Normal | SDN architecture | [Lecture 9, slide 12](resources/lecture09-view.html#slide-12) |
+| q138 | Normal | SDN interfaces | [Lecture 9, slide 13](resources/lecture09-view.html#slide-13) |
+| q139 | Normal | SDN flow tables | [Lecture 9, slide 17](resources/lecture09-view.html#slide-17) |
+| q140 | Normal | SDN deployment | [Lecture 9, slide 22](resources/lecture09-view.html#slide-22) |
+| q141 | Medium | SDN architecture | [Lecture 9, slide 8](resources/lecture09-view.html#slide-8) |
+| q142 | Medium | SDN interfaces | [Lecture 9, slide 14](resources/lecture09-view.html#slide-14) |
+| q143 | Medium | SDN architecture | [Lecture 9, slide 32](resources/lecture09-view.html#slide-32) |
+| q144 | Medium | SDN deployment | [Lecture 9, slide 23](resources/lecture09-view.html#slide-23) |
+| q145 | Medium | SDN resilience | [Lecture 9, slide 27](resources/lecture09-view.html#slide-27) |
+| q146 | Hard | SDN flow tables | [Lecture 9, slide 17](resources/lecture09-view.html#slide-17) |
+| q147 | Hard | SDN flow tables | [Lecture 9, slide 30](resources/lecture09-view.html#slide-30) |
+| q148 | Hard | SDN resilience | [Lecture 9, slide 28](resources/lecture09-view.html#slide-28) |
+| q149 | Hard | SDN resilience | [Lecture 9, slide 27](resources/lecture09-view.html#slide-27) |
+| q150 | Hard | SDN deployment | [Lecture 9, slide 25](resources/lecture09-view.html#slide-25) |

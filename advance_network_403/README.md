@@ -1,27 +1,34 @@
 # Advanced Network 403
 
-105 lecture-grounded questions: 35 Normal, 35 Medium and 35 Hard. Each has four distinct options, one correct answer, an explanation, a topic and a slide/PDF-page reference.
+The quiz contains 150 questions, with 50 each at Normal, Medium and Hard difficulty. Every question has four options, one correct answer, a short explanation, a topic and a slide or PDF page reference.
 
-Features include randomized practice/exam sessions, 10/20/all sessions, topic filters, next-batch continuation, scoring, review, retry and themes. Progress stays in the current page session.
+Choose a topic and practice or exam mode. A session can include 10, 20 or all matching questions. After a session, continue with the next batch, review answers or retry mistakes. Progress lasts for the current page session.
 
-## Sources and file controls
+## Lecture resources
 
-- Lecture 01: TCP Deep Dive I, 37-slide PowerPoint, searchable slide-text view and original download.
-- Lecture 02: TCP Congestion Control I, 34-page PDF, inline preview, open and download.
-- Lecture 02 summary: supplementary 22-page PDF, inline preview, open and download.
-- Lecture 03: CUBIC, BBR and Optimization, 36-page PDF, inline preview, open and download.
-- Lecture 04: QoS Fundamentals and Traffic Shaping, 30-slide PowerPoint, searchable slide-text view, inline text preview and original download.
+| Lecture | Topic | Original file | Questions |
+| --- | --- | --- | --- |
+| 01 | TCP Deep Dive I | PPTX, 37 slides | q001–q006, q011–q015, q021–q023 |
+| 02 | TCP Congestion Control I | PDF, 34 pages | q007–q010, q016–q020, q024–q030 |
+| 03 | CUBIC, BBR and Optimization | PDF, 36 pages | q031–q045 |
+| 04 | QoS Fundamentals and Traffic Shaping | PPTX, 30 slides | q046–q060 |
+| 05 | Scheduling and IntServ | PPTX, 26 slides | q061–q075 |
+| 06 | DiffServ | PPTX, 28 slides | q076–q090 |
+| 07 | NFV Concepts and Architecture | PDF, 18 pages | q091–q105 |
+| 07 | NFV Concepts and Architecture | PPTX, 18 slides | q106–q120 |
+| 08 | NFV MANO, Service Chaining and Benefits | PPTX, 27 slides | q121–q135 |
+| 09 | SDN Concepts and Architecture | PPTX, 33 slides | q136–q150 |
 
-PowerPoint text views do not reproduce diagrams, animations or full slide layout. The original files retain those features. The summary is a revision resource; question references cite the seven lectures. QUESTION-SOURCES.md lists every question reference.
+The 22-page Lecture 02 summary is an additional revision resource. Each original file is downloadable. PDFs open in the browser and PowerPoints have searchable text views. Download the original PowerPoint for diagrams, animations and full slide layout.
 
-q001–q045 were preserved when q046–q060 were appended for Lecture 04 (five per difficulty). The new topics cover QoS metrics, application requirements, classification/marking, token buckets, policing/shaping and HTB. Arithmetic questions state their assumptions and units.
+## How to check an answer
+
+The [source index](QUESTION-SOURCES.md) lists each question. The first 105 questions retain their original references. Each new deck adds five questions at each difficulty. For q106–q150, select the source link in practice feedback or exam review to open the relevant slide in a new tab.
+
+Slide numbers follow PowerPoint order. Some printed footers in Lecture 08 differ from that order. The preview includes text summaries of the worked examples embedded as images on slides 22–25.
 
 ## Publish
 
-Copy advance_network_403 into your existing network repository. Commit and push. Keep GitHub Pages set to main and /(root). The course URL is /network-2208-3304/advance_network_403/ for the existing repository name. Lecture files will be publicly downloadable when published.
+Keep the whole `advance_network_403` directory together. The site is static and needs no build. Push the directory to the branch used by GitHub Pages. Open `advance_network_403/` under the project’s Pages URL. The original lecture files will be public when published.
 
 © MOUTASEM-AWAD
-
-Lecture 05: Scheduling and IntServ (26 slides), Lecture 06: DiffServ (28 slides). Both original PPTX files include download links, searchable slide-text views and inline text previews. q061–q075 cover Lecture 05 and q076–q090 cover Lecture 06, five per difficulty per lecture. All earlier q001–q060 remain unchanged.
-
-Lecture 07: NFV Concepts and Architecture (18 PDF pages), with open/download links and an inline PDF preview. q091–q105 append five questions per difficulty; all prior q001–q090 are unchanged. Topics cover NFV, VNFs/CNFs/NFVI, architecture and reference points, deployment and data-plane acceleration.

@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lecture 08 · NFV MANO, Service Chaining &amp; Benefits · Advanced Network 403</title>
+  <link rel="stylesheet" href="slide-view.css">
+  <script src="slide-view.js" defer></script>
+</head>
+<body>
+<main>
+  <a href="../" target="_top">← Advanced Network 403</a>
+  <h1>Lecture 08 · NFV MANO, Service Chaining &amp; Benefits</h1>
+  <p>27 slides in PowerPoint order. The printed footer numbers sometimes differ. Slides 22–25 include text summaries of the example images. Download the original for diagrams, animations and slide layout.</p>
+  <a href="IN403_Lecture08_NFV_MANO_Chaining_Benefits.pptx" download>Download original PowerPoint ↓</a>
+  <label for="search">Search slide text</label>
+  <input id="search" type="search" placeholder="Search this lecture">
+  <p id="count" role="status">27 slides shown</p>
+<article id="slide-1">
+<h2><a href="#slide-1">Slide 1</a> · Network Function Virtualization II: MANO, Service Chaining &amp; Benefits</h2>
+<p>IN403  ·  Advanced Network Protocols, Architectures &amp; Security</p>
+<h3>LECTURE 08  ·  2 HOURS</h3>
+<p>Management and orchestration, VNF lifecycle, service function chaining, open-source stacks, benefits, challenges and use cases</p>
+<p>Course topic: Network Function Virtualization (NFV)</p>
+</article>
+<article id="slide-2">
+<h2><a href="#slide-2">Slide 2</a> · Learning objectives</h2>
+<p>By the end of this session you will be able to:</p>
+<p>1. Describe NFVO, VNFM and VIM, the descriptors they consume and how OSS/BSS drives them</p>
+<p>2. Trace the lifecycle of a VNF from on-boarding to termination</p>
+<p>3. Explain service function chaining and the NSH encapsulation</p>
+<p>4. Compare open-source MANO and NFVI platforms (OpenStack, OSM, ONAP, Kubernetes)</p>
+<p>5. Evaluate the benefits, challenges and key use cases of NFV</p>
+</article>
+<article id="slide-3">
+<h2><a href="#slide-3">Slide 3</a> · Session plan (120 minutes)</h2>
+<p>10′</p>
+<p>25′</p>
+<p>20′</p>
+<p>10′</p>
+<p>20′</p>
+<p>25′</p>
+<p>10′</p>
+<p>0:00 – 0:10</p>
+<p>Recap: ETSI reference architecture</p>
+<p>0:10 – 0:35</p>
+<p>MANO blocks, descriptors and OSS/BSS functions</p>
+<p>0:35 – 0:55</p>
+<p>VNF lifecycle and scaling</p>
+<p>0:55 – 1:05</p>
+<p>Break</p>
+<p>1:05 – 1:25</p>
+<p>Service function chaining</p>
+<p>1:25 – 1:50</p>
+<p>Benefits, challenges and use cases + activity</p>
+<p>1:50 – 2:00</p>
+<p>Quiz and wrap-up</p>
+</article>
+<article id="slide-4">
+<h2><a href="#slide-4">Slide 4</a> · NFV architecture</h2>
+<p>OSS / BSS<br>
+Products · orders · inventory · assurance · billing</p>
+<p>Element Managers (EM) — FCAPS for each VNF</p>
+<p>VNF 1 · vFirewall</p>
+<p>VNF 2 · vRouter</p>
+<p>VNF 3 · vEPC</p>
+<p>NFVI<br>
+virtual compute · virtual storage · virtual network<br>
+over COTS servers, storage and switches</p>
+<h3>NFV MANO</h3>
+<p>NFVO — Orchestrator</p>
+<p>VNFM — VNF Manager</p>
+<p>VIM — Infrastructure Mgr</p>
+<p>Os-Ma-nfvo</p>
+<p>Ve-Vnfm-em</p>
+<p>Ve-Vnfm-vnf</p>
+<p>Nf-Vi</p>
+<p>Or-Vnfm</p>
+<p>Vi-Vnfm</p>
+<p>FCAPS data (alarms, KPIs, configuration)</p>
+<p>FCAPS: Fault, Configuration, Accounting, Performance, Security.</p>
+</article>
+<article id="slide-5">
+<h2><a href="#slide-5">Slide 5</a> · OSS/BSS: the business and operations layer</h2>
+<p>Where customer orders, billing and service assurance meet NFV orchestration</p>
+</article>
+<article id="slide-6">
+<h2><a href="#slide-6">Slide 6</a> · OSS vs BSS: two sides of the operator</h2>
+<p>OSS — Operations Support Systems</p>
+<p>Network-facing: “Is the service built and working?”</p>
+<p>Service &amp; resource inventory: what exists, where, and who uses it<br>
+Provisioning / activation: turn orders into configured services<br>
+Fault management: collect, correlate and resolve alarms<br>
+Performance management: KPIs, capacity, SLA monitoring<br>
+Service assurance: detect and fix degradations, trouble tickets<br>
+Workforce &amp; change management: field work, maintenance windows</p>
+<p>BSS — Business Support Systems</p>
+<p>Customer-facing: “What did the customer buy and pay for?”</p>
+<p>Product catalogue: offers, bundles, prices and their rules<br>
+Customer management (CRM): accounts, contracts, self-care portals<br>
+Order management: capture, validate and track customer orders<br>
+Charging &amp; billing: rate usage, produce invoices, collect payment<br>
+Revenue &amp; partner management: wholesale, settlements, fraud<br>
+SLA reporting &amp; credits: penalties when promises are missed</p>
+</article>
+<article id="slide-7">
+<h2><a href="#slide-7">Slide 7</a> · Service fulfilment: from customer order to running VNFs</h2>
+<p>Customer</p>
+<p>BSS</p>
+<p>OSS</p>
+<p>NFVO</p>
+<p>1  Order “Secure Internet” (portal / API)</p>
+<p>2  Service order (product → service)</p>
+<p>3  Instantiate NS (NSD, flavour) — SOL005</p>
+<p>4  NS instance id + lifecycle notifications</p>
+<p>5  Service active, inventory updated</p>
+<p>6  Service ready — billing starts</p>
+<p>Steps 3–4 hide the MANO flow on the “Instantiating a VNF” slide (NFVO → VNFM → VIM)<br>
+The OSS sees only a network service, never VMs or servers<br>
+The OSS records the NS instance id in the service inventory, linking customer, product and VNFs<br>
+Notifications let the OSS follow scaling, healing and termination later<br>
+With open APIs (ETSI SOL005, TM Forum Open APIs) steps 1–6 can be fully automated: zero-touch provisioning</p>
+</article>
+<article id="slide-8">
+<h2><a href="#slide-8">Slide 8</a> · Management and orchestration (MANO)</h2>
+<p>The brains of an NFV deployment</p>
+</article>
+<article id="slide-9">
+<h2><a href="#slide-9">Slide 9</a> · The three MANO functional blocks</h2>
+<p>O · NFVO — Orchestrator</p>
+<p>Manages network services end to end: on-boards packages, instantiates NSs, orchestrates resources across multiple VIMs and sites, enforces policy.</p>
+<p>M · VNFM — VNF Manager</p>
+<p>Manages individual VNF instances: instantiate, configure, scale in/out, heal, upgrade, terminate. Can be generic or vendor-specific.</p>
+<p>V · VIM — Infrastructure Manager</p>
+<p>Controls NFVI compute, storage and network in one domain (e.g. OpenStack, Kubernetes, VMware). Inventory and performance data.</p>
+</article>
+<article id="slide-10">
+<h2><a href="#slide-10">Slide 10</a> · Descriptors and catalogues</h2>
+<div class="table-wrap" tabindex="0"><table>
+<tr><th scope="col">Artifact</th><th scope="col">Describes</th><th scope="col">Example content</th></tr>
+<tr><td>VNFD</td><td>A single VNF type</td><td>VDUs (images, vCPU, RAM), connection points, scaling aspects, lifecycle scripts</td></tr>
+<tr><td>NSD</td><td>A network service</td><td>Constituent VNFs, virtual links, VNF forwarding graphs, deployment flavours</td></tr>
+<tr><td>VNF package</td><td>Deliverable from vendor</td><td>VNFD + images + scripts + manifest (TOSCA CSAR, ETSI SOL004)</td></tr>
+<tr><td>VLD</td><td>Virtual link</td><td>Connectivity type, bandwidth, QoS requirements</td></tr>
+<tr><td>Repositories</td><td>Runtime state</td><td>NS catalogue, VNF catalogue, NFV instances, NFVI resources</td></tr>
+</table></div>
+<p>Descriptors are written in TOSCA (SOL001) or YANG (SOL006) so they can be processed by any compliant orchestrator.</p>
+</article>
+<article id="slide-11">
+<h2><a href="#slide-11">Slide 11</a> · A simplified VNFD (TOSCA-style)</h2>
+<pre>node_templates:
+  vFirewall:
+    type: tosca.nodes.nfv.VNF
+    properties:
+      descriptor_id: vfw-1.0
+      provider: ExampleVendor
+      flavour_id: default
+  fw_vdu:
+    type: tosca.nodes.nfv.Vdu.Compute
+    properties:
+      name: fw-vm
+      sw_image_data: { name: vfw-image, version: 1.0 }
+    capabilities:
+      virtual_compute:
+        properties:
+          virtual_cpu: { num_virtual_cpu: 4 }
+          virtual_memory: { virtual_mem_size: 8 GB }
+  cp_inside:
+    type: tosca.nodes.nfv.VduCp
+    requirements: [ virtual_binding: fw_vdu ]</pre>
+<p>Declarative: describes what is needed, not how to deploy it<br>
+VDU = Virtual Deployment Unit (one VM or container)<br>
+Connection points link VDUs to virtual links<br>
+Scaling and healing policies are part of the descriptor</p>
+</article>
+<article id="slide-12">
+<h2><a href="#slide-12">Slide 12</a> · VNF lifecycle</h2>
+<p>From package on-boarding to termination</p>
+</article>
+<article id="slide-13">
+<h2><a href="#slide-13">Slide 13</a> · Lifecycle operations</h2>
+<p>1. On-board</p>
+<p>Package validated and stored in the catalogue; images uploaded to VIMs.</p>
+<p>2. Instantiate</p>
+<p>NFVO checks resources; VNFM asks VIM for VMs/containers and networks; VNF boots and is configured.</p>
+<p>3. Operate &amp; monitor</p>
+<p>EM and VNFM collect KPIs and alarms; configuration changes pushed via NETCONF/Ansible.</p>
+<p>4. Scale / heal</p>
+<p>Scale out/in by adding VNFCs; heal by restarting or re-instantiating failed components.</p>
+<p>5. Terminate</p>
+<p>Graceful shutdown, resources released, records updated.</p>
+</article>
+<article id="slide-14">
+<h2><a href="#slide-14">Slide 14</a> · Instantiating a VNF (simplified)</h2>
+<h3>OSS/BSS</h3>
+<p>NFVO</p>
+<p>VNFM</p>
+<p>VIM</p>
+<p>Instantiate NS request</p>
+<p>Instantiate VNF (VNFD, flavour)</p>
+<p>Grant request</p>
+<p>Grant (resources, VIM)</p>
+<p>Allocate compute / network / storage</p>
+<p>Resources ready</p>
+<p>VNF instantiated</p>
+<p>NS instantiated</p>
+<p>ETSI SOL003 (Or-Vnfm) and SOL005 (Os-Ma) define these REST APIs<br>
+Grant step lets the NFVO enforce global placement and capacity policy<br>
+Configuration of the VNF itself follows boot (day-1 config)</p>
+</article>
+<article id="slide-15">
+<h2><a href="#slide-15">Slide 15</a> · Service function chaining</h2>
+<p>Steering traffic through an ordered list of functions</p>
+</article>
+<article id="slide-16">
+<h2><a href="#slide-16">Slide 16</a> · Service Function Chaining (RFC 7665)</h2>
+<p>Service function chain (SFC): ordered set of functions, e.g. Classifier → Firewall → IDS → NAT<br>
+Classifier matches traffic and assigns it to a service function path<br>
+Service Function Forwarder (SFF) delivers packets to each SF in turn<br>
+NSH (RFC 8300): header carrying Service Path ID and Service Index (decremented at each hop) plus metadata<br>
+Alternatives: SDN flow rules, segment routing (SRv6 service SIDs), Kubernetes service mesh</p>
+<p>→</p>
+<p>Why it matters</p>
+<p>With hardware middleboxes the chain was fixed by cabling. With NFV + SFC the chain is software-defined: different subscribers can traverse different functions, and chains can be changed in seconds.</p>
+</article>
+<article id="slide-17">
+<h2><a href="#slide-17">Slide 17</a> · Open-source NFV ecosystem</h2>
+<div class="table-wrap" tabindex="0"><table>
+<tr><th scope="col">Project</th><th scope="col">Role</th><th scope="col">Notes</th></tr>
+<tr><td>OpenStack</td><td>VIM</td><td>Nova (compute), Neutron (networking), Glance (images); Tacker as generic VNFM/NFVO</td></tr>
+<tr><td>Kubernetes</td><td>VIM / CNF platform</td><td>Multus, SR-IOV CNI and DPDK device plugins for network workloads</td></tr>
+<tr><td>ETSI OSM</td><td>NFVO + generic VNFM</td><td>ETSI-hosted, model-driven, SOL005/SOL006 aligned</td></tr>
+<tr><td>ONAP</td><td>Full orchestration &amp; automation</td><td>Linux Foundation; service design, closed-loop automation</td></tr>
+<tr><td>OPNFV → Anuket</td><td>Integration &amp; testing</td><td>Reference infrastructure models and conformance</td></tr>
+<tr><td>Open vSwitch / FD.io VPP</td><td>Virtual switching</td><td>High-performance data plane for VNF chaining</td></tr>
+</table></div>
+</article>
+<article id="slide-18">
+<h2><a href="#slide-18">Slide 18</a> · Benefits, challenges and use cases</h2>
+<p>What NFV delivers — and what makes it hard</p>
+</article>
+<article id="slide-19">
+<h2><a href="#slide-19">Slide 19</a> · Benefits vs challenges</h2>
+<p>Benefits</p>
+<p>Lower CAPEX through commodity hardware<br>
+Lower OPEX via automation and consolidation<br>
+Faster time-to-market for new services<br>
+Elastic scaling with demand<br>
+Vendor diversity and open ecosystems<br>
+Multi-tenancy and network slicing</p>
+<p>Challenges</p>
+<p>Achieving line-rate performance (DPDK, SR-IOV)<br>
+Carrier-grade reliability (five nines) on COTS<br>
+Multi-vendor interoperability of VNFs and MANO<br>
+Operational skills shift: networking + cloud + DevOps<br>
+Security of the shared infrastructure<br>
+Licensing and lifecycle management complexity</p>
+</article>
+<article id="slide-20">
+<h2><a href="#slide-20">Slide 20</a> · Key NFV use cases</h2>
+<p>1. vCPE / uCPE</p>
+<p>Replace branch routers and firewalls with VNFs on a universal CPE or in the provider cloud.</p>
+<p>2. Virtual EPC / 5G Core</p>
+<p>Mobile core (AMF, SMF, UPF) as VNFs/CNFs — the 5G service-based architecture is cloud-native by design.</p>
+<p>3. Virtual RAN</p>
+<p>Baseband processing (CU/DU) on servers with accelerators; Open RAN interfaces.</p>
+<p>4. Security services</p>
+<p>On-demand virtual firewalls, IDS/IPS, DDoS scrubbing, SASE.</p>
+<p>5. Network slicing</p>
+<p>Isolated end-to-end logical networks with dedicated VNF instances per slice.</p>
+<p>6. Edge computing (MEC)</p>
+<p>VNFs and apps hosted close to users for low latency.</p>
+</article>
+<article id="slide-21">
+<h2><a href="#slide-21">Slide 21</a> · Design a virtual branch service</h2>
+<h3>IN-CLASS ACTIVITY · 15 MIN</h3>
+<p>An ISP wants to offer “secure internet” to 5 000 small businesses.</p>
+<p>Define the service function chain (functions and order)<br>
+Decide which functions are per-customer instances and which are shared multi-tenant<br>
+Describe how auto-scaling would work for the firewall stage<br>
+Identify which MANO block triggers each action in your design</p>
+</article>
+<article id="slide-22">
+<h2><a href="#slide-22">Slide 22</a> · Design a virtual branch service</h2>
+<p>An ISP wants to offer “secure internet” to 5 000 small businesses.</p>
+<p>Define the service function chain (functions and order)</p>
+<p>Worked example from the slide image</p>
+<p>Customer site → vCPE → vFirewall → vIPS → URL filter → vNAT → Internet</p>
+<div class="table-wrap" tabindex="0"><table>
+<tr><th scope="col">Order</th><th scope="col">Function</th><th scope="col">Why here</th></tr>
+<tr><td>1</td><td>vCPE / tunnel termination</td><td>Receives the traffic, identifies the customer by VLAN, VXLAN or tunnel ID and provides DHCP.</td></tr>
+<tr><td>2</td><td>vFirewall</td><td>Drops unwanted traffic early to reduce the load on more expensive functions.</td></tr>
+<tr><td>3</td><td>vIPS/IDS</td><td>Performs deep packet inspection on traffic the firewall allowed.</td></tr>
+<tr><td>4</td><td>URL / content filter</td><td>Blocks malicious or disallowed web categories.</td></tr>
+<tr><td>5</td><td>vNAT</td><td>Translates private addresses to public ones last so earlier functions see the original customer address.</td></tr>
+</table></div>
+</article>
+<article id="slide-23">
+<h2><a href="#slide-23">Slide 23</a> · Design a virtual branch service</h2>
+<p>An ISP wants to offer “secure internet” to 5 000 small businesses.</p>
+<p>Decide which functions are per-customer instances and which are shared multi-tenant</p>
+<p>Worked example from the slide image</p>
+<div class="table-wrap" tabindex="0"><table>
+<tr><th scope="col">Function</th><th scope="col">Deployment</th><th scope="col">Reason</th></tr>
+<tr><td>vCPE</td><td>Per customer</td><td>Each lightweight VM or container holds site configuration, DHCP settings and private VPN keys.</td></tr>
+<tr><td>vFirewall</td><td>Shared, multi-tenant</td><td>Each customer has a tenant-specific rule set in the shared pool.</td></tr>
+<tr><td>vIPS</td><td>Shared</td><td>A common signature database saves the memory that 5,000 copies would require.</td></tr>
+<tr><td>URL filter</td><td>Shared</td><td>One category database supports separate allow and block lists for each customer.</td></tr>
+<tr><td>vNAT</td><td>Shared</td><td>Customers use one public address pool.</td></tr>
+<tr><td>Logging/DNS</td><td>Shared</td><td>These services tag records by customer.</td></tr>
+</table></div>
+</article>
+<article id="slide-24">
+<h2><a href="#slide-24">Slide 24</a> · Design a virtual branch service</h2>
+<p>An ISP wants to offer “secure internet” to 5 000 small businesses.</p>
+<p>Describe how auto-scaling would work for the firewall stage</p>
+<p>Worked example from the slide image</p>
+<p>Monitoring</p>
+<p>The VIM reports CPU, memory and NIC usage. The VNF/EMS reports throughput, concurrent sessions, packet drops and latency.</p>
+<p>Scaling rules in the VNFD</p>
+<p>Scale out when CPU exceeds 70% or throughput exceeds 80% of capacity for 5 minutes.</p>
+<p>Scale in when CPU stays below 30% for a longer period, such as 15 minutes.</p>
+<p>Allow a cooldown period to prevent rapid changes. Set a minimum of, for example, two instances for redundancy, and set a maximum.</p>
+</article>
+<article id="slide-25">
+<h2><a href="#slide-25">Slide 25</a> · Design a virtual branch service</h2>
+<p>An ISP wants to offer “secure internet” to 5 000 small businesses.</p>
+<p>Identify which MANO block triggers each action in your design</p>
+<p>Worked example from the slide image</p>
+<div class="table-wrap" tabindex="0"><table>
+<tr><th scope="col">Action</th><th scope="col">Responsible block</th></tr>
+<tr><td>Onboard packages and the NSD into the catalogue</td><td>NFVO</td></tr>
+<tr><td>Instantiate the service and choose sites</td><td>NFVO</td></tr>
+<tr><td>Create and configure a customer’s vCPE</td><td>VNFM at the NFVO’s request</td></tr>
+<tr><td>Allocate VMs, networks and storage</td><td>VIM</td></tr>
+<tr><td>Detect overload or host failure</td><td>VIM reports to the VNFM and NFVO</td></tr>
+<tr><td>Monitor firewall KPIs and trigger scaling</td><td>VNFM</td></tr>
+<tr><td>Grant resources or move capacity when a site is full</td><td>NFVO</td></tr>
+<tr><td>Heal a failed firewall instance</td><td>VNFM after the VIM reports the fault</td></tr>
+<tr><td>Add or remove a customer</td><td>OSS/BSS orders the change, NFVO coordinates it and VNFM/EMS applies it</td></tr>
+<tr><td>Update the traffic path after scaling</td><td>NFVO at the service level</td></tr>
+<tr><td>Terminate a customer’s vCPE</td><td>NFVO → VNFM → VIM</td></tr>
+</table></div>
+</article>
+<article id="slide-26">
+<h2><a href="#slide-26">Slide 26</a> · Check your understanding</h2>
+<p>Q1 · What is the difference between the roles of the NFVO and the VNFM?</p>
+<p>Q2 · What information does a VNFD contain, and why is it written in TOSCA or YANG?</p>
+<p>Q3 · How does NSH identify the path and the current position of a packet in a service chain?</p>
+<p>Q4 · Give two benefits and two challenges of NFV for a mobile operator deploying a 5G core.</p>
+</article>
+<article id="slide-27">
+<h2><a href="#slide-27">Slide 27</a> · Key takeaways</h2>
+<p>OSS/BSS orders and assures services; MANO = NFVO (services), VNFM (VNFs), VIM (infrastructure)</p>
+<p>Declarative descriptors (VNFD, NSD) drive automated deployment</p>
+<p>Lifecycle: on-board → instantiate → operate → scale/heal → terminate</p>
+<p>Service function chaining steers traffic through ordered VNFs (NSH, SDN, SRv6)</p>
+<p>NFV enables agility and cost savings but demands performance, reliability and new skills</p>
+<p>Reading &amp; next session:  ETSI GS NFV-MAN 001 · RFC 7665, 8300 · Next: Lecture 9 — Software-Defined Networking: Concepts &amp; Architecture</p>
+</article>
+  <footer>© MOUTASEM-AWAD</footer>
+</main>
+</body>
+</html>

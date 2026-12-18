@@ -1888,5 +1888,860 @@
       "lecture": 7,
       "page": 15
     }
+  },
+  {
+    "id": "q106",
+    "difficulty": "Normal",
+    "topic": "NFV fundamentals",
+    "prompt": "A branch keeps its dedicated hardware firewall when the rest of its network functions move to software. Which NFV term describes the firewall?",
+    "options": [
+      "A cloud-native network function (CNF)",
+      "A VNF component (VNFC)",
+      "A physical network function (PNF)",
+      "A virtualized network function (VNF)"
+    ],
+    "correctIndex": 2,
+    "explanation": "The firewall still runs on its own appliance. A physical network function can remain part of a service alongside virtual functions.",
+    "source": {
+      "lecture": 7,
+      "page": 7,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q107",
+    "difficulty": "Normal",
+    "topic": "NFV architecture",
+    "prompt": "What does a VNF forwarding graph show?",
+    "options": [
+      "The order in which traffic visits network functions",
+      "The startup sequence of the virtual machines",
+      "The CPU and memory assigned to each function",
+      "The physical rack location of each server"
+    ],
+    "correctIndex": 0,
+    "explanation": "A forwarding graph describes the logical path through the functions. It tells you which function processes the traffic next.",
+    "source": {
+      "lecture": 7,
+      "page": 7,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q108",
+    "difficulty": "Normal",
+    "topic": "NFV fundamentals",
+    "prompt": "An operator has enough capacity, but a new service must wait for a vendor to ship a new appliance. What is delaying the launch?",
+    "options": [
+      "A shortage of space in equipment racks",
+      "High power consumption at peak load",
+      "Low utilization of existing appliances",
+      "Dependence on hardware procurement"
+    ],
+    "correctIndex": 3,
+    "explanation": "Tying a feature to a new appliance makes the launch depend on equipment delivery and the vendor’s release schedule.",
+    "source": {
+      "lecture": 7,
+      "page": 5,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q109",
+    "difficulty": "Normal",
+    "topic": "NFV architecture",
+    "prompt": "Which part of the NFV infrastructure exposes virtual compute, storage and networking to software functions?",
+    "options": [
+      "The physical top-of-rack switch",
+      "The network function’s element manager",
+      "The operator’s order management system",
+      "The hypervisor or container runtime"
+    ],
+    "correctIndex": 3,
+    "explanation": "The virtualization layer makes physical resources available to software as virtual resources.",
+    "source": {
+      "lecture": 7,
+      "page": 10,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q110",
+    "difficulty": "Normal",
+    "topic": "NFV deployment",
+    "prompt": "Which platform does the deployment comparison associate with orchestrating containerized network functions?",
+    "options": [
+      "VMware",
+      "Kubernetes",
+      "OpenStack",
+      "Ironic"
+    ],
+    "correctIndex": 1,
+    "explanation": "The comparison pairs Kubernetes with containers, OpenStack and VMware with VMs, and Ironic with bare metal.",
+    "source": {
+      "lecture": 7,
+      "page": 13,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q111",
+    "difficulty": "Medium",
+    "topic": "NFV architecture",
+    "prompt": "A team separates equipment from the software that makes its resources available to VNFs. Which pair belongs entirely to the NFVI hardware layer?",
+    "options": [
+      "A storage array and a top-of-rack switch",
+      "A virtual switch and an element manager",
+      "A hypervisor and a physical server",
+      "A container runtime and a storage array"
+    ],
+    "correctIndex": 0,
+    "explanation": "Storage arrays and physical switches supply hardware resources. Hypervisors and container runtimes sit in the virtualization layer above them.",
+    "source": {
+      "lecture": 7,
+      "page": 10,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q112",
+    "difficulty": "Medium",
+    "topic": "NFV & SDN",
+    "prompt": "A provider moves a router into a VM on a standard server. The router still makes its own forwarding decisions. Which change has the provider demonstrated?",
+    "options": [
+      "Both NFV and centralized SDN control",
+      "NFV without moving control to an SDN controller",
+      "A hardware upgrade to a physical router",
+      "SDN without virtualizing the network function"
+    ],
+    "correctIndex": 1,
+    "explanation": "The router now runs in software on commodity hardware. Its control logic stays local, so this example demonstrates NFV alone.",
+    "source": {
+      "lecture": 7,
+      "page": 8,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q113",
+    "difficulty": "Medium",
+    "topic": "NFV deployment",
+    "prompt": "A mobile operator can dedicate a whole server to a high-performance user plane function. Physical isolation matters more than startup speed. Which deployment best fits?",
+    "options": [
+      "A container managed by Kubernetes",
+      "Bare metal provisioned with Ironic",
+      "A virtual machine managed by OpenStack",
+      "A virtual machine managed by VMware"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bare metal provides physical isolation and dedicates the server to the workload. The tradeoff is a startup time measured in minutes.",
+    "source": {
+      "lecture": 7,
+      "page": 13,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q114",
+    "difficulty": "Medium",
+    "topic": "Data-plane performance",
+    "prompt": "A packet trace shows extra work at a virtual switch and a virtio device. Which source of overhead should the engineer investigate first?",
+    "options": [
+      "Kernel socket-buffer allocation",
+      "Virtualization overhead",
+      "Remote NUMA memory access",
+      "Per-packet interrupt handling"
+    ],
+    "correctIndex": 1,
+    "explanation": "Virtual switch traversal and virtio emulation add processing steps to a virtualized path. Interrupts and socket buffers are separate sources of kernel overhead.",
+    "source": {
+      "lecture": 7,
+      "page": 14,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q115",
+    "difficulty": "Medium",
+    "topic": "Data-plane acceleration",
+    "prompt": "Individual VNFs process packets quickly, but the virtual switch between them limits throughput. Which pair of technologies directly targets high-speed forwarding between VNFs?",
+    "options": [
+      "Ironic and MAAS",
+      "OVS-DPDK and VPP",
+      "Kubernetes and a container runtime",
+      "OpenStack and VMware"
+    ],
+    "correctIndex": 1,
+    "explanation": "OVS-DPDK accelerates virtual switching, and VPP processes packets in vectors. Both address the cost of moving traffic through a chain.",
+    "source": {
+      "lecture": 7,
+      "page": 15,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q116",
+    "difficulty": "Hard",
+    "topic": "NFV architecture",
+    "prompt": "The VNF manager successfully requests resources from the infrastructure manager. Configuration exchanges between the element manager and the VNF manager then fail. Which reference point worked, and which should be checked next?",
+    "options": [
+      "Ve-Vnfm worked. Check Vi-Vnfm.",
+      "Vi-Vnfm worked. Check Ve-Vnfm.",
+      "Nf-Vi worked. Check Os-Ma-nfvo.",
+      "Or-Vi worked. Check Or-Vnfm."
+    ],
+    "correctIndex": 1,
+    "explanation": "Vi-Vnfm carries the VNFM’s requests to the VIM. Ve-Vnfm connects the VNFM to the VNF or its element manager for configuration and lifecycle exchanges.",
+    "source": {
+      "lecture": 7,
+      "page": 11,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q117",
+    "difficulty": "Hard",
+    "topic": "NFV deployment",
+    "prompt": "A design calls for a separate kernel per instance and startup in under one second. Using the typical values in the deployment comparison, which assessment is sound?",
+    "options": [
+      "Bare metal meets both requirements because skipping the hypervisor reduces startup to milliseconds.",
+      "Containers meet both requirements because process isolation gives each instance a separate kernel.",
+      "VMs meet the kernel requirement. Containers can meet the startup target. No listed option promises both.",
+      "VMs meet both requirements because each guest boots its own kernel in under a second."
+    ],
+    "correctIndex": 2,
+    "explanation": "VMs have separate kernels but typically take tens of seconds to start. Containers can start in under a second but share a kernel. Bare metal takes minutes.",
+    "source": {
+      "lecture": 7,
+      "page": 13,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q118",
+    "difficulty": "Hard",
+    "topic": "Data-plane performance",
+    "prompt": "A single core must keep up with 14.88 million packets per second. Processing takes 90 ns per packet with no overlap. How does its capacity compare with the offered load?",
+    "options": [
+      "It can handle about 22.2 million packets/s, leaving about 7.3 million to spare.",
+      "It can handle about 16.5 million packets/s, leaving about 1.6 million to spare.",
+      "It can handle about 9.0 million packets/s, leaving a shortfall of about 5.9 million.",
+      "It can handle about 11.1 million packets/s, leaving a shortfall of about 3.8 million."
+    ],
+    "correctIndex": 3,
+    "explanation": "One second contains 1 billion ns. Dividing by 90 gives 11.11 million packets/s, about 3.77 million below the target.",
+    "source": {
+      "lecture": 7,
+      "page": 14,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q119",
+    "difficulty": "Hard",
+    "topic": "Data-plane performance",
+    "prompt": "One core can process 10 million packets/s with local memory. Suppose remote memory placement halves that rate. For a 14.88 million packet/s stream, how many cores are needed with local and remote memory, respectively? Assume perfect load sharing.",
+    "options": [
+      "3 local and 6 remote",
+      "2 local and 4 remote",
+      "1 local and 3 remote",
+      "2 local and 3 remote"
+    ],
+    "correctIndex": 3,
+    "explanation": "At 10 million packets/s per core, 14.88 ÷ 10 rounds up to two cores. At half the rate, 14.88 ÷ 5 rounds up to three. Double the per-core cost before rounding the core count.",
+    "source": {
+      "lecture": 7,
+      "page": 14,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q120",
+    "difficulty": "Hard",
+    "topic": "Data-plane acceleration",
+    "prompt": "One VM needs a NIC virtual function and can give up some migration flexibility. A second workload must run programmable logic inside the Linux driver path. Which assignment meets both constraints?",
+    "options": [
+      "DPDK for the VM and SR-IOV for the driver path",
+      "SR-IOV for the VM and XDP for the driver path",
+      "VPP for the VM and a SmartNIC for the driver path",
+      "XDP for the VM and DPDK for the driver path"
+    ],
+    "correctIndex": 1,
+    "explanation": "SR-IOV assigns a NIC virtual function directly to the VM. XDP runs at the Linux driver level, whereas DPDK moves packet processing into user space.",
+    "source": {
+      "lecture": 7,
+      "page": 15,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q121",
+    "difficulty": "Normal",
+    "topic": "NFV MANO",
+    "prompt": "Which MANO block coordinates an end-to-end network service across multiple sites and infrastructure managers?",
+    "options": [
+      "Element Manager (EM)",
+      "VNF Manager (VNFM)",
+      "Virtualized Infrastructure Manager (VIM)",
+      "NFV Orchestrator (NFVO)"
+    ],
+    "correctIndex": 3,
+    "explanation": "The NFVO coordinates the whole service across sites. The VNFM manages individual functions, and each VIM controls resources in its own domain.",
+    "source": {
+      "lecture": 8,
+      "page": 9,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q122",
+    "difficulty": "Normal",
+    "topic": "NFV MANO",
+    "prompt": "Which task belongs to the business support system (BSS) in a telecom operator’s network?",
+    "options": [
+      "Correlating alarms from network equipment",
+      "Producing an invoice from a customer’s usage",
+      "Monitoring service performance against an SLA",
+      "Updating the inventory of active network resources"
+    ],
+    "correctIndex": 1,
+    "explanation": "The BSS handles customer accounts, orders and billing. The OSS tracks resources, service health and alarms.",
+    "source": {
+      "lecture": 8,
+      "page": 6,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q123",
+    "difficulty": "Normal",
+    "topic": "VNF lifecycle",
+    "prompt": "A vendor package has been validated and stored in the catalogue. No instance is running yet. Which lifecycle step has just finished?",
+    "options": [
+      "Onboarding",
+      "Termination",
+      "Healing",
+      "Instantiation"
+    ],
+    "correctIndex": 0,
+    "explanation": "Onboarding prepares the package and images for use. Instantiation allocates the resources and boots a running function.",
+    "source": {
+      "lecture": 8,
+      "page": 13,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q124",
+    "difficulty": "Normal",
+    "topic": "Service function chaining",
+    "prompt": "Which component first matches incoming traffic to a service function path?",
+    "options": [
+      "The virtual infrastructure manager",
+      "The element manager",
+      "The classifier",
+      "The service function forwarder"
+    ],
+    "correctIndex": 2,
+    "explanation": "The classifier assigns traffic to a path. The service function forwarder then delivers packets to the functions along that path.",
+    "source": {
+      "lecture": 8,
+      "page": 16,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q125",
+    "difficulty": "Normal",
+    "topic": "NFV use cases",
+    "prompt": "Which NFV use case places applications and network functions close to users to reduce latency?",
+    "options": [
+      "Network slicing",
+      "Virtual customer premises equipment (vCPE)",
+      "Virtual radio access network (vRAN)",
+      "Edge computing (MEC)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Edge computing brings processing closer to the user, reducing the distance traffic must travel to reach the service.",
+    "source": {
+      "lecture": 8,
+      "page": 20,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q126",
+    "difficulty": "Medium",
+    "topic": "NFV MANO",
+    "prompt": "A designer needs to specify the participating VNFs, the links between them and their forwarding graph. Which descriptor covers all three?",
+    "options": [
+      "Virtual network function descriptor (VNFD)",
+      "Network service descriptor (NSD)",
+      "A single virtual deployment unit (VDU) definition",
+      "Virtual link descriptor (VLD)"
+    ],
+    "correctIndex": 1,
+    "explanation": "The NSD describes how functions and links form a service. A VNFD describes one function type, and a VLD describes a link.",
+    "source": {
+      "lecture": 8,
+      "page": 10,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q127",
+    "difficulty": "Medium",
+    "topic": "VNF lifecycle",
+    "prompt": "A firewall component crashes while traffic demand stays steady. The manager restarts it to restore the previous capacity. Which operation is this?",
+    "options": [
+      "Scaling out",
+      "Onboarding",
+      "Healing",
+      "Scaling in"
+    ],
+    "correctIndex": 2,
+    "explanation": "Healing restores a failed component. Scaling out adds capacity to meet higher demand, while scaling in removes excess capacity.",
+    "source": {
+      "lecture": 8,
+      "page": 13,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q128",
+    "difficulty": "Medium",
+    "topic": "NFV MANO",
+    "prompt": "A customer’s service is active. The OSS must connect future healing and scaling notifications to the correct order. What should it record in its service inventory?",
+    "options": [
+      "The price code for the customer’s subscription",
+      "The image name shared by all firewall instances",
+      "The network service instance ID from the NFVO",
+      "The IP address of the first physical host"
+    ],
+    "correctIndex": 2,
+    "explanation": "The NFVO returns an ID for the running network service. The OSS links that instance to the customer and product so it can track later lifecycle events.",
+    "source": {
+      "lecture": 8,
+      "page": 7,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q129",
+    "difficulty": "Medium",
+    "topic": "NFV MANO",
+    "prompt": "A provider already uses OpenStack for infrastructure. Which project supplies an ETSI-hosted, model-driven orchestrator and generic VNF manager above it?",
+    "options": [
+      "Open vSwitch",
+      "Anuket",
+      "OpenStack Neutron",
+      "ETSI OSM"
+    ],
+    "correctIndex": 3,
+    "explanation": "OSM combines NFVO and generic VNFM roles. Neutron handles networking, Open vSwitch forwards traffic, and Anuket focuses on integration and testing.",
+    "source": {
+      "lecture": 8,
+      "page": 17,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q130",
+    "difficulty": "Medium",
+    "topic": "NFV use cases",
+    "prompt": "An operator buys commodity servers, automates provisioning and hosts several tenants on each server. Which assessment captures both the savings and a remaining risk?",
+    "options": [
+      "Lower licensing costs, with a dedicated physical server for every tenant",
+      "Lower capital costs, with carrier-grade reliability built into commodity servers",
+      "Lower operating costs, with hardware sharing resolving vendor incompatibilities",
+      "Lower capital and operating costs, with new risks from shared infrastructure"
+    ],
+    "correctIndex": 3,
+    "explanation": "Commodity hardware can reduce capital spending, and automation can reduce operating costs. Sharing the infrastructure also makes securing it a continuing concern.",
+    "source": {
+      "lecture": 8,
+      "page": 19,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q131",
+    "difficulty": "Hard",
+    "topic": "NFV MANO",
+    "prompt": "Two sites can host a new VNF. The operator must enforce a global placement policy before the chosen VIM allocates resources. Where does that decision fit in the instantiation sequence?",
+    "options": [
+      "The VNFM requests a grant from the NFVO before asking the VIM to allocate resources.",
+      "The OSS assigns the VM to a host and asks the VIM to notify the NFVO after startup.",
+      "The VIM allocates resources first and then requests a placement grant from the VNFM.",
+      "The VNFM boots the VNF first and asks the NFVO to approve its site during configuration."
+    ],
+    "correctIndex": 0,
+    "explanation": "The grant lets the NFVO check capacity and placement across sites. The VNFM then asks the selected VIM to allocate compute, storage and networking.",
+    "source": {
+      "lecture": 8,
+      "page": 14,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q132",
+    "difficulty": "Hard",
+    "topic": "Service function chaining",
+    "prompt": "A packet enters a service chain with NSH Service Path ID 42 and Service Index 250. It passes three hops, each decrementing the index once, without changing paths. What should the next forwarder see?",
+    "options": [
+      "Path ID 42 and index 247",
+      "Path ID 39 and index 250",
+      "Path ID 42 and index 253",
+      "Path ID 45 and index 247"
+    ],
+    "correctIndex": 0,
+    "explanation": "The path ID identifies the selected path and stays fixed here. The index tracks progress and falls from 250 to 247 over three hops.",
+    "source": {
+      "lecture": 8,
+      "page": 16,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q133",
+    "difficulty": "Hard",
+    "topic": "Service function chaining",
+    "prompt": "After tunnel termination, a branch must discard denied traffic before expensive inspection. Both the firewall and inspector need the original private address. Which order satisfies both requirements?",
+    "options": [
+      "Firewall → intrusion prevention → NAT",
+      "Intrusion prevention → firewall → NAT",
+      "NAT → firewall → intrusion prevention",
+      "Firewall → NAT → intrusion prevention"
+    ],
+    "correctIndex": 0,
+    "explanation": "The firewall rejects unwanted traffic before deep inspection. Translating addresses last lets both security functions see the original customer address.",
+    "source": {
+      "lecture": 8,
+      "page": 22,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q134",
+    "difficulty": "Hard",
+    "topic": "VNF lifecycle",
+    "prompt": "A firewall scales out if CPU exceeds 70% or throughput exceeds 80% of capacity for five minutes. CPU stays at 65% for six minutes. Throughput is 79% for the first minute and 82% for the next five. With no cooldown or capacity limit in effect, when should it scale out?",
+    "options": [
+      "At the end of minute 6",
+      "At the end of minute 5",
+      "At the start of minute 2",
+      "Only after CPU also exceeds 70%"
+    ],
+    "correctIndex": 0,
+    "explanation": "Throughput alone can trigger the rule. It first exceeds 80% at the start of minute 2 and completes five full minutes above that threshold at the end of minute 6.",
+    "source": {
+      "lecture": 8,
+      "page": 24,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q135",
+    "difficulty": "Hard",
+    "topic": "NFV use cases",
+    "prompt": "An ISP serves 5,000 branches. Each site needs private VPN keys and its own firewall policy. The intrusion prevention signature database is large. Which design isolates site secrets and avoids duplicating that database?",
+    "options": [
+      "Use per-site vCPE, a shared firewall with one policy and per-site vIPS copies.",
+      "Use shared vCPE with common keys, per-site firewalls and a shared vIPS.",
+      "Use per-site vCPE, per-site firewalls and a separate vIPS database at each site.",
+      "Use per-site vCPE, a shared firewall with tenant rules and a shared vIPS."
+    ],
+    "correctIndex": 3,
+    "explanation": "Each lightweight vCPE holds its site’s keys. A shared firewall can apply tenant-specific rules, and a shared vIPS avoids thousands of copies of the signature database.",
+    "source": {
+      "lecture": 8,
+      "page": 23,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q136",
+    "difficulty": "Normal",
+    "topic": "SDN architecture",
+    "prompt": "Which plane looks up a packet in the forwarding table, rewrites its header and sends it out of a port?",
+    "options": [
+      "The control plane",
+      "The SDN application layer",
+      "The management plane",
+      "The data plane"
+    ],
+    "correctIndex": 3,
+    "explanation": "The data plane applies forwarding decisions to individual packets. The control plane computes the entries it uses.",
+    "source": {
+      "lecture": 9,
+      "page": 8,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q137",
+    "difficulty": "Normal",
+    "topic": "SDN architecture",
+    "prompt": "In the three-layer SDN model, where does a load-balancing program express its goal of spreading requests across servers?",
+    "options": [
+      "The infrastructure layer",
+      "The application layer",
+      "The switch’s flow table",
+      "The control layer"
+    ],
+    "correctIndex": 1,
+    "explanation": "An application states the desired behavior. The controller translates that goal into rules for the forwarding devices.",
+    "source": {
+      "lecture": 9,
+      "page": 12,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q138",
+    "difficulty": "Normal",
+    "topic": "SDN interfaces",
+    "prompt": "Which interface carries state updates between two controller instances in an SDN cluster?",
+    "options": [
+      "Northbound",
+      "Southbound",
+      "East–west",
+      "A switch’s packet output port"
+    ],
+    "correctIndex": 2,
+    "explanation": "East–west communication lets controllers share state within a cluster or exchange information across domains.",
+    "source": {
+      "lecture": 9,
+      "page": 13,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q139",
+    "difficulty": "Normal",
+    "topic": "SDN flow tables",
+    "prompt": "Which part of a flow entry tells a switch whether to forward, drop or modify a matching packet?",
+    "options": [
+      "The action list",
+      "The match fields",
+      "The priority value",
+      "The packet counter"
+    ],
+    "correctIndex": 0,
+    "explanation": "Match fields identify eligible packets. The action list says what to do with them, while counters record usage.",
+    "source": {
+      "lecture": 9,
+      "page": 17,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q140",
+    "difficulty": "Normal",
+    "topic": "SDN deployment",
+    "prompt": "A branch chooses between broadband, MPLS and LTE for each application based on live link performance. Which deployment model is this?",
+    "options": [
+      "Overlay SDN",
+      "SD-WAN",
+      "OpenFlow switching",
+      "API-based device configuration"
+    ],
+    "correctIndex": 1,
+    "explanation": "SD-WAN uses central policy and link measurements to steer applications across available WAN connections.",
+    "source": {
+      "lecture": 9,
+      "page": 22,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q141",
+    "difficulty": "Medium",
+    "topic": "SDN architecture",
+    "prompt": "A router learns a route through OSPF, forwards a packet along it and later displays the route when an operator runs a CLI command. Which planes perform these tasks in order?",
+    "options": [
+      "Control → management → data",
+      "Control → data → management",
+      "Management → control → data",
+      "Data → management → control"
+    ],
+    "correctIndex": 1,
+    "explanation": "Learning the route changes forwarding decisions. Sending the packet applies one, and viewing the route is a management task.",
+    "source": {
+      "lecture": 9,
+      "page": 8,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q142",
+    "difficulty": "Medium",
+    "topic": "SDN interfaces",
+    "prompt": "An application requests connectivity between two hosts. The controller then installs forwarding rules on the switches. Which interfaces carry those two exchanges, in order?",
+    "options": [
+      "Southbound, then northbound",
+      "Northbound, then east–west",
+      "Northbound, then southbound",
+      "East–west, then southbound"
+    ],
+    "correctIndex": 2,
+    "explanation": "The app submits its intent through the northbound API. The controller programs switches over the southbound interface.",
+    "source": {
+      "lecture": 9,
+      "page": 14,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q143",
+    "difficulty": "Medium",
+    "topic": "SDN architecture",
+    "prompt": "Three controller instances share network state and present one global view to applications. Why can this still count as logically centralized control?",
+    "options": [
+      "The switches compute paths independently and report only counters.",
+      "A single controller must handle every request while the others stay idle.",
+      "The instances coordinate decisions while sharing the workload.",
+      "Each instance controls only its own switches without sharing decisions."
+    ],
+    "correctIndex": 2,
+    "explanation": "Logical centralization describes the unified view and decision process. Multiple coordinated instances can spread load and improve availability.",
+    "source": {
+      "lecture": 9,
+      "page": 32,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q144",
+    "difficulty": "Medium",
+    "topic": "SDN deployment",
+    "prompt": "Two cloud tenants use overlapping IP ranges. The provider wants isolated virtual networks while leaving the physical fabric unchanged. Which design best fits?",
+    "options": [
+      "Configure separate physical paths for each tenant with NETCONF.",
+      "Build VXLAN tunnels between hypervisor switches.",
+      "Program tenant-specific OpenFlow rules on every physical switch.",
+      "Select a WAN link for each tenant according to application latency."
+    ],
+    "correctIndex": 1,
+    "explanation": "An overlay encapsulates tenant traffic between virtual switches, so the physical fabric can carry it without routing on the overlapping tenant addresses.",
+    "source": {
+      "lecture": 9,
+      "page": 23,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q145",
+    "difficulty": "Medium",
+    "topic": "SDN resilience",
+    "prompt": "A switch loses contact with its controller. The operator wants it to keep applying its installed flow rules instead of reverting to ordinary switching. Which behavior fits?",
+    "options": [
+      "Controller cluster synchronization",
+      "Fail-standalone mode",
+      "Reactive rule installation",
+      "Fail-secure mode"
+    ],
+    "correctIndex": 3,
+    "explanation": "Fail-secure keeps the existing rules in use. Fail-standalone falls back to normal switching behavior.",
+    "source": {
+      "lecture": 9,
+      "page": 27,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q146",
+    "difficulty": "Hard",
+    "topic": "SDN flow tables",
+    "prompt": "An IPv4 TCP packet to port 80 matches a priority-100 rule that sends web traffic to port 2 and a priority-200 rule that sends all IPv4 traffic to port 3. A priority-300 rule drops only UDP. What happens?",
+    "options": [
+      "The switch sends a copy to both ports.",
+      "The switch sends the packet to port 2.",
+      "The switch sends the packet to port 3.",
+      "The switch drops the packet."
+    ],
+    "correctIndex": 2,
+    "explanation": "The UDP rule does not match TCP. Of the two rules that match, priority 200 wins even though the web rule is more specific.",
+    "source": {
+      "lecture": 9,
+      "page": 17,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q147",
+    "difficulty": "Hard",
+    "topic": "SDN flow tables",
+    "prompt": "Host 10.0.0.1 uses TCP port 51000 to contact a web server at 10.0.0.2 on port 80. Which IP and TCP fields match the reply using the client’s destination address and the server’s service port?",
+    "options": [
+      "ip_dst = 10.0.0.2, tcp_dst = 51000",
+      "ip_dst = 10.0.0.2, tcp_src = 80",
+      "ip_dst = 10.0.0.1, tcp_dst = 80",
+      "ip_dst = 10.0.0.1, tcp_src = 80"
+    ],
+    "correctIndex": 3,
+    "explanation": "Flow entries are directional. In a reply the client is the destination, and the server’s port 80 is the source port. The reply’s destination port is 51000.",
+    "source": {
+      "lecture": 9,
+      "page": 30,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q148",
+    "difficulty": "Hard",
+    "topic": "SDN resilience",
+    "prompt": "A link on the web path s1 → s2 → s3 fails. The new path is s1 → s4 → s3, with s1 as ingress. Which sequence avoids sending web traffic to an unprepared switch?",
+    "options": [
+      "Install the new rules on s3 and s4, redirect s1, then remove the stale rule on s2.",
+      "Remove the rule on s2, redirect s1, then install the new rules on s3 and s4.",
+      "Redirect s1, install the new rules on s4 and s3, then remove the stale rule on s2.",
+      "Install the new rule on s4, redirect s1, then install the new rule on s3 and clean up s2."
+    ],
+    "correctIndex": 0,
+    "explanation": "Prepare the downstream switches first so redirected packets have a complete path. Change the ingress next and clean up obsolete entries last.",
+    "source": {
+      "lecture": 9,
+      "page": 28,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q149",
+    "difficulty": "Hard",
+    "topic": "SDN resilience",
+    "prompt": "A campus already knows its traffic classes. The first packet of each new flow waits for a controller round trip, and the controller is overloaded. Which change directly reduces both problems?",
+    "options": [
+      "Encrypt the control channel and keep per-flow requests.",
+      "Install wildcard rules for the known classes before traffic arrives.",
+      "Add controller replicas but keep every new flow reactive.",
+      "Use shorter rule lifetimes so the controller sees flows more often."
+    ],
+    "correctIndex": 1,
+    "explanation": "A preinstalled wildcard rule can match many new flows immediately. This removes the initial round trip for matching packets and reduces requests to the controller.",
+    "source": {
+      "lecture": 9,
+      "page": 27,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q150",
+    "difficulty": "Hard",
+    "topic": "SDN deployment",
+    "prompt": "A 10 Gb/s link follows the B4 example. User traffic has priority, and replication can use all remaining bandwidth. User demand rises from 3 to 8 Gb/s. Ignoring overhead, what happens to replication, and what is the fallback if central traffic engineering fails?",
+    "options": [
+      "It falls from 7 to 2 Gb/s. Conventional shortest-path routing takes over.",
+      "It stays at 5 Gb/s. Conventional shortest-path routing takes over.",
+      "It rises from 3 to 8 Gb/s. Each application keeps its most recent reservation.",
+      "It falls from 7 to 2 Gb/s. The switches stop forwarding until the controller returns."
+    ],
+    "correctIndex": 0,
+    "explanation": "Replication gets 10 − 3 = 7 Gb/s initially and 10 − 8 = 2 Gb/s after demand rises. B4 falls back to conventional shortest-path routing if its traffic engineering service fails.",
+    "source": {
+      "lecture": 9,
+      "page": 25,
+      "format": "pptx"
+    }
   }
 ]

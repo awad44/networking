@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lecture 09 · SDN Concepts &amp; Architecture · Advanced Network 403</title>
+  <link rel="stylesheet" href="slide-view.css">
+  <script src="slide-view.js" defer></script>
+</head>
+<body>
+<main>
+  <a href="../" target="_top">← Advanced Network 403</a>
+  <h1>Lecture 09 · SDN Concepts &amp; Architecture</h1>
+  <p>33 slides in PowerPoint order. Download the original for diagrams, animations and slide layout.</p>
+  <a href="IN403_Lecture09_SDN_Concepts_Architecture.pptx" download>Download original PowerPoint ↓</a>
+  <label for="search">Search slide text</label>
+  <input id="search" type="search" placeholder="Search this lecture">
+  <p id="count" role="status">33 slides shown</p>
+<article id="slide-1">
+<h2><a href="#slide-1">Slide 1</a> · Software-Defined Networking I: Concepts, Control Plane vs Data Plane</h2>
+<p>IN403  ·  Advanced Network Protocols, Architectures &amp; Security</p>
+<h3>LECTURE 09  ·  2 HOURS</h3>
+<p>Why networks became hard to manage, the separation of control and forwarding, SDN architecture layers and the controller</p>
+<p>Course topic: Software-Defined Networking (SDN)</p>
+</article>
+<article id="slide-2">
+<h2><a href="#slide-2">Slide 2</a> · Learning objectives</h2>
+<p>By the end of this session you will be able to:</p>
+<p>1. Distinguish the data, control and management planes in traditional devices</p>
+<p>2. Explain the limitations of distributed, vendor-specific control planes</p>
+<p>3. Describe the SDN architecture: infrastructure, control and application layers, and the flow-table entry (match + action)</p>
+<p>4. Explain northbound, southbound and east–west interfaces</p>
+<p>5. Compare SDN models: OpenFlow, overlay SDN, and API-driven/hybrid SDN</p>
+<p>6. Compute paths over a global view and write match–action flow entries, including their update order after a link failure</p>
+</article>
+<article id="slide-3">
+<h2><a href="#slide-3">Slide 3</a> · Session plan (120 minutes)</h2>
+<p>10′</p>
+<p>25′</p>
+<p>25′</p>
+<p>10′</p>
+<p>25′</p>
+<p>15′</p>
+<p>10′</p>
+<p>0:00 – 0:10</p>
+<p>Motivation: network management pain</p>
+<p>0:10 – 0:35</p>
+<p>Planes of a network device</p>
+<p>0:35 – 1:00</p>
+<p>SDN architecture, interfaces and flow tables</p>
+<p>1:00 – 1:10</p>
+<p>Break</p>
+<p>1:10 – 1:35</p>
+<p>Controllers, models, deployments and challenges</p>
+<p>1:35 – 1:50</p>
+<p>Activity: paths, flow entries and link failure from a global view</p>
+<p>1:50 – 2:00</p>
+<p>Quiz and wrap-up</p>
+</article>
+<article id="slide-4">
+<h2><a href="#slide-4">Slide 4</a> · Why SDN?</h2>
+<p>Networks were the last “closed box” in the data centre</p>
+</article>
+<article id="slide-5">
+<h2><a href="#slide-5">Slide 5</a> · Pain points of traditional networks</h2>
+<p>1. Vertical integration</p>
+<p>Hardware, OS and control protocols bundled by a vendor; no way to change behaviour without the vendor.</p>
+<p>2. Box-by-box configuration</p>
+<p>Policies spread across thousands of CLIs; manual, error-prone, slow to change.</p>
+<p>3. Distributed complexity</p>
+<p>Each device runs complex protocols (OSPF, BGP, STP) to compute a consistent state indirectly.</p>
+<p>4. Slow innovation</p>
+<p>New ideas require standardisation and new firmware — years, not weeks.</p>
+</article>
+<article id="slide-6">
+<h2><a href="#slide-6">Slide 6</a> · Pain points of traditional networks</h2>
+<h3>EXPLAINED</h3>
+<p>In a traditional network every switch and router is a closed system: the vendor supplies the hardware, the operating system and all the control protocols as one package. If you need a new behaviour, you must wait for the vendor to implement it.<br>
+Configuration is done device by device, often by typing commands into each one. A policy such as “guests may not reach the finance servers” must be translated into access lists on many devices, and keeping them consistent is error-prone. Studies show that configuration mistakes cause a large share of network outages.<br>
+Each device also runs complex distributed protocols (spanning tree, OSPF, BGP) that reach a consistent network state only indirectly, by exchanging messages. Understanding and predicting the combined behaviour is hard, and innovation is slow because every change needs standardisation and new firmware.</p>
+<h3>EXAMPLE</h3>
+<p>Changing a firewall policy across 200 branch routers by hand takes days and one typo can block a whole site. With SDN the policy is changed once in the controller.</p>
+<h3>REMEMBER</h3>
+<p>Closed boxes, box-by-box configuration and complex distributed control make networks hard to change.</p>
+</article>
+<article id="slide-7">
+<h2><a href="#slide-7">Slide 7</a> · Three planes of a network device</h2>
+<p>Management plane</p>
+<p>Configuration, monitoring, AAA: CLI, SNMP, NETCONF, gNMI — timescale of minutes to days</p>
+<p>Control plane</p>
+<p>Decides how to forward: routing protocols, STP, ARP; builds the RIB and FIB — timescale of seconds</p>
+<p>Data (forwarding) plane</p>
+<p>Forwards each packet using the FIB: lookup, rewrite, queue — timescale of nanoseconds</p>
+<p>Traditionally all three run on every box<br>
+Data plane is in ASICs; control plane on a local CPU<br>
+SDN moves the control plane to a logically centralised controller</p>
+</article>
+<article id="slide-8">
+<h2><a href="#slide-8">Slide 8</a> · Three planes of a network device</h2>
+<h3>EXPLAINED</h3>
+<p>Every network device performs three kinds of work. The data plane (forwarding plane) handles each packet: it looks up the destination in the forwarding table, rewrites headers and sends the packet out. This happens in nanoseconds, usually in specialised chips (ASICs).<br>
+The control plane decides what the forwarding table should contain. It runs routing protocols, learns MAC addresses and resolves addresses, building the routing table (RIB) and then the forwarding table (FIB). It works on a timescale of milliseconds to seconds and runs on a general-purpose CPU.<br>
+The management plane is how humans and management systems configure and monitor the device: CLI, SNMP, NETCONF, gNMI. SDN’s key idea is to remove the control plane from each device and place it in an external controller, leaving the devices with a simple, programmable data plane.</p>
+<h3>EXAMPLE</h3>
+<p>When OSPF on a router learns a new route, that is control-plane work. When the router forwards your packet using that route, that is data-plane work. When you type “show ip route”, that is the management plane.</p>
+<h3>REMEMBER</h3>
+<p>Data plane forwards, control plane decides, management plane configures. SDN separates control from data.</p>
+</article>
+<article id="slide-9">
+<h2><a href="#slide-9">Slide 9</a> · DEFINITION</h2>
+<p>SDN is the physical separation of the network control plane from the forwarding plane, where a control plane controls several devices.</p>
+<p>Open Networking Foundation (ONF). Key properties: centralised (logically) control, programmability via open APIs, and abstraction of the network for applications.</p>
+</article>
+<article id="slide-10">
+<h2><a href="#slide-10">Slide 10</a> · SDN architecture</h2>
+<p>Applications, controller and programmable switches</p>
+</article>
+<article id="slide-11">
+<h2><a href="#slide-11">Slide 11</a> · SDN layered architecture</h2>
+<p>Application layer</p>
+<p>Routing, load balancing, firewall, monitoring, TE apps — express intent</p>
+<p>Northbound API</p>
+<p>REST / gRPC / intent APIs exposed by the controller</p>
+<p>Control layer (NOS)</p>
+<p>Controller: topology discovery, global network view, path computation, state distribution</p>
+<p>Southbound API</p>
+<p>OpenFlow, P4Runtime, NETCONF/YANG, OVSDB, BGP-LS/PCEP</p>
+<p>Infrastructure layer</p>
+<p>Simple forwarding elements: hardware or software switches (e.g. Open vSwitch)</p>
+</article>
+<article id="slide-12">
+<h2><a href="#slide-12">Slide 12</a> · SDN layered architecture</h2>
+<h3>EXPLAINED</h3>
+<p>The SDN architecture has three layers. At the bottom, the infrastructure layer contains forwarding elements — hardware switches or software switches such as Open vSwitch — that simply match packets against rules and apply actions.<br>
+In the middle, the control layer is the SDN controller, sometimes called a network operating system. It discovers the topology, maintains a global view of the network, computes paths and installs rules in the switches through a southbound API such as OpenFlow, P4Runtime or NETCONF.<br>
+At the top, the application layer contains programs that express what the network should do — routing, load balancing, firewalls, monitoring, traffic engineering. They talk to the controller through a northbound API, typically REST or gRPC, without needing to know how individual switches work.</p>
+<h3>EXAMPLE</h3>
+<p>A load-balancing application tells the controller “spread web traffic across servers A, B and C”. The controller translates this into flow rules on the relevant switches.</p>
+<h3>REMEMBER</h3>
+<p>Apps (intent) → northbound API → controller (global view) → southbound API → switches (forwarding).</p>
+</article>
+<article id="slide-13">
+<h2><a href="#slide-13">Slide 13</a> · Interfaces in SDN</h2>
+<p>S · Southbound</p>
+<p>Controller ↔ switch. Installs forwarding state and receives events and statistics. OpenFlow is the canonical example.</p>
+<p>N · Northbound</p>
+<p>Controller ↔ applications. Usually REST/gRPC; abstracts topology, hosts, flows and intents.</p>
+<p>E · East–west</p>
+<p>Between controller instances (cluster consistency) or between SDN domains (federation).</p>
+</article>
+<article id="slide-14">
+<h2><a href="#slide-14">Slide 14</a> · Interfaces in SDN</h2>
+<h3>EXPLAINED</h3>
+<p>The southbound interface connects the controller to the switches. It must let the controller install, modify and delete forwarding rules, receive notifications (for example when a packet matches no rule or a port goes down) and read counters. OpenFlow is the best-known southbound protocol.<br>
+The northbound interface connects applications to the controller. It hides the details of individual devices and exposes abstractions such as topology, hosts, paths or high-level intents. Unlike the southbound side, northbound APIs are mostly controller-specific rather than standardised.<br>
+East–west interfaces connect controllers to each other: instances in a cluster must share state consistently, and controllers in different domains may exchange information to provide end-to-end services.</p>
+<h3>EXAMPLE</h3>
+<p>ONOS intent: “connect host A to host B” (northbound). ONOS computes a path and sends OpenFlow FLOW_MOD messages to each switch on it (southbound).</p>
+<h3>REMEMBER</h3>
+<p>Southbound = controller ↔ switches. Northbound = apps ↔ controller. East–west = controller ↔ controller.</p>
+</article>
+<article id="slide-15">
+<h2><a href="#slide-15">Slide 15</a> · Traditional routing vs SDN routing</h2>
+<p>Distributed (OSPF)</p>
+<p>Each router floods link-state<br>
+Each router runs Dijkstra independently<br>
+Destination-based forwarding only<br>
+Convergence depends on timers<br>
+Policy hard to express globally</p>
+<p>SDN controller</p>
+<p>Controller learns topology (LLDP)<br>
+Computes paths over a global view<br>
+Match on many header fields (flow-based)<br>
+Pushes rules directly to switches<br>
+Policies expressed in software</p>
+</article>
+<article id="slide-16">
+<h2><a href="#slide-16">Slide 16</a> · Traditional routing vs SDN routing</h2>
+<h3>EXPLAINED</h3>
+<p>In traditional link-state routing, every router floods information about its links, every router builds its own copy of the topology, and every router runs Dijkstra’s algorithm independently. Forwarding is based only on the destination address, and expressing a network-wide policy (for example, “video takes the long path”) is difficult.<br>
+With SDN, the controller learns the topology itself, for example by having switches send LLDP discovery packets. It computes paths centrally over its global view and pushes the resulting rules directly into each switch.<br>
+SDN rules can match on many header fields — source and destination addresses, ports, protocol, VLAN — not just the destination. This generalised forwarding lets one mechanism implement routing, firewalling, load balancing and policy routing.</p>
+<h3>EXAMPLE</h3>
+<p>Policy: HTTP traffic from the guest network must go through the firewall path; SSH from admins takes the direct path. SDN: two rules matching ip_src + tcp_dst with different output ports.</p>
+<h3>REMEMBER</h3>
+<p>Distributed per-router computation vs centralised computation with generalised match–action rules.</p>
+</article>
+<article id="slide-17">
+<h2><a href="#slide-17">Slide 17</a> · Flow tables: match + action</h2>
+<h3>EXPLAINED</h3>
+<p>Each SDN switch keeps one or more flow tables. A flow entry has a match (header fields such as in_port, eth_type, ip_src, ip_dst, ip_proto, tcp_src, tcp_dst), a priority, a list of actions (output port, drop, set field, send to controller) and counters. A packet is handled by the highest-priority entry that matches it.<br>
+The controller installs, modifies and deletes entries with FLOW_MOD messages. If nothing matches, the switch sends a PACKET_IN to the controller (reactive) or follows a table-miss entry; entries can also be pushed in advance (proactive).<br>
+Matches have prerequisites: to match tcp_dst you must also match eth_type=0x0800 (IPv4) and ip_proto=6 (TCP). Flows are unidirectional, so each direction needs its own entries.</p>
+<h3>EXAMPLE</h3>
+<p>s1: match in_port=1, eth_type=0x0800, ip_proto=6, ip_dst=10.0.0.2, tcp_dst=80 → output:2. The same match with tcp_dst=22 → output:3.</p>
+<h3>REMEMBER</h3>
+<p>Match fields + priority → actions. Highest priority wins; include prerequisites; one entry per direction.</p>
+</article>
+<article id="slide-18">
+<h2><a href="#slide-18">Slide 18</a> · Computing paths from a global view</h2>
+<h3>EXPLAINED</h3>
+<p>The controller learns the ring through LLDP and runs a shortest-path algorithm over its global view. For h1 → h2 there are two equal-cost, 2-hop paths: P1 = s1–s2–s3 and P2 = s1–s4–s3.<br>
+Choosing is a policy decision: a single path, load sharing, or a split by traffic type — here web on P1, SSH on P2.</p>
+<h3>PORT MAP</h3>
+<p>s1: p1→h1, p2→s2, p3→s4<br>
+s2: p1→s1, p2→s3<br>
+s3: p1→s2, p2→s4, p3→h2<br>
+s4: p1→s1, p2→s3<br>
+h1 = 10.0.0.1, h2 = 10.0.0.2</p>
+<h3>REMEMBER</h3>
+<p>Equal-cost paths need a policy to choose between them; the controller makes that choice once, centrally.</p>
+<p>P1 — web (TCP 80)</p>
+<h3>P2 — SSH (TCP 22)</h3>
+</article>
+<article id="slide-19">
+<h2><a href="#slide-19">Slide 19</a> · Controllers and deployment models</h2>
+<p>From research prototype to production</p>
+</article>
+<article id="slide-20">
+<h2><a href="#slide-20">Slide 20</a> · Popular SDN controllers</h2>
+<div class="table-wrap" tabindex="0"><table>
+<tr><th scope="col">Controller</th><th scope="col">Language</th><th scope="col">Highlights</th></tr>
+<tr><td>NOX / POX</td><td>C++ / Python</td><td>First OpenFlow controllers (Stanford); POX still used for teaching</td></tr>
+<tr><td>Ryu</td><td>Python</td><td>Component-based, simple API; OpenFlow 1.0–1.5;</td></tr>
+<tr><td>ONOS</td><td>Java</td><td>Carrier-grade, distributed, intent framework (ONF)</td></tr>
+<tr><td>OpenDaylight</td><td>Java</td><td>Model-driven (YANG, MD-SAL), many southbound plugins (Linux Foundation)</td></tr>
+<tr><td>Floodlight</td><td>Java</td><td>Enterprise-grade OpenFlow controller (Big Switch)</td></tr>
+<tr><td>Faucet</td><td>Python</td><td>Production OpenFlow controller configured via YAML</td></tr>
+</table></div>
+</article>
+<article id="slide-21">
+<h2><a href="#slide-21">Slide 21</a> · Popular SDN controllers</h2>
+<h3>EXPLAINED</h3>
+<p>NOX was the first OpenFlow controller (Stanford) and POX is its Python version, still useful for teaching. Ryu is a lightweight Python framework where you write controller logic as event handlers.<br>
+ONOS (Open Network Operating System) is a distributed, carrier-grade controller written in Java, designed for high availability and performance, with an intent framework. OpenDaylight is a modular, model-driven platform based on YANG, supporting many southbound protocols, and is used in several commercial products.<br>
+Floodlight and Faucet are other OpenFlow controllers; Faucet is notable for being configured entirely with YAML files and used in production campus networks. Many large deployments, however, use proprietary controllers such as Google’s, Cisco ACI or VMware NSX.</p>
+<h3>EXAMPLE</h3>
+<p>A Ryu learning switch is about 100 lines of Python; an equivalent ONOS application involves Java bundles and services but scales to large clusters.</p>
+<h3>REMEMBER</h3>
+<p>Ryu/POX for learning, ONOS/OpenDaylight for carrier-grade, many production systems are vendor-specific.</p>
+</article>
+<article id="slide-22">
+<h2><a href="#slide-22">Slide 22</a> · SDN deployment models</h2>
+<p>1. Open SDN (OpenFlow)</p>
+<p>Controller programs flow tables directly on white-box switches. Maximum control; requires OpenFlow hardware.</p>
+<p>2. SDN via APIs</p>
+<p>Controller configures traditional devices via NETCONF/RESTCONF, gNMI. Leverages existing gear.</p>
+<p>3. Overlay SDN</p>
+<p>Virtual networks built with VXLAN/Geneve tunnels between hypervisor vSwitches (e.g. VMware NSX, OVN).</p>
+<h3>4. SD-WAN</h3>
+<p>Centralised policy steers traffic across MPLS, broadband and LTE links based on application and performance.</p>
+</article>
+<article id="slide-23">
+<h2><a href="#slide-23">Slide 23</a> · SDN deployment models</h2>
+<h3>EXPLAINED</h3>
+<p>Open SDN uses OpenFlow (or P4Runtime) to program the forwarding tables of white-box switches directly. It gives the controller full control, but requires switches that support the protocol.<br>
+SDN via APIs keeps traditional devices with their own control planes, but configures them centrally through programmable interfaces such as NETCONF/RESTCONF with YANG models or gNMI. This is the most common approach in enterprises because it works with existing equipment.<br>
+Overlay SDN leaves the physical network unchanged and builds virtual networks on top, using tunnels (VXLAN, Geneve) between virtual switches in the hypervisors — the approach used by VMware NSX and OVN. SD-WAN applies SDN ideas to branch connectivity: a central controller decides which link (MPLS, broadband, 4G) each application uses based on live performance.</p>
+<h3>EXAMPLE</h3>
+<p>A cloud provider gives each tenant private networks with overlapping IP addresses by encapsulating tenant traffic in VXLAN tunnels between hypervisors — the physical switches never see tenant addresses.</p>
+<h3>REMEMBER</h3>
+<p>OpenFlow (direct), API-driven (existing devices), overlay (tunnels) and SD-WAN (branch WAN).</p>
+</article>
+<article id="slide-24">
+<h2><a href="#slide-24">Slide 24</a> · Case study: Google B4 inter-DC WAN</h2>
+<p>~100%</p>
+<p>Link utilisation achieved on many links</p>
+<p>2–3×</p>
+<p>Efficiency gain vs. traditional WAN TE</p>
+<p>2013. Published at SIGCOMM — first large-scale SDN WAN</p>
+<p>B4 uses OpenFlow-controlled switches and a centralised traffic-engineering service that allocates bandwidth among applications by priority, with a fallback to conventional routing.</p>
+</article>
+<article id="slide-25">
+<h2><a href="#slide-25">Slide 25</a> · Case study: Google B4 inter-DC WAN</h2>
+<h3>EXPLAINED</h3>
+<p>Google connects its data centres with a private wide-area network called B4. WAN links are expensive, so traditional networks run them at 30–40% average utilisation to leave room for failures and bursts.<br>
+Google built B4 with simple switches controlled by OpenFlow and a central traffic-engineering service. Because Google knows the priority of each application (for example, user-facing traffic vs. large background copies), the controller can allocate bandwidth centrally and fill links to nearly 100%, giving low-priority traffic only what is left.<br>
+If the TE service fails, the network falls back to conventional shortest-path routing, so traffic still flows. B4 showed that SDN works at very large scale and was a strong argument for SDN in industry.</p>
+<h3>EXAMPLE</h3>
+<p>At night, background data replication uses all spare capacity; when users wake up, the controller reduces replication bandwidth so user traffic always has priority.</p>
+<h3>REMEMBER</h3>
+<p>Central knowledge of demand and priority lets SDN run expensive links at much higher utilisation.</p>
+</article>
+<article id="slide-26">
+<h2><a href="#slide-26">Slide 26</a> · SDN challenges</h2>
+<p>Controller scalability: flow setup rate and state size — solved with proactive rules and clustering<br>
+Availability: controller failure must not stop forwarding — fail-secure / fail-standalone modes<br>
+Consistency: updating many switches atomically (consistent updates, two-phase commit)<br>
+Security: the controller is a high-value target; secure the control channel with TLS<br>
+Latency: reactive flow setup adds an RTT to the controller for the first packet</p>
+</article>
+<article id="slide-27">
+<h2><a href="#slide-27">Slide 27</a> · SDN challenges</h2>
+<h3>EXPLAINED</h3>
+<p>Scalability: if every new flow had to be sent to the controller, it would be overwhelmed. Solutions include installing rules in advance (proactive), using wildcard rules, and distributing the controller across a cluster.<br>
+Availability: if switches lose contact with the controller, they must keep forwarding. OpenFlow defines fail-secure mode (keep existing rules) and fail-standalone mode (fall back to normal switching).<br>
+Consistency: when a path changes, rules on many switches must be updated in the right order, or packets may loop or be dropped during the transition.<br>
+Security: the controller can change the behaviour of the whole network, so it is a high-value target; the control channel must use TLS and the controller must be hardened.<br>
+Latency: reactive rule installation adds at least one round trip to the controller for the first packet of each flow.</p>
+<h3>EXAMPLE</h3>
+<p>A worm that opens connections to millions of random addresses would flood a purely reactive controller with PACKET_IN messages — a denial-of-service attack on the control plane.</p>
+<h3>REMEMBER</h3>
+<p>Design for controller scale, failure, consistent updates and security from day one.</p>
+</article>
+<article id="slide-28">
+<h2><a href="#slide-28">Slide 28</a> · Reacting to a link failure</h2>
+<h3>EXPLAINED</h3>
+<p>Switches report events over the southbound channel: when a port goes down the switch sends a PORT_STATUS message and its LLDP probes stop arriving. The controller removes the link from its global view, finds every flow that used it and recomputes those paths.<br>
+It then updates the switches in a safe order: install the new entries downstream first, the ingress switch last, then delete the stale entries. In the wrong order packets reach a switch with no matching entry (PACKET_IN or drop) or loop.<br>
+Traditional networks wait for the routing protocol to reconverge on every router; the controller changes only the entries that are affected.</p>
+<h3>EXAMPLE</h3>
+<p>Link s1–s2 fails. The web flow moves to s1–s4–s3: ① add entries on s3 and s4, ② change s1 output 2 → 3, ③ delete the stale entry on s2. SSH is untouched.</p>
+<h3>REMEMBER</h3>
+<p>Failure → PORT_STATUS → recompute → update downstream first, ingress last → clean up.</p>
+</article>
+<article id="slide-29">
+<h2><a href="#slide-29">Slide 29</a> · Think like a controller</h2>
+<h3>IN-CLASS ACTIVITY · 15 MIN</h3>
+<p>A 4-switch ring s1–s2–s3–s4–s1. Host h1 (10.0.0.1) on s1, h2 (10.0.0.2) on s3. All links 1 Gb/s. Port numbers: see the “Port map” on slide 18.</p>
+<p>Compute the paths a controller could install for h1 → h2 traffic<br>
+Write the match/action entries for each switch on the chosen path<br>
+Web traffic (TCP 80) must take one path and SSH another — what fields do you match?<br>
+Link s1–s2 fails: which entries must the controller update, and in which order to avoid loops?</p>
+</article>
+<article id="slide-30">
+<h2><a href="#slide-30">Slide 30</a> · Think like a controller: worked solution</h2>
+<h3>SOLUTION</h3>
+<p>ORDER AFTER s1–s2 FAILS</p>
+<p>(in_port, tcp_dst) → output<br>
+1  s3 add (2, 80) → 3<br>
+2  s4 add (1, 80) → 2<br>
+3  s1 modify (1, 80): 2 → 3<br>
+4  s2 delete (1, 80)</p>
+<h3>REMEMBER</h3>
+<p>One entry per switch per direction; match prerequisites and priority; update downstream → ingress.</p>
+<div class="table-wrap" tabindex="0"><table>
+<tr><th scope="col">Switch</th><th scope="col">Match: in_port, tcp_dst</th><th scope="col">Action</th></tr>
+<tr><td>s1</td><td>1, 80</td><td>output:2</td></tr>
+<tr><td>s2</td><td>1, 80</td><td>output:2</td></tr>
+<tr><td>s3</td><td>1, 80</td><td>output:3</td></tr>
+<tr><td>s1</td><td>1, 22</td><td>output:3</td></tr>
+<tr><td>s4</td><td>1, 22</td><td>output:2</td></tr>
+<tr><td>s3</td><td>2, 22</td><td>output:3</td></tr>
+</table></div>
+<p>All entries: priority 100, eth_type=0x0800, ip_proto=6, ip_dst=10.0.0.2 (h1 → h2). Rows 1–3 are the web path P1, rows 4–6 the SSH path P2. Table-miss: send to controller.<br>
+Return traffic (h2 → h1): mirrored entries with ip_dst=10.0.0.1, tcp_src=80/22 and reversed ports.<br>
+After the failure: only P2 is left, so web and SSH share s1–s4–s3 (1 Gb/s). For h2 → h1 the order is s1, s4, then s3.</p>
+</article>
+<article id="slide-31">
+<h2><a href="#slide-31">Slide 31</a> · Check your understanding</h2>
+<p>Q1 · Which plane forwards packets, and which builds the forwarding tables?</p>
+<p>Q2 · What is meant by “logically centralised” control, and why is the controller usually a cluster?</p>
+<p>Q3 · Give an example of a southbound and a northbound interface.</p>
+<p>Q4 · How does overlay SDN differ from OpenFlow-based SDN?</p>
+</article>
+<article id="slide-32">
+<h2><a href="#slide-32">Slide 32</a> · Model answers</h2>
+<p>A1 · The data plane forwards packets; the control plane computes the forwarding tables (routing protocols, topology).</p>
+<p>A2 · The network behaves as if controlled by one controller with a global view, but it is implemented by several instances that share state; a cluster avoids a single point of failure and spreads the load.</p>
+<p>A3 · Southbound: OpenFlow, P4Runtime, NETCONF/YANG, OVSDB. Northbound: a controller’s REST or gRPC API (for example ONOS intents or the Ryu REST API).</p>
+<p>A4 · Overlay SDN leaves physical switches unchanged and programs virtual switches at the edge that build tunnels (VXLAN/Geneve) for virtual networks; OpenFlow SDN programs the forwarding tables of the physical switches themselves.</p>
+</article>
+<article id="slide-33">
+<h2><a href="#slide-33">Slide 33</a> · Key takeaways</h2>
+<p>Devices have management, control and data planes; SDN separates control from forwarding</p>
+<p>A logically centralised controller has a global view, computes paths and programs switches with match–action flow entries via southbound APIs</p>
+<p>Applications express policy through northbound APIs</p>
+<p>Deployment models: OpenFlow, API-driven, overlays (NSX/OVN) and SD-WAN</p>
+<p>Scalability, availability, security and consistency are the core SDN design challenges — a link failure needs ordered, consistent rule updates</p>
+<p>Reading &amp; next session:  Goransson &amp; Black Ch. 1–4 · Kurose &amp; Ross §5.5 · Next: Lecture 10 — OpenFlow &amp; SDN Controllers</p>
+</article>
+  <footer>© MOUTASEM-AWAD</footer>
+</main>
+</body>
+</html>
