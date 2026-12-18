@@ -2,7 +2,7 @@
 
 The quiz contains 150 questions, with 50 each at Normal, Medium and Hard difficulty. Every question has four options, one correct answer, a short explanation, a topic and a slide or PDF page reference.
 
-Choose a topic and practice or exam mode. A session can include 10, 20 or all matching questions. After a session, continue with the next batch, review answers or retry mistakes. Progress lasts for the current page session.
+Choose one or more lectures, an optional topic and practice or exam mode. Selecting Lectures 7 and 9 includes 45 questions across all levels, with 15 at each difficulty. A session can include 10, 20 or all matching questions. After a session, continue with the next batch, review answers or retry mistakes. The progress panel saves accuracy, unresolved mistakes, starred questions and the latest 50 completed sessions in this browser.
 
 ## Lecture resources
 
@@ -29,6 +29,6 @@ Slide numbers follow PowerPoint order. Some printed footers in Lecture 08 differ
 
 ## Publish
 
-Keep the whole `advance_network_403` directory together. The site is static and needs no build. Push the directory to the branch used by GitHub Pages. Open `advance_network_403/` under the project’s Pages URL. The original lecture files will be public when published.
+Keep `shared/` and `advance_network_403/` together at the project root. The site is static and needs no build. Push both directories to the branch used by GitHub Pages. Open `advance_network_403/` under the project’s Pages URL. The original lecture files will be public when published.
 
 © MOUTASEM-AWAD
