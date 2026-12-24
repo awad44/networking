@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lecture 10 · OpenFlow &amp; Controllers · Advanced Network 403</title>
+  <link rel="stylesheet" href="slide-view.css">
+  <script src="slide-view.js" defer></script>
+</head>
+<body>
+<main>
+  <a href="../" target="_top">← Advanced Network 403</a>
+  <h1>Lecture 10 · OpenFlow &amp; Controllers</h1>
+  <p>38 slides in PowerPoint order. Slides 11 and 12 both show 11 in the original footer. Select the diagram on <a href="#slide-12">slide 12</a> to see it at full size.</p>
+  <a href="IN403_Lecture10_OpenFlow_Controllers.pptx" download>Download original PowerPoint ↓</a>
+  <label for="search">Search slide text</label>
+  <input id="search" type="search" placeholder="Search this lecture">
+  <p id="count" role="status">38 slides shown</p>
+<article id="slide-1">
+<h2><a href="#slide-1">Slide 1</a> · Software-Defined Networking II: OpenFlow &amp; Controller Programming</h2>
+<p>IN403  ·  Advanced Network Protocols, Architectures &amp; Security</p>
+<p>LECTURE 10  ·  2 HOURS</p>
+<p>The OpenFlow switch model, flow tables and pipeline, protocol messages, reactive vs proactive control and an introduction to P4</p>
+<p>Course topic: Software-Defined Networking (SDN)</p>
+</article>
+<article id="slide-2">
+<h2><a href="#slide-2">Slide 2</a> · Learning objectives</h2>
+<p>By the end of this session you will be able to:</p>
+<p>1. Describe the OpenFlow switch model: flow tables, group and meter tables</p>
+<p>2. Explain flow-entry fields: match, priority, counters, instructions, timeouts</p>
+<p>3. Trace the OpenFlow channel messages for a reactive flow set-up</p>
+<p>4. Write simple controller logic for an L2 learning switch</p>
+<p>5. Compare OpenFlow with P4 and P4Runtime programmable data planes</p>
+</article>
+<article id="slide-3">
+<h2><a href="#slide-3">Slide 3</a> · Session plan (120 minutes)</h2>
+<div class="table-wrap" tabindex="0"><table>
+<tr><th scope="col">Time</th><th scope="col">Topic</th><th scope="col">Duration</th></tr>
+<tr><td>0:00 – 0:10</td><td>Recap: SDN architecture</td><td>10′</td></tr>
+<tr><td>0:10 – 0:35</td><td>OpenFlow switch model and flow entries</td><td>25′</td></tr>
+<tr><td>0:35 – 1:00</td><td>OpenFlow protocol messages</td><td>25′</td></tr>
+<tr><td>1:00 – 1:10</td><td>Break</td><td>10′</td></tr>
+<tr><td>1:10 – 1:35</td><td>Controller programming: learning switch in Ryu</td><td>25′</td></tr>
+<tr><td>1:35 – 1:50</td><td>P4 and the future of programmable data planes</td><td>15′</td></tr>
+<tr><td>1:50 – 2:00</td><td>Quiz and wrap-up</td><td>10′</td></tr>
+</table></div>
+</article>
+<article id="slide-4">
+<h2><a href="#slide-4">Slide 4</a> · The OpenFlow switch</h2>
+<p>OpenFlow 1.3 / 1.5 — Open Networking Foundation</p>
+</article>
+<article id="slide-5">
+<h2><a href="#slide-5">Slide 5</a> · OpenFlow switch components</h2>
+<p><strong>OpenFlow channel</strong><br>TLS/TCP connection to one or more controllers (port 6653)</p>
+<p><strong>Flow tables (0…n)</strong><br>Pipeline of match–action tables processed in order</p>
+<p><strong>Group table</strong><br>Multipath, multicast, fast-failover action buckets</p>
+<p><strong>Meter table</strong><br>Per-flow rate limiting (token buckets) — QoS hooks</p>
+<p><strong>Ports</strong><br>Physical, logical (tunnels, LAG) and reserved (CONTROLLER, FLOOD, ALL, IN_PORT)</p>
+</article>
+<article id="slide-6">
+<h2><a href="#slide-6">Slide 6</a> · OpenFlow switch components</h2>
+<h3>EXPLAINED</h3>
+<p>An OpenFlow switch is deliberately simple. It keeps a secure channel (TCP or TLS, normally port 6653) to one or more controllers, through which it receives instructions and reports events.<br>
+Its core is a pipeline of flow tables. Each table contains match–action rules; a packet starts in table 0 and may be sent to later tables. A group table holds action sets that several flows can share: send copies to many ports (multicast), pick one of several ports (load balancing), or use a backup port if the primary fails (fast failover). A meter table holds rate limiters, so the controller can police flows — the same token-bucket idea as in the QoS lectures.<br>
+Besides physical ports, the switch understands logical ports (tunnels, link aggregations) and reserved ports with special meanings: CONTROLLER (send to the controller), FLOOD, ALL, IN_PORT (send back where it came from) and LOCAL.</p>
+<h3>EXAMPLE</h3>
+<p>A fast-failover group with buckets [port 1, port 2]: traffic goes out port 1, but if port 1 goes down the switch switches to port 2 locally, without waiting for the controller.</p>
+<h3>REMEMBER</h3>
+<p>Channel to controller + flow-table pipeline + group table + meter table + ports.</p>
+</article>
+<article id="slide-7">
+<h2><a href="#slide-7">Slide 7</a> · Anatomy of a flow entry</h2>
+<div class="table-wrap" tabindex="0"><table>
+<tr><th scope="col">Field</th><th scope="col">Purpose</th></tr>
+<tr><td>Match fields</td><td>Ingress port + header fields (Ethernet, VLAN, MPLS, IPv4/6, TCP/UDP, ICMP…) with wildcards/masks</td></tr>
+<tr><td>Priority</td><td>Highest-priority matching entry wins</td></tr>
+<tr><td>Counters</td><td>Packets and bytes matched, duration — used for monitoring</td></tr>
+<tr><td>Instructions</td><td>Apply-Actions, Write-Actions, Clear-Actions, Goto-Table, Write-Metadata, Meter</td></tr>
+<tr><td>Timeouts</td><td>idle_timeout (no traffic) and hard_timeout (absolute) for automatic removal</td></tr>
+<tr><td>Cookie / flags</td><td>Controller-chosen identifier; SEND_FLOW_REM notification on removal</td></tr>
+</table></div>
+</article>
+<article id="slide-8">
+<h2><a href="#slide-8">Slide 8</a> · Anatomy of a flow entry</h2>
+<h3>EXPLAINED</h3>
+<p>Each flow entry has match fields: the ingress port and header fields such as MAC addresses, VLAN, IP addresses, protocol and TCP/UDP ports. Fields can be wildcarded or masked, so one rule can match a whole subnet. When several entries match, the one with the highest priority wins.<br>
+Counters record how many packets and bytes matched and for how long — this is how SDN applications monitor traffic. Instructions say what to do: apply actions immediately, add actions to the packet’s action set, jump to another table, attach metadata, or apply a meter.<br>
+Timeouts let rules expire automatically: an idle timeout removes the rule after a period without traffic, a hard timeout after a fixed lifetime. The cookie is an identifier chosen by the controller so it can manage groups of rules. Every table should contain a table-miss entry with priority 0 that matches everything and decides what happens to unknown packets.</p>
+<h3>EXAMPLE</h3>
+<p>priority=100, tcp, nw_src=10.0.0.1, tp_dst=22, actions=drop — blocks SSH from host 10.0.0.1 and counts every attempt.</p>
+<h3>REMEMBER</h3>
+<p>Match + priority + counters + instructions + timeouts + cookie. Highest-priority match wins.</p>
+</article>
+<article id="slide-9">
+<h2><a href="#slide-9">Slide 9</a> · Common OpenFlow actions</h2>
+<p><strong>Output</strong><br>Forward to a port, or to CONTROLLER, FLOOD, ALL, IN_PORT, LOCAL.</p>
+<p><strong>Set-Field</strong><br>Rewrite headers: MAC/IP addresses, VLAN ID, DSCP, L4 ports — enables NAT and load balancing.</p>
+<p><strong>Push / Pop</strong><br>Add or remove VLAN, MPLS or PBB tags.</p>
+<p><strong>Group</strong><br>Process through a group: ALL (multicast), SELECT (ECMP), FAST_FAILOVER, INDIRECT.</p>
+<p><strong>Set-Queue</strong><br>Assign the packet to an egress queue for QoS.</p>
+<p><strong>Drop</strong><br>Implicit when the action set is empty — used for ACLs/firewalls.</p>
+</article>
+<article id="slide-10">
+<h2><a href="#slide-10">Slide 10</a> · Common OpenFlow actions</h2>
+<h3>EXPLAINED</h3>
+<p>The power of OpenFlow comes from combining a flexible match with a small set of actions. Output sends the packet to a port or a reserved port. Set-Field rewrites header fields, which lets a switch perform NAT (change IP addresses and ports), load balancing (change destination MAC and IP) or re-marking (change DSCP).<br>
+Push and pop add or remove VLAN or MPLS tags, enabling the switch to act as a VLAN or MPLS edge device. Group passes the packet to a group entry for multicast, ECMP or fast failover. Set-Queue puts the packet into a specific egress queue for QoS.<br>
+There is no explicit “drop” action: a packet whose action set ends up empty is simply discarded. With these few building blocks, the same switch hardware can behave as an L2 switch, a router, a firewall, a NAT or a load balancer, depending only on the rules the controller installs.</p>
+<h3>EXAMPLE</h3>
+<p>Load balancer rule: match ip_dst=VIP, tcp_dst=80 ⇒ set_field ip_dst=10.0.0.11, set_field eth_dst=&lt;server MAC&gt;, output port 3.</p>
+<h3>REMEMBER</h3>
+<p>Output, Set-Field, Push/Pop, Group, Set-Queue — and an empty action set means drop.</p>
+</article>
+<article id="slide-11">
+<h2><a href="#slide-11">Slide 11</a> · Multi-table pipeline processing</h2>
+<p><strong>1. Ingress</strong><br>Packet enters at table 0 with an empty action set and metadata.</p>
+<p><strong>2. Match</strong><br>Find highest-priority matching entry; update counters.</p>
+<p><strong>3. Instructions</strong><br>Apply actions now and/or write to the action set; optionally Goto a later table.</p>
+<p><strong>4. Table miss</strong><br>No match: apply the table-miss entry (controller, next table or drop).</p>
+<p><strong>5. Execute</strong><br>At pipeline end, execute the accumulated action set (e.g. output).</p>
+</article>
+<article id="slide-12">
+<h2><a href="#slide-12">Slide 12</a> · Multi-table pipeline processing</h2>
+<a href="lecture10-pipeline.png" target="_blank" rel="noopener"><img src="lecture10-pipeline.png" width="863" height="423" style="max-width:100%;height:auto" alt="Open the full-size OpenFlow packet trace described below"></a>
+<p>An IPv4 HTTP packet from 10.0.1.25 to 192.168.50.10 enters on port 1 with TCP destination port 80.</p>
+<ol><li>Table 0 matches the source and ingress port. Apply-Actions pushes VLAN 100 immediately. Write-Actions records a destination MAC change to 00:11:22:33:44:55 for later.</li>
+<li>Table 1 has no matching route for 192.168.50.10. Its table-miss entry sends the packet to table 2.</li>
+<li>Table 2 matches TCP destination port 80 and queues an output action for port 24.</li></ol>
+<p>At the end of the pipeline, the switch rewrites the destination MAC and forwards the packet through port 24.</p>
+</article>
+<article id="slide-13">
+<h2><a href="#slide-13">Slide 13</a> · Multi-table pipeline processing</h2>
+<h3>EXPLAINED</h3>
+<p>Early OpenFlow had a single table. Combining an access-control policy with a routing policy in one table requires one rule for every combination — the cross-product problem — which quickly exhausts switch memory.<br>
+With a pipeline, each table handles one concern. The packet enters table 0 with an empty action set. The highest-priority match in each table is found, its counters updated and its instructions executed: some actions are applied immediately, others are written into the action set, and Goto-Table moves the packet forward (only to a higher-numbered table, which prevents loops).<br>
+When no Goto-Table instruction remains, the accumulated action set is executed — typically ending with an output. If a table has no matching entry, its table-miss entry decides whether the packet goes to the controller, to the next table or is dropped.</p>
+<h3>EXAMPLE</h3>
+<p>Table 0 = ACL (drop forbidden traffic, otherwise goto 1). Table 1 = MAC learning (goto 2). Table 2 = forwarding (output port). 100 ACL rules + 1000 MAC entries instead of 100 × 1000 combined rules.</p>
+<h3>REMEMBER</h3>
+<p>Pipelines separate concerns and avoid rule explosion. Apply-Actions = now; Write-Actions = at the end.</p>
+</article>
+<article id="slide-14">
+<h2><a href="#slide-14">Slide 14</a> · The OpenFlow protocol</h2>
+<p>Messages between controller and switch</p>
+</article>
+<article id="slide-15">
+<h2><a href="#slide-15">Slide 15</a> · OpenFlow message types</h2>
+<div class="table-wrap" tabindex="0"><table>
+<tr><th scope="col">Category</th><th scope="col">Messages</th><th scope="col">Use</th></tr>
+<tr><td>Symmetric</td><td>HELLO, ECHO_REQUEST/REPLY, ERROR</td><td>Version negotiation, liveness</td></tr>
+<tr><td>Controller → switch</td><td>FEATURES_REQUEST, FLOW_MOD, GROUP_MOD, METER_MOD</td><td>Discover capabilities, install state</td></tr>
+<tr><td>Controller → switch</td><td>PACKET_OUT, MULTIPART_REQUEST (stats), BARRIER</td><td>Send packets, query counters, ordering</td></tr>
+<tr><td>Asynchronous (switch →)</td><td>PACKET_IN</td><td>Table miss or explicit send-to-controller</td></tr>
+<tr><td>Asynchronous (switch →)</td><td>FLOW_REMOVED, PORT_STATUS</td><td>Timeouts/deletions, link up/down</td></tr>
+<tr><td>Controller roles</td><td>ROLE_REQUEST (MASTER / SLAVE / EQUAL)</td><td>Multiple controllers for high availability</td></tr>
+</table></div>
+</article>
+<article id="slide-16">
+<h2><a href="#slide-16">Slide 16</a> · OpenFlow message types</h2>
+<h3>EXPLAINED</h3>
+<p>Symmetric messages can be sent by either side: HELLO negotiates the protocol version when the connection opens, ECHO checks the connection is alive, and ERROR reports problems.<br>
+Controller-to-switch messages give orders or request information: FEATURES_REQUEST asks for the switch ID and capabilities; FLOW_MOD, GROUP_MOD and METER_MOD add, change or delete entries; PACKET_OUT tells the switch to send a specific packet; MULTIPART requests read statistics; BARRIER forces the switch to finish all previous messages before continuing.<br>
+Asynchronous messages are sent by the switch without being asked: PACKET_IN carries a packet to the controller (usually on a table miss), FLOW_REMOVED reports that a rule expired or was deleted, PORT_STATUS reports link changes. Multiple controllers can connect with different roles (master, slave, equal) for high availability.</p>
+<h3>EXAMPLE</h3>
+<p>To update a path safely, a controller sends FLOW_MODs to the downstream switch, then a BARRIER, waits for the BARRIER reply, and only then updates the upstream switch.</p>
+<h3>REMEMBER</h3>
+<p>Symmetric (HELLO/ECHO), controller→switch (FLOW_MOD, PACKET_OUT, stats, BARRIER), async (PACKET_IN, FLOW_REMOVED, PORT_STATUS).</p>
+</article>
+<article id="slide-17">
+<h2><a href="#slide-17">Slide 17</a> · Symmetric messages (either direction, unrequested)</h2>
+<div class="table-wrap" tabindex="0"><table>
+<tr><th scope="col">Message</th><th scope="col">Purpose</th></tr>
+<tr><td>HELLO</td><td>Exchanged immediately when the control channel connects, to negotiate and verify the supported OpenFlow version</td></tr>
+<tr><td>ECHO_REQUEST / ECHO_REPLY</td><td>Keepalive and liveness check between controller and switch; also measures round-trip latency</td></tr>
+<tr><td>ERROR</td><td>Reports protocol violations, unsupported actions, malformed messages or failed state modifications to the sender</td></tr>
+</table></div>
+</article>
+<article id="slide-18">
+<h2><a href="#slide-18">Slide 18</a> · Controller → switch: state and discovery</h2>
+<div class="table-wrap" tabindex="0"><table>
+<tr><th scope="col">Message</th><th scope="col">Purpose</th></tr>
+<tr><td>FEATURES_REQUEST</td><td>Queries the switch for its datapath ID, buffer count and capabilities; answered by a features reply</td></tr>
+<tr><td>FLOW_MOD</td><td>Adds, modifies or deletes flow entries: match fields, priorities, timeouts and instructions</td></tr>
+<tr><td>GROUP_MOD</td><td>Adds, modifies or deletes group entries for multi-port forwarding, failover, load balancing or broadcast</td></tr>
+<tr><td>METER_MOD</td><td>Adds, modifies or deletes meter entries for rate limiting and per-flow or per-group QoS</td></tr>
+</table></div>
+</article>
+<article id="slide-19">
+<h2><a href="#slide-19">Slide 19</a> · Controller → switch: packets, queries and ordering</h2>
+<div class="table-wrap" tabindex="0"><table>
+<tr><th scope="col">Message</th><th scope="col">Purpose</th></tr>
+<tr><td>PACKET_OUT</td><td>Tells the switch to send a controller-generated or buffered packet out a port, or through the pipeline</td></tr>
+<tr><td>MULTIPART_REQUEST (stats)</td><td>Requests flow, port and table statistics or switch descriptions; the reply may span several messages</td></tr>
+<tr><td>BARRIER</td><td>A fence: all preceding commands are processed before any later command executes</td></tr>
+</table></div>
+</article>
+<article id="slide-20">
+<h2><a href="#slide-20">Slide 20</a> · Asynchronous: switch → controller</h2>
+<div class="table-wrap" tabindex="0"><table>
+<tr><th scope="col">Message</th><th scope="col">Trigger and content</th></tr>
+<tr><td>PACKET_IN</td><td>Table miss, or a rule with an explicit send-to-controller action; carries the packet or its header plus a buffer ID</td></tr>
+<tr><td>FLOW_REMOVED</td><td>A flow entry expired (idle or hard timeout) or was deleted; includes final packet and byte counters and duration</td></tr>
+<tr><td>PORT_STATUS</td><td>A port changed state: link up or down, port added or removed, or configuration changed</td></tr>
+</table></div>
+</article>
+<article id="slide-21">
+<h2><a href="#slide-21">Slide 21</a> · Controller roles: ROLE_REQUEST</h2>
+<div class="table-wrap" tabindex="0"><table>
+<tr><th scope="col">Role</th><th scope="col">Behavior on the switch</th></tr>
+<tr><td>MASTER</td><td>Full read/write control; normally only one master at a time; receives asynchronous events such as PACKET_IN</td></tr>
+<tr><td>SLAVE</td><td>Read-only; does not receive asynchronous events such as PACKET_IN</td></tr>
+<tr><td>EQUAL</td><td>Full read/write access; receives asynchronous events like any other equal controller</td></tr>
+</table></div>
+</article>
+<article id="slide-22">
+<h2><a href="#slide-22">Slide 22</a> · Reactive flow set-up</h2>
+<p>Host A · Switch · Controller · Host B</p>
+<ol><li>First packet (dst = B)</li><li>PACKET_IN (table miss)</li><li>FLOW_MOD (match dst=B → out:3)</li><li>PACKET_OUT (buffered packet)</li><li>Forward first packet</li><li>Subsequent packets matched in hardware</li></ol>
+<p>Reactive: rules installed on demand — flexible, but first-packet latency and controller load<br>
+Proactive: rules pre-installed — fast, scalable, but needs knowledge in advance<br>
+Production networks mostly use proactive or hybrid approaches</p>
+</article>
+<article id="slide-23">
+<h2><a href="#slide-23">Slide 23</a> · Reactive flow set-up</h2>
+<h3>EXPLAINED</h3>
+<p>In reactive mode the switch starts with almost no rules. When host A sends the first packet of a new flow, the switch finds no match and sends it to the controller in a PACKET_IN. The controller decides what should happen, installs a rule with FLOW_MOD, and sends the original packet back out with PACKET_OUT.<br>
+All following packets of the flow match the new rule and are forwarded by the switch at full speed, without involving the controller. This is very flexible — rules exist only for active flows — but the first packet waits for a round trip to the controller, and a burst of new flows can overload it.<br>
+In proactive mode the controller installs rules in advance, based on its knowledge of the topology and policy. There is no first-packet delay and the network keeps working if the controller fails, but the controller must know what traffic to expect and the switch needs enough table space. Production networks mostly use proactive or hybrid designs.</p>
+<h3>EXAMPLE</h3>
+<p>In Lab 5 the first ping between two hosts takes several milliseconds longer than the following ones — that is the PACKET_IN → FLOW_MOD round trip.</p>
+<h3>REMEMBER</h3>
+<p>Reactive = rules on demand (flexible, first-packet delay). Proactive = rules in advance (fast, robust).</p>
+</article>
+<article id="slide-24">
+<h2><a href="#slide-24">Slide 24</a> · Controller programming</h2>
+<p>An L2 learning switch in Ryu</p>
+</article>
+<article id="slide-25">
+<h2><a href="#slide-25">Slide 25</a> · Ryu: learning switch (core logic)</h2>
+<pre tabindex="0"><code>@set_ev_cls(ofp_event.EventOFPPacketIn, MAIN_DISPATCHER)
+def packet_in(self, ev):
+    msg, dp = ev.msg, ev.msg.datapath
+    ofp, parser = dp.ofproto, dp.ofproto_parser
+    in_port = msg.match[&quot;in_port&quot;]
+    eth = packet.Packet(msg.data).get_protocol(ethernet.ethernet)
+
+    self.mac_to_port.setdefault(dp.id, {})
+    self.mac_to_port[dp.id][eth.src] = in_port      # learn
+
+    out_port = self.mac_to_port[dp.id].get(eth.dst, ofp.OFPP_FLOOD)
+    actions = [parser.OFPActionOutput(out_port)]
+
+    if out_port != ofp.OFPP_FLOOD:                    # install flow
+        match = parser.OFPMatch(in_port=in_port, eth_dst=eth.dst)
+        self.add_flow(dp, 1, match, actions, idle_timeout=30)
+
+    dp.send_msg(parser.OFPPacketOut(datapath=dp,
+        buffer_id=msg.buffer_id, in_port=in_port,
+        actions=actions, data=msg.data))</code></pre>
+<p>Event-driven: handlers run on PACKET_IN<br>
+Learns source MAC → port per switch (datapath)<br>
+Unknown destination ⇒ flood<br>
+Known destination ⇒ install flow so later packets bypass the controller<br>
+Run in Lab 5 with Mininet</p>
+</article>
+<article id="slide-26">
+<h2><a href="#slide-26">Slide 26</a> · Ryu: learning switch (core logic)</h2>
+<h3>EXPLAINED</h3>
+<p>Ryu applications are Python classes whose methods are called when events occur. The decorator @set_ev_cls(EventOFPPacketIn, MAIN_DISPATCHER) registers the method packet_in to run for every PACKET_IN message from an already-configured switch.<br>
+The handler first extracts the datapath (the switch), the input port and the Ethernet header. It then learns: it records that the source MAC address is reachable through the input port of this switch. Next it looks up the destination MAC; if unknown, the packet will be flooded, otherwise it will be sent to the learned port.<br>
+If the destination is known, the handler installs a flow rule matching (in_port, eth_dst) with an idle timeout, so future packets are forwarded directly by the switch. Finally, it sends the current packet out with PACKET_OUT. This reproduces the behaviour of a normal Ethernet switch — but entirely in software you can modify.</p>
+<h3>EXAMPLE</h3>
+<p>Adding one line — if eth.dst in blocked_macs: return — turns the learning switch into a simple MAC-based firewall.</p>
+<h3>REMEMBER</h3>
+<p>Event handler: learn source → look up destination → install flow if known → send packet out.</p>
+</article>
+<article id="slide-27">
+<h2><a href="#slide-27">Slide 27</a> · Inspecting flows with Open vSwitch</h2>
+<pre tabindex="0"><code># Show flows on an OVS bridge
+ovs-ofctl -O OpenFlow13 dump-flows s1
+
+ cookie=0x0, table=0, n_packets=42, n_bytes=4116,
+   idle_timeout=30, priority=1,in_port=1,dl_dst=00:00:00:00:00:02
+   actions=output:2
+ cookie=0x0, table=0, n_packets=6, priority=0
+   actions=CONTROLLER:65535
+
+# Add a firewall rule manually: drop SSH from h1
+ovs-ofctl -O OpenFlow13 add-flow s1 \
+  &quot;priority=100,tcp,nw_src=10.0.0.1,tp_dst=22,actions=drop&quot;</code></pre>
+<p>Counters prove which rules are hit<br>
+Priority 0 table-miss sends to controller<br>
+Manual rules are handy for debugging and labs</p>
+</article>
+<article id="slide-28">
+<h2><a href="#slide-28">Slide 28</a> · Inspecting flows with Open vSwitch</h2>
+<h3>EXPLAINED</h3>
+<p>Open vSwitch provides command-line tools to see exactly what the controller has installed. ovs-ofctl dump-flows lists every flow entry with its table, priority, match, actions, timeouts and counters (n_packets, n_bytes). Watching the counters increase while you generate traffic proves which rule is being used.<br>
+The entry with priority 0 and actions=CONTROLLER is the table-miss rule installed when the switch connected. Learned entries, such as in_port=1, dl_dst=…:02 with actions=output:2, show the learning switch at work.<br>
+You can also add rules by hand with ovs-ofctl add-flow, which is useful for debugging or for quick experiments such as blocking SSH from one host. Remember to specify the OpenFlow version (-O OpenFlow13) to match the switch configuration.</p>
+<h3>EXAMPLE</h3>
+<p>If pings fail, dump-flows may reveal a drop rule with a rising n_packets counter — the problem is policy, not connectivity.</p>
+<h3>REMEMBER</h3>
+<p>dump-flows shows rules and counters; add-flow lets you test rules manually.</p>
+</article>
+<article id="slide-29">
+<h2><a href="#slide-29">Slide 29</a> · Beyond OpenFlow: P4</h2>
+<p>Programming Protocol-independent Packet Processors</p>
+</article>
+<article id="slide-30">
+<h2><a href="#slide-30">Slide 30</a> · OpenFlow vs P4</h2>
+<h3>OpenFlow</h3>
+<p>Fixed set of match fields (grew from 12 to 45+)<br>
+Switch parser defined by the standard<br>
+Controller populates tables<br>
+New protocols need a new spec version</p>
+<h3>P4 / P4Runtime</h3>
+<p>Programmer defines headers, parser and pipeline<br>
+Compiled to targets: Tofino, SmartNICs, BMv2<br>
+P4Runtime populates the tables the program defines<br>
+Enables INT, custom tunnels, in-network computing</p>
+</article>
+<article id="slide-31">
+<h2><a href="#slide-31">Slide 31</a> · OpenFlow vs P4</h2>
+<h3>EXPLAINED</h3>
+<p>OpenFlow standardises which headers a switch can match on. Every time a new protocol appears (for example VXLAN), the specification and the switch hardware must be updated. OpenFlow grew from 12 match fields in version 1.0 to more than 40 later, and still could not keep up.<br>
+P4 goes one level deeper: the programmer writes a program that defines the headers, how the parser extracts them, and which match–action tables exist in the pipeline. The program is compiled for a target — a programmable switch chip such as Tofino, a SmartNIC, or the software switch BMv2.<br>
+P4Runtime then plays the role OpenFlow played: the controller fills the tables that the P4 program defined. P4 enables new capabilities such as In-band Network Telemetry (writing queue depths into packets), custom tunnels and even simple computation inside the network.</p>
+<h3>EXAMPLE</h3>
+<p>With P4 you can add a new header “my_tag” with two fields and match on it in a table — no new standard or new chip required.</p>
+<h3>REMEMBER</h3>
+<p>OpenFlow programs the tables; P4 programs the parser and the pipeline itself.</p>
+</article>
+<article id="slide-32">
+<h2><a href="#slide-32">Slide 32</a> · Check your understanding</h2>
+<p>Q1 · What happens when a packet matches no flow entry in table 0?</p>
+<p>Q2 · Explain the difference between Apply-Actions and Write-Actions instructions.</p>
+<p>Q3 · List the OpenFlow messages exchanged in a reactive flow set-up, in order.</p>
+<p>Q4 · Why might a production deployment prefer proactive rule installation?</p>
+</article>
+<article id="slide-33">
+<h2><a href="#slide-33">Slide 33</a> · Model answers</h2>
+<p>A1 · It falls to the table-miss entry (priority 0, wildcards everything), whose instructions decide its fate: usually output to CONTROLLER (PACKET_IN), or Goto-Table, or drop. With no table-miss entry the packet is dropped (OF 1.3+; OF 1.0 sent it to the controller).</p>
+<p>A2 · Apply-Actions runs the listed actions now, in order, changing the packet before the next table. Write-Actions only merges them into the action set (one per type, newer replaces older); the set runs at pipeline end in a fixed order.</p>
+<p>A3 · HELLO → FEATURES_REQUEST/REPLY → FLOW_MOD (table-miss) → PACKET_IN → FLOW_MOD (install rule) + PACKET_OUT (send first packet) → optional BARRIER → later FLOW_REMOVED. ECHO runs throughout.</p>
+<p>A4 · No first-packet latency, low controller load, immunity to new-flow (PACKET_IN) floods, and forwarding that survives controller or channel failure. Trade-off: needs known traffic and enough table space.</p>
+</article>
+<article id="slide-34">
+<h2><a href="#slide-34">Slide 34</a> · Answer 1: no match in table 0</h2>
+<div class="table-wrap" tabindex="0"><table>
+<tr><th scope="col">Situation</th><th scope="col">Result</th></tr>
+<tr><td>Table-miss entry exists</td><td>Priority 0, matches everything; its instructions run: output to CONTROLLER (PACKET_IN), Goto-Table, or drop</td></tr>
+<tr><td>No table-miss entry</td><td>Packet is dropped in OpenFlow 1.3+; OpenFlow 1.0 sent it to the controller by default</td></tr>
+<tr><td>Typical choice</td><td>Send to the controller so it can decide and install a flow (reactive control)</td></tr>
+</table></div>
+</article>
+<article id="slide-35">
+<h2><a href="#slide-35">Slide 35</a> · Answer 2: Apply-Actions vs. Write-Actions</h2>
+<div class="table-wrap" tabindex="0"><table>
+<tr><th scope="col">Aspect</th><th scope="col">Apply-Actions</th><th scope="col">Write-Actions</th></tr>
+<tr><td>Executes</td><td>Immediately, when the instruction runs</td><td>At the end of the pipeline</td></tr>
+<tr><td>Mechanism</td><td>Runs the action list in the given order</td><td>Merges actions into the action set</td></tr>
+<tr><td>Packet seen by later tables</td><td>Already modified</td><td>Unchanged so far</td></tr>
+<tr><td>Duplicates / order</td><td>Same action may repeat; order as listed</td><td>One action per type, newer replaces older; fixed execution order</td></tr>
+<tr><td>Typical use</td><td>Rewrite headers mid-pipeline, copy to controller</td><td>Build the final forwarding decision (e.g. output) across tables</td></tr>
+</table></div>
+</article>
+<article id="slide-36">
+<h2><a href="#slide-36">Slide 36</a> · Answer 3: reactive flow set-up, in order</h2>
+<div class="table-wrap" tabindex="0"><table>
+<tr><th scope="col">#</th><th scope="col">Message</th><th scope="col">Direction</th><th scope="col">Purpose</th></tr>
+<tr><td>1</td><td>HELLO</td><td>both ways</td><td>Negotiate the OpenFlow version</td></tr>
+<tr><td>2</td><td>FEATURES_REQUEST / REPLY</td><td>C→S, S→C</td><td>Learn datapath ID and capabilities</td></tr>
+<tr><td>3</td><td>FLOW_MOD (table-miss)</td><td>C→S</td><td>Send unmatched packets to the controller</td></tr>
+<tr><td>4</td><td>PACKET_IN</td><td>S→C</td><td>First packet of a new flow reaches the controller</td></tr>
+<tr><td>5</td><td>FLOW_MOD</td><td>C→S</td><td>Install the flow entry (match dst → out port)</td></tr>
+<tr><td>6</td><td>PACKET_OUT</td><td>C→S</td><td>Forward the buffered first packet</td></tr>
+<tr><td>7</td><td>BARRIER (optional)</td><td>C→S, S→C</td><td>Confirm rules are installed</td></tr>
+<tr><td>8</td><td>FLOW_REMOVED</td><td>S→C</td><td>Entry timed out; final counters reported</td></tr>
+</table></div>
+</article>
+<article id="slide-37">
+<h2><a href="#slide-37">Slide 37</a> · Answer 4: why production prefers proactive rules</h2>
+<div class="table-wrap" tabindex="0"><table>
+<tr><th scope="col">Reason</th><th scope="col">Why it matters</th></tr>
+<tr><td>No first-packet delay</td><td>Rules already exist, so no PACKET_IN round trip or path computation</td></tr>
+<tr><td>Scalability</td><td>The controller is not hit by PACKET_IN for every new flow</td></tr>
+<tr><td>Resilience</td><td>Forwarding continues if the controller or channel fails</td></tr>
+<tr><td>Security</td><td>New-flow floods cannot overload the control plane</td></tr>
+<tr><td>Predictability</td><td>Deterministic behavior that is easier to verify and audit</td></tr>
+<tr><td>Trade-off</td><td>Uses more table space and needs traffic known in advance; wildcards help</td></tr>
+</table></div>
+</article>
+<article id="slide-38">
+<h2><a href="#slide-38">Slide 38</a> · Key takeaways</h2>
+<p>An OpenFlow switch is a pipeline of match–action flow tables plus group and meter tables</p>
+<p>Flow entries combine match fields, priority, counters, instructions and timeouts</p>
+<p>PACKET_IN, FLOW_MOD and PACKET_OUT are the core reactive messages</p>
+<p>Controllers like Ryu let you write network behaviour as event-driven programs</p>
+<p>P4 extends programmability to the parser and pipeline themselves</p>
+<p>Reading &amp; next session:  OpenFlow Switch Specification 1.3/1.5 · Goransson &amp; Black Ch. 5–7 · Next: Lecture 11 — Advanced OSPF</p>
+</article>
+  <footer>© MOUTASEM-AWAD</footer>
+</main>
+</body>
+</html>

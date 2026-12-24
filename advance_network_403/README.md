@@ -1,6 +1,6 @@
 # Advanced Network 403
 
-The quiz contains 150 questions, with 50 each at Normal, Medium and Hard difficulty. Every question has four options, one correct answer, a short explanation, a topic and a slide or PDF page reference.
+The quiz contains 165 questions, with 55 each at Normal, Medium and Hard difficulty. Every question has four options, one correct answer, a short explanation, a topic and a slide or PDF page reference.
 
 Choose one or more lectures, an optional topic and practice or exam mode. Selecting Lectures 7 and 9 includes 45 questions across all levels, with 15 at each difficulty. A session can include 10, 20 or all matching questions. After a session, continue with the next batch, review answers or retry mistakes. The progress panel saves accuracy, unresolved mistakes, starred questions and the latest 50 completed sessions in this browser.
 
@@ -17,14 +17,15 @@ Choose one or more lectures, an optional topic and practice or exam mode. Select
 | 07 | NFV Concepts and Architecture | PDF, 18 pages and PPTX, 18 slides | q091–q105 (PDF) and q106–q120 (PPTX) |
 | 08 | NFV MANO, Service Chaining and Benefits | PPTX, 27 slides | q121–q135 |
 | 09 | SDN Concepts and Architecture | PPTX, 33 slides | q136–q150 |
+| 10 | OpenFlow and Controllers | PPTX, 38 slides | q151–q165 |
 
 The 22-page Lecture 02 summary is an additional revision resource. Each original file is downloadable. PDFs open in the browser and PowerPoints have searchable text views. Download the original PowerPoint for diagrams, animations and full slide layout.
 
 ## How to check an answer
 
-The [source index](QUESTION-SOURCES.md) lists each question. The first 105 questions retain their original references. Each new deck adds five questions at each difficulty. For q106–q150, select the source link in practice feedback or exam review to open the relevant slide in a new tab.
+The [source index](QUESTION-SOURCES.md) lists each question. The first 105 questions retain their original references. Each new deck adds five questions at each difficulty. For q106–q165, select the source link in practice feedback or exam review to open the relevant slide in a new tab.
 
-Slide numbers follow PowerPoint order. Some printed footers in Lecture 08 differ from that order. The preview includes text summaries of the worked examples embedded as images on slides 22–25.
+Slide numbers follow PowerPoint order. Some printed footers in Lecture 08 differ from that order. The preview includes text summaries of the worked examples embedded as images on slides 22–25. In Lecture 10, slides 11 and 12 both have 11 in the footer. Slide 12 includes the original pipeline diagram and a searchable packet trace.
 
 ## Publish
 

@@ -1,6 +1,6 @@
 # IN403 question sources
 
-The 150 questions include 50 Normal, 50 Medium and 50 Hard. Source 1 is the supplied PowerPoint (slides 1–37); source 2 is the supplied PDF (pages 1–34). Source 3 is Lecture 03 (PDF pages 1–36). Questions paraphrase or apply the lectures, not the course roadmap topics.
+The 165 questions include 55 Normal, 55 Medium and 55 Hard. Source 1 is the supplied PowerPoint (slides 1–37); source 2 is the supplied PDF (pages 1–34). Source 3 is Lecture 03 (PDF pages 1–36). Questions paraphrase or apply the lectures, not the course roadmap topics.
 
 | ID | Level | Topic | Lecture / position |
 |---|---|---|---|
@@ -125,9 +125,9 @@ Source 7: Lecture 07 PDF (18 pages).
 | q104 | Hard | Data-plane acceleration | Lecture 7, PDF page 15 |
 | q105 | Hard | Data-plane acceleration | Lecture 7, PDF page 15 |
 
-## Lecture 07, 08 and 09 PowerPoints
+## Lecture 07–10 PowerPoints
 
-The new questions use PowerPoint slide order. Lecture 08 has some out-of-order printed footers, so the links point to the actual position in the deck. The earlier Lecture 07 questions (q091–q105) still refer to the PDF.
+Links follow the slide order in PowerPoint. Printed footers differ on some slides in Lectures 08 and 10. The earlier Lecture 07 questions (q091–q105) still refer to the PDF.
 
 | ID | Level | Topic | Lecture / position |
 |---|---|---|---|
@@ -176,3 +176,18 @@ The new questions use PowerPoint slide order. Lecture 08 has some out-of-order p
 | q148 | Hard | SDN resilience | [Lecture 9, slide 28](resources/lecture09-view.html#slide-28) |
 | q149 | Hard | SDN resilience | [Lecture 9, slide 27](resources/lecture09-view.html#slide-27) |
 | q150 | Hard | SDN deployment | [Lecture 9, slide 25](resources/lecture09-view.html#slide-25) |
+| q151 | Normal | OpenFlow switch | [Lecture 10, slide 6](resources/lecture10-view.html#slide-6) |
+| q152 | Normal | OpenFlow switch | [Lecture 10, slide 8](resources/lecture10-view.html#slide-8) |
+| q153 | Normal | OpenFlow pipeline | [Lecture 10, slide 11](resources/lecture10-view.html#slide-11) |
+| q154 | Normal | OpenFlow messages | [Lecture 10, slide 17](resources/lecture10-view.html#slide-17) |
+| q155 | Normal | Controller programming | [Lecture 10, slide 31](resources/lecture10-view.html#slide-31) |
+| q156 | Medium | OpenFlow switch | [Lecture 10, slide 6](resources/lecture10-view.html#slide-6) |
+| q157 | Medium | OpenFlow pipeline | [Lecture 10, slide 34](resources/lecture10-view.html#slide-34) |
+| q158 | Medium | OpenFlow messages | [Lecture 10, slide 36](resources/lecture10-view.html#slide-36) |
+| q159 | Medium | Controller programming | [Lecture 10, slide 37](resources/lecture10-view.html#slide-37) |
+| q160 | Medium | OpenFlow pipeline | [Lecture 10, slide 12](resources/lecture10-view.html#slide-12) |
+| q161 | Hard | OpenFlow switch | [Lecture 10, slide 8](resources/lecture10-view.html#slide-8) |
+| q162 | Hard | OpenFlow pipeline | [Lecture 10, slide 35](resources/lecture10-view.html#slide-35) |
+| q163 | Hard | OpenFlow pipeline | [Lecture 10, slide 13](resources/lecture10-view.html#slide-13) |
+| q164 | Hard | OpenFlow messages | [Lecture 10, slide 16](resources/lecture10-view.html#slide-16) |
+| q165 | Hard | Controller programming | [Lecture 10, slide 25](resources/lecture10-view.html#slide-25) |

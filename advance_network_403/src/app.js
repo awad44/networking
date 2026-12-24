@@ -53,6 +53,7 @@ const resourcesView = () => `<section class="lecture-resources" aria-labelledby=
     </article>
     ${powerpointCard("08", "NFV MANO, Service Chaining & Benefits", "Service orders, descriptors, VNF lifecycles and traffic steering, with a worked example for 5,000 branches.", "IN403_Lecture08_NFV_MANO_Chaining_Benefits.pptx", 27, "0.70")}
     ${powerpointCard("09", "SDN Concepts & Architecture", "Network planes, controller interfaces, flow tables, deployment models and path updates after a link failure.", "IN403_Lecture09_SDN_Concepts_Architecture.pptx", 33, "0.13")}
+    ${powerpointCard("10", "OpenFlow & Controllers", "Trace packets through flow tables, compare reactive and proactive forwarding, and explore Ryu, P4 and P4Runtime.", "IN403_Lecture10_OpenFlow_Controllers.pptx", 38, "0.63")}
   </div>
 </section>`;
 
@@ -78,12 +79,12 @@ await launch({
     1: 'TCP Deep Dive', 2: 'TCP Congestion Control', 3: 'CUBIC & BBR',
     4: 'QoS & Traffic Shaping', 5: 'Scheduling & IntServ', 6: 'DiffServ',
     7: 'NFV Concepts & Architecture', 8: 'NFV MANO & Service Chaining',
-    9: 'SDN Concepts & Architecture'
+    9: 'SDN Concepts & Architecture', 10: 'OpenFlow & Controllers'
   },
-  intro: `<p class="eyebrow"><span class="tiny-dot"></span> ADVANCED NETWORKING / STUDY SPACE</p><h1>Make the<br>connections <em>click.</em></h1><p class="hero-description">Practice TCP, quality of service, network function virtualization and software-defined networking. Check each answer against your lecture notes.</p>`,
-  stat: `<div><strong>09</strong><span>lectures</span></div>`,
+  intro: `<p class="eyebrow"><span class="tiny-dot"></span> ADVANCED NETWORKING / STUDY SPACE</p><h1>Make the<br>connections <em>click.</em></h1><p class="hero-description">Practice TCP, quality of service, network function virtualization, software-defined networking and OpenFlow. Check each answer against your lecture notes.</p>`,
+  stat: `<div><strong>10</strong><span>lectures</span></div>`,
   note: `<section class="course-note"><div class="note-symbol">i</div><div><h3>Built around your lectures.</h3><p>Each answer points to a slide or PDF page. Lecture 07 is available in both formats. For PowerPoints, use the slide order in the preview, even if the number printed on a slide differs.</p></div><span class="note-tag">STUDY / CHECK / REPEAT</span></section>`,
   resources: resourcesView,
-  footer: `<footer class="site-footer"><a href="../concept-maps.html">Explore concept maps ↗</a><span>networklab <span>·</span> Made for learning together. · © MOUTASEM-AWAD</span><span>Advanced Network 403 · 9 lectures + summary</span></footer>`,
+  footer: `<footer class="site-footer"><a href="../concept-maps.html">Explore concept maps ↗</a><span>networklab <span>·</span> Made for learning together. · © MOUTASEM-AWAD</span><span>Advanced Network 403 · 10 lectures + summary</span></footer>`,
   source
 });

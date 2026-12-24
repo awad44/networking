@@ -2743,5 +2743,290 @@
       "page": 25,
       "format": "pptx"
     }
+  },
+  {
+    "id": "q151",
+    "difficulty": "Normal",
+    "topic": "OpenFlow switch",
+    "prompt": "Which part of an OpenFlow switch holds the token buckets used to limit a flow’s rate?",
+    "options": [
+      "Group table",
+      "Flow counters",
+      "Meter table",
+      "Controller channel"
+    ],
+    "correctIndex": 2,
+    "explanation": "A meter measures traffic against a rate limit. The group table holds action buckets for tasks such as multicast and failover.",
+    "source": {
+      "lecture": 10,
+      "page": 6,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q152",
+    "difficulty": "Normal",
+    "topic": "OpenFlow switch",
+    "prompt": "A controller wants to tag related flow entries so it can manage them together. Which field holds this identifier?",
+    "options": [
+      "Cookie",
+      "Priority",
+      "Idle timeout",
+      "Packet counter"
+    ],
+    "correctIndex": 0,
+    "explanation": "The controller assigns the cookie to identify related rules. Priority decides which matching entry wins.",
+    "source": {
+      "lecture": 10,
+      "page": 8,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q153",
+    "difficulty": "Normal",
+    "topic": "OpenFlow pipeline",
+    "prompt": "What is the starting state of a packet entering the OpenFlow pipeline?",
+    "options": [
+      "Table 0 with an output to the controller already queued",
+      "Table 1 with an empty action set",
+      "Table 1 with a flood action already queued",
+      "Table 0 with an empty action set"
+    ],
+    "correctIndex": 3,
+    "explanation": "Processing begins in table 0. The switch builds the action set as it executes matching instructions.",
+    "source": {
+      "lecture": 10,
+      "page": 11,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q154",
+    "difficulty": "Normal",
+    "topic": "OpenFlow messages",
+    "prompt": "Which message do a switch and controller exchange to agree on an OpenFlow version when the channel opens?",
+    "options": [
+      "ECHO_REQUEST",
+      "HELLO",
+      "FEATURES_REQUEST",
+      "ROLE_REQUEST"
+    ],
+    "correctIndex": 1,
+    "explanation": "Both sides send HELLO to negotiate a supported version. An echo checks whether the connection is still alive.",
+    "source": {
+      "lecture": 10,
+      "page": 17,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q155",
+    "difficulty": "Normal",
+    "topic": "Controller programming",
+    "prompt": "A P4 program defines the packet parser and match–action tables. What does the controller use to populate those tables at runtime?",
+    "options": [
+      "The P4 compiler",
+      "The packet parser",
+      "P4Runtime",
+      "The OpenFlow HELLO exchange"
+    ],
+    "correctIndex": 2,
+    "explanation": "The compiler prepares the P4 program for a target. Once it is running, the controller can use P4Runtime to add table entries.",
+    "source": {
+      "lecture": 10,
+      "page": 31,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q156",
+    "difficulty": "Medium",
+    "topic": "OpenFlow switch",
+    "prompt": "A switch must use port 1 while it is up and move traffic to port 2 locally if port 1 fails. Which configuration fits?",
+    "options": [
+      "A fast-failover group with port 1 first and port 2 as backup",
+      "A multicast group that sends a copy to each port",
+      "A load-balancing group that distributes traffic between the ports",
+      "A rule that waits for the controller to select a port after each failure"
+    ],
+    "correctIndex": 0,
+    "explanation": "A fast-failover group lets the switch choose the backup locally when the primary fails. Multicast and load balancing would also use port 2 during normal operation.",
+    "source": {
+      "lecture": 10,
+      "page": 6,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q157",
+    "difficulty": "Medium",
+    "topic": "OpenFlow pipeline",
+    "prompt": "An OpenFlow 1.3 switch has no table-miss entry in table 0. A packet matches none of the installed entries. What happens?",
+    "options": [
+      "The switch sends a PACKET_IN by default.",
+      "The switch drops the packet.",
+      "The switch continues to table 1 automatically.",
+      "The switch floods the packet to the other ports."
+    ],
+    "correctIndex": 1,
+    "explanation": "In OpenFlow 1.3, a miss in table 0 with no table-miss entry drops the packet. Sending it to the controller requires an explicit rule.",
+    "source": {
+      "lecture": 10,
+      "page": 34,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q158",
+    "difficulty": "Medium",
+    "topic": "OpenFlow messages",
+    "prompt": "In the lecture’s reactive example, the switch buffers the first packet and sends PACKET_IN. Which two messages does the controller send next, in order?",
+    "options": [
+      "PACKET_OUT to forward the packet, then FLOW_MOD to install the rule",
+      "FLOW_MOD to install the rule, then PACKET_IN to release the packet",
+      "PACKET_OUT to install the rule, then FLOW_MOD to release the packet",
+      "FLOW_MOD to install the rule, then PACKET_OUT to forward the buffered packet"
+    ],
+    "correctIndex": 3,
+    "explanation": "In this sequence, FLOW_MOD sets up forwarding for later matches. A separate PACKET_OUT handles the first packet already waiting at the switch.",
+    "source": {
+      "lecture": 10,
+      "page": 36,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q159",
+    "difficulty": "Medium",
+    "topic": "Controller programming",
+    "prompt": "The traffic policy is known in advance. A service cannot wait for a controller round trip when each new flow starts. Which design meets that goal, and what does it cost?",
+    "options": [
+      "Install rules reactively and reserve buffer space for first packets.",
+      "Install rules proactively and reserve table space for expected traffic.",
+      "Install rules proactively and ask the controller to approve every first packet.",
+      "Install rules reactively and keep each learned entry for a longer time."
+    ],
+    "correctIndex": 1,
+    "explanation": "Proactive rules are already present when the first packet arrives. The switch needs room for anticipated traffic, including flows that may never arrive.",
+    "source": {
+      "lecture": 10,
+      "page": 37,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q160",
+    "difficulty": "Medium",
+    "topic": "OpenFlow pipeline",
+    "prompt": "In the HTTP example, table 0 pushes VLAN 100 immediately and defers a destination MAC rewrite. Table 1 has no matching route for 192.168.50.10. How does the packet still reach port 24?",
+    "options": [
+      "The table-miss entry goes to table 2, where TCP port 80 selects output 24.",
+      "The table-miss entry goes back to table 0, where VLAN 100 selects output 24.",
+      "Table 1 applies the deferred MAC rewrite and retries the same route lookup.",
+      "Table 1 sends the packet to the controller, which supplies output 24."
+    ],
+    "correctIndex": 0,
+    "explanation": "Table 1 explicitly continues to table 2 on a miss. The HTTP rule adds output 24 to the action set, so the final step rewrites the MAC and forwards the packet.",
+    "source": {
+      "lecture": 10,
+      "page": 12,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q161",
+    "difficulty": "Hard",
+    "topic": "OpenFlow switch",
+    "prompt": "A flow entry is installed at t = 0 s with idle_timeout = 30 s and hard_timeout = 70 s. Packets match at t = 20 s and t = 45 s only. When does the switch remove the entry, and why?",
+    "options": [
+      "At 50 s, because the first match starts the final idle period.",
+      "At 75 s, because the last match resets both timers.",
+      "At 115 s, because the last match restarts the hard timeout.",
+      "At 70 s, because the hard timeout expires first."
+    ],
+    "correctIndex": 3,
+    "explanation": "The gaps before the two matches are 20 s and 25 s. The last match moves the idle deadline to 45 + 30 = 75 s. The fixed lifetime ends at 70 s, five seconds earlier.",
+    "source": {
+      "lecture": 10,
+      "page": 8,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q162",
+    "difficulty": "Hard",
+    "topic": "OpenFlow pipeline",
+    "prompt": "A packet starts with VLAN ID 10. Table 0 uses Apply-Actions to set the ID to 20 and Write-Actions to queue output 2. Table 1 uses Write-Actions to queue output 5. What VLAN ID does table 1 see, and where does the packet leave?",
+    "options": [
+      "VLAN 10, port 5 only",
+      "VLAN 20, both ports 2 and 5",
+      "VLAN 20, port 5 only",
+      "VLAN 10, both ports 2 and 5"
+    ],
+    "correctIndex": 2,
+    "explanation": "Apply-Actions changes the packet immediately, so table 1 sees VLAN 20. The second deferred output replaces the first in the action set. Only output 5 runs at the end.",
+    "source": {
+      "lecture": 10,
+      "page": 35,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q163",
+    "difficulty": "Hard",
+    "topic": "OpenFlow pipeline",
+    "prompt": "A single table needs one rule for every pairing of 40 access rules and 600 forwarding entries. A two-table design stores each access rule and forwarding entry once. Ignoring table-miss entries, how many rules does the two-table design save?",
+    "options": [
+      "24,000",
+      "23,360",
+      "640",
+      "23,400"
+    ],
+    "correctIndex": 1,
+    "explanation": "The combined table needs 40 × 600 = 24,000 entries. The pipeline uses 40 + 600 = 640, saving 24,000 − 640 = 23,360 entries.",
+    "source": {
+      "lecture": 10,
+      "page": 13,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q164",
+    "difficulty": "Hard",
+    "topic": "OpenFlow messages",
+    "prompt": "A controller has sent FLOW_MOD updates to a downstream switch. Before redirecting upstream traffic, it must confirm that the downstream switch has finished processing those updates. Which event provides that confirmation?",
+    "options": [
+      "A BARRIER reply from the upstream switch for a request sent after the updates",
+      "An ECHO reply from the downstream switch after the updates were sent",
+      "A BARRIER reply from the downstream switch for a request sent after the updates",
+      "A BARRIER reply from the downstream switch for a request sent before the updates"
+    ],
+    "correctIndex": 2,
+    "explanation": "A barrier covers earlier messages on the switch that receives it. The controller must send it after the downstream changes and wait for that switch’s reply before redirecting traffic.",
+    "source": {
+      "lecture": 10,
+      "page": 16,
+      "format": "pptx"
+    }
+  },
+  {
+    "id": "q165",
+    "difficulty": "Hard",
+    "topic": "Controller programming",
+    "prompt": "The Ryu learning switch starts with an empty MAC table. A frame from A to B enters port 1. A reply from B to A then enters port 3 on the same switch. Which flow does the handler install for the reply?",
+    "options": [
+      "Match ingress 3 and destination A, then output to port 1.",
+      "Match ingress 1 and destination B, then output to port 3.",
+      "Match ingress 3 and destination B, then output to port 1.",
+      "Match ingress 1 and destination A, then output to port 3."
+    ],
+    "correctIndex": 0,
+    "explanation": "The controller learns A on port 1 and floods the first frame because B is unknown. The reply arrives on port 3 for A, so the controller installs a rule matching that ingress and destination with output to port 1.",
+    "source": {
+      "lecture": 10,
+      "page": 25,
+      "format": "pptx"
+    }
   }
 ]
